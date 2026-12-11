@@ -1,0 +1,115 @@
+## Negotiating requirements: win-win
+C: Stakeholders often want opposite things. In win-win negotiation both sides give a little, so everyone gets something they value and accepts the result. A forced result may lose a stakeholder's support later.
+R: Managers want five interview rounds but HR can run only three. A win-win agreement may be two rounds for each candidate and one final HR round.
+A: Sellers want a low fee and the owner needs income. A small fee charged only on sold items lets both sides win.
+
+## Requirements validation: review questions
+C: Validation checks the written requirements with questions: is each one clear, consistent, complete and testable? It is done before design, because mistakes are cheapest to correct then.
+R: Is "short-listed" defined in one way for HR and managers? Can "fair selection" be tested? If not, rewrite it as a measurable rule.
+A: Do two rules give different closing times? Can "bidding should be fast" be tested? It cannot, so it is replaced by "within 2 seconds".
+
+## Requirements management and monitoring
+C: Requirements change, so each one gets a unique id and every change is recorded, assessed and traced to its design and tests. This keeps the project under control.
+R: Requirement R12 "Display selected names" has an id. A new rule adds a second written test, so R5 and its tests are updated.
+A: Requirement B07 "Accept the highest bid" has an id. Adding wallet payment is recorded as a change and the payment requirements and tests are updated.
+
+## Common mistakes to avoid
+C: Typical mistakes are vague wording, skipping a stakeholder, copying text without thinking and ignoring change. They are easy to avoid when the team reviews the document with the customer.
+R: "The HR process should be easy" is vague. Forgetting the job seeker's viewpoint leaves a gap in the requirements.
+A: "The site should be reliable" is vague. Forgetting the payment provider leaves payment rules unspecified.
+
+## Objectives of the requirements model
+C: The requirements model has three objectives: describe what the customer requires, create a base for design, and define requirements that can be validated once the software is built.
+R: It describes what HR and managers need, gives the design the candidate, vacancy and interview models to start from, and gives managers something to check.
+A: It describes what sellers and buyers need, gives the design the item, bid and user models, and gives a sample buyer something to check.
+
+## Analysis rules of thumb (Arlow and Neustadt)
+C: Keep analysis models at a high level, make sure each model adds value, and leave details of how to store or code things for design. Analysis is about the problem, not the solution.
+R: Show candidate and vacancy, not database tables. Draw only the diagrams that help HR and managers.
+A: Show bid and item, not program classes. Skip diagrams that nobody will use.
+
+## Domain analysis
+C: Domain analysis looks at similar systems to find objects, rules and screens that can be reused. It saves effort and avoids reinventing the same parts.
+R: Job portals already have application forms and status tracking that can be reused as ideas.
+A: Shopping and auction sites already have registration, payment and confirmation messages that can be reused.
+
+## Scenario-based modeling: from narrative to steps
+C: Start with a plain narrative of how the user works. Underline nouns (possible classes) and verbs (possible steps). Then number the steps to form a use case.
+R: "HR opens the vacancy and reviews the applications" becomes open vacancy, review applications, short-list, display result.
+A: "A buyer selects an item and places a bid" becomes select item, enter bid, store bid, update highest. Buyer, item and bid are candidate classes.
+
+## Refining the use case: secondary scenarios and exceptions
+C: After the main flow works, add secondary scenarios (other ways to reach the goal) and exceptions (what goes wrong). Real systems spend most of their effort on these.
+R: HR may short-list by skill or by experience. An exception occurs if a candidate has withdrawn.
+A: A buyer may pay the cut-off price instead of bidding. An exception occurs when a bid is lower than the highest bid.
+
+## Use case diagram for SafeHome
+C: After refining the use cases, the diagram is redrawn with the extra ovals. The diagram should still be readable on one page.
+R: Refinement adds Reject candidate and Send offer to the recruitment diagram.
+A: Refinement adds Close auction and Send confirmation to the auction diagram.
+
+## Activity diagram
+C: An activity diagram is a flowchart of the work, with a start, actions, decisions and an end. It shows the order of the steps and the choices between them.
+R: Application received, HR checks skills, decision: requirements met? Yes leads to the written test, no leads to a regret mail. The flow ends with the result displayed.
+A: Bidding opens, a purchaser enters a bid, decision: higher than the highest? Yes stores it, no refuses it. The flow ends when the auction closes.
+
+## Swimlane diagram
+C: A swimlane diagram is an activity diagram divided into lanes, one for each person or system, so it also shows who is responsible for each action.
+R: Lanes are job seeker, HR and technical team. The job seeker applies, HR short-lists and schedules, and the technical team interviews.
+A: Lanes are seller, purchaser and website. The seller lists items, the purchaser bids, and the website updates bids and sends confirmations.
+
+## Class-based elements: finding classes
+C: Underline the nouns in the use cases to find candidate classes. Give each class attributes (what it knows) and operations (what it does).
+R: Candidate has name, qualification and skills; Vacancy has post and skills needed; Interview has date, panel and marks.
+A: User has name, e-mail and password; Item has name, description and cut-off price; Bid has amount and time.
+
+## Behavioral elements: state and sequence diagrams
+C: A state diagram shows the states one object passes through and the events that move it. A sequence diagram shows messages between objects in time order.
+R: An application goes Received, Short-listed, Tested, Interviewed, Selected. In sequence: the job seeker sends the application, HR checks it, the system stores the status.
+A: An auction goes Open, Closed, Sold (or Unsold). In sequence: the purchaser sends a bid, the website checks it, the database stores it, and the website replies.
+
+## Data objects, attributes and relationships
+C: A data object is a thing the system stores. Attributes describe it, and relationships link it to other objects. This is the start of the data model.
+R: Candidate and Vacancy are data objects. A candidate applies for a vacancy; the relationship may carry the date and status of the application.
+A: User and Item are data objects. A user bids on an item; the relationship carries the bid amount and time.
+
+## Cardinality and modality
+C: Cardinality says how many of one object relate to the other (one-to-one, one-to-many, many-to-many). Modality says whether the relationship must exist (1) or may not (0).
+R: One vacancy has many applications (one-to-many). Every application must belong to a vacancy (modality 1). A candidate may not have applied yet (modality 0).
+A: One item has many bids (one-to-many). Every bid must belong to an item and a user (modality 1). An item may have no bids (modality 0).
+
+## Entity relationship diagram (ERD)
+C: An ERD shows the data objects as boxes and the relationships as lines with cardinality. It is the picture of the data model.
+R: Candidate has many Applications, each Application belongs to one Vacancy and may have many Interviews.
+A: User has many Bids, each Bid belongs to one Item, and a sold Item has one Purchase.
+
+## Flow-oriented modeling: DFD symbols
+C: A data flow diagram uses four symbols: an external entity (a source or sink outside the system), a process (work done), a data flow (an arrow with a label) and a data store (data at rest).
+R: Job seeker and manager are external entities. Receive application and Short-list are processes. The application form is a data flow. The Candidate file is a data store.
+A: Seller and purchaser are external entities. Take bid and Close auction are processes. The bid amount is a data flow. The Bid database is a data store.
+
+## DFD levels and balancing
+C: Level 0 shows the whole system as a single process. Each process is exploded in the next level. The flows going in and out must balance between levels.
+R: Level 0 is one "Recruitment system" process with job seeker, HR and manager. Level 1 splits it into receiving, short-listing, scheduling and announcing.
+A: Level 0 is one "Auction system" process with seller, purchaser and payment provider. Level 1 splits it into register, list item, take bid and close auction.
+
+## SafeHome DFD: level 0, 1 and 2
+C: Keep exploding any process that is still too big, until each process does one clear piece of work.
+R: Short-list explodes into Check skills, Check experience and Rank candidates.
+A: Take bid explodes into Validate bid, Compare with highest and Store bid.
+
+## How much analysis is enough for Web and mobile apps?
+C: Web and mobile apps change often and are built fast. Analyse as much as the size and risk justify: a little for a small page, more for a risky or money-related function.
+R: A vacancy notice page needs only a short use case. The full interview flow needs several models.
+A: A static information page needs little. Bidding and payment need detailed models because money and timing are involved.
+
+## Case study: the SafeHome web app
+C: A Web app is analysed with five models: content, interaction, function, navigation and configuration. Each looks at the app from a different side.
+R: Content is the vacancy and application form. Interaction is applying and viewing status. Function is short-listing. Navigation is the path through the pages. Configuration is phone and laptop support.
+A: Content is items and bids. Interaction is registering and bidding. Function is closing the auction. Navigation is the path menu, item, bid, confirmation. Configuration is browser and mobile.
+
+## Worked case: online auction sales
+C: This step puts the whole module together: from the need, through the seven tasks and the models, to a validated specification.
+R: For recruitment the flow is need, requirements, use case, ERD, DFD and review with HR and managers.
+A: For the auction the flow is need, seven tasks, use cases, classes, ERD, DFD and review with the owner, a seller and a buyer.
+

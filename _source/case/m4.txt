@@ -1,0 +1,332 @@
+=== A Strategic Approach to Testing; Strategic Issues | Separate verification from validation in both cases; Plan who tests what; Use the testing spiral and decide when to stop
+## Verification and validation
+@tree V and V
+= Verification asks "are we building the product right?"; validation asks "are we building the right product?".
+R- **Verification:** does the screening module follow the screening rules in the design?
+R- **Validation:** does the system actually help HR hire quickly and fairly?
+A- **Verification:** does the bid check follow the rule "higher than the highest bid"?
+A- **Validation:** can a real seller and buyer complete an auction?
+? A review of the design document is verification or validation?
+! Verification: it checks the work against the specification.
+## Characteristics of a testing strategy
+= Test from the small to the large, plan the tests, use reviews first, and keep testing as the system grows.
+R- **Reviews first:** review the screening rules before coding
+R- **Small to large:** test the screening module, then the whole flow
+A- **Reviews first:** review the bidding rules before coding
+A- **Small to large:** test the bid check, then the whole auction
+? Why do reviews come before the first test run?
+! They find errors early, when they are cheapest to correct.
+## Who tests the software?
+@tree Testers
+= Developers test their own units; an independent test group tests the whole system.
+R- **Developer:** unit test of the short-list logic
+R- **Independent group:** end-to-end test with real HR data
+A- **Developer:** unit test of the bid check
+A- **Independent group:** load test with many buyers
+? Why use an independent test group as well?
+! The developer may be blind to their own mistakes; a fresh view finds different errors.
+## The big picture: testing spiral
+@steps
+= Testing moves outward in a spiral: unit, integration, validation, system.
+R- **Unit:** screening function
+R- **Integration:** screening with scheduling
+R- **Validation:** against the requirements
+R- **System:** with e-mail and the candidate database
+A- **Unit:** bid check
+A- **Integration:** bidding with closing
+A- **Validation:** against the requirements
+A- **System:** with the payment gateway and the database
+? Which spiral step first needs the payment gateway?
+! System testing.
+## When are we done testing?
+= Testing is never finished; we stop when the risk is acceptable, using statistics on defects found.
+R- **Stop when:** the failure rate of the recruitment system drops below the agreed level
+A- **Stop when:** the rate of new defects found per week falls below the agreed limit
+? Why can we never say "no bugs left"?
+! We cannot test every input and path; we can only reduce the risk.
+
+=== Test Strategies for Conventional Software: Unit and Integration | Unit test both cases with drivers and stubs; Compare big-bang with incremental integration; Apply top-down and bottom-up
+## What unit testing checks
+@tree Unit test
+= Unit testing checks one module: its interface, local data, boundary conditions, paths and error handling.
+R- **Interface:** does shortlist() receive a vacancy and return a list?
+R- **Boundary:** a candidate with exactly the minimum experience
+R- **Error handling:** an empty application
+A- **Interface:** does placeBid() receive an item and an amount?
+A- **Boundary:** a bid equal to the highest bid
+A- **Error handling:** a bid on a closed item
+? Which unit test item is "a bid on a closed item"?
+! Error handling.
+## Unit test environment: drivers and stubs
+= A driver calls the module under test; a stub stands in for a module it calls.
+R- **Driver:** a small program that calls shortlist() with sample candidates
+R- **Stub:** a fake e-mail sender that only prints "mail sent"
+A- **Driver:** a program that calls placeBid() with sample bids
+A- **Stub:** a fake payment gateway that always answers "paid"
+? Is the fake payment gateway a driver or a stub?
+! A stub: it replaces a module that the unit calls.
+## Integration testing: big bang versus incremental
+= Big bang joins everything at once; incremental joins modules one at a time and finds errors faster.
+R- **Big bang:** join all recruitment modules, see failures, and wonder which one caused them
+R- **Incremental:** add scheduling to screening, test, then add announcement
+A- **Big bang:** join all auction modules and test; faults are hard to trace
+A- **Incremental:** add bidding to accounts, test, then add closing
+? Why is incremental integration preferred?
+! Errors are found in the module just added, so they are easier to isolate.
+## Top-down integration
+@steps
+= Start with the main module and add the modules below it, using stubs for the missing ones.
+R- **Order:** Recruitment manager → Screening → Scheduling → Announcement
+R- **Stubs:** fake scheduling while testing screening
+A- **Order:** Auction manager → Account → Bidding → Closing
+A- **Stubs:** fake closing while testing bidding
+? What does top-down integration need that bottom-up does not?
+! Stubs for the modules not yet written.
+## Bottom-up integration
+@steps
+= Start with the lowest modules, joined into clusters, tested by drivers.
+R- **Cluster:** candidate file + screening, tested by a driver
+A- **Cluster:** bid database + bidding, tested by a driver
+? What replaces the main module in bottom-up testing?
+! A driver.
+## Integration test work products
+= A test plan, test procedures and test results are recorded.
+R- **Plan:** which modules are joined in which order
+R- **Results:** pass or fail for each test
+A- **Plan:** the order of joining accounts, bidding, closing
+A- **Results:** defects found and fixed
+? Why is a written test plan useful?
+! It makes the testing repeatable and checkable by others.
+
+=== Regression and Smoke Testing; Strategies for Object-Oriented Software | Run regression and smoke tests on both cases; Apply the OO test strategy; Test web and mobile apps
+## Regression testing
+= Repeat earlier tests after every change to make sure nothing else has broken.
+R- **Change:** a new rule for experience
+R- **Re-run:** all earlier short-list tests
+A- **Change:** the fee calculation is changed
+A- **Re-run:** all bid and payment tests
+? When is regression testing needed in the auction?
+! After every change, such as a new payment method, to confirm that old functions still work.
+## Smoke testing
+@steps
+= Build the system daily and run a quick set of tests on the main functions.
+R- **Daily build:** can a candidate apply and can HR see the application?
+A- **Daily build:** can a buyer log in and place a bid?
+? What does a failed smoke test tell the team?
+! The build is not stable enough for further testing; fix it first.
+## Object-oriented testing strategy
+= Test each class, then groups of classes that work together (cluster testing).
+R- **Class:** Candidate, Vacancy
+R- **Cluster:** Candidate + Application + Vacancy
+A- **Class:** Item, Bid
+A- **Cluster:** User + Bid + Item
+? What replaces "integration by modules" in object-oriented testing?
+! Cluster testing: collaborating classes are tested together.
+## Testing web apps and mobile apps
+@tree Web and mobile testing
+= Test content, interface, navigation, function, performance, compatibility and security.
+R- **Content:** vacancy details are correct
+R- **Navigation:** links lead to the right pages
+R- **Compatibility:** form works on a phone
+A- **Performance:** page shows within seconds with many buyers
+A- **Security:** a buyer cannot see another's payment details
+A- **Compatibility:** bidding works on different phones and browsers
+? Which test matters most when thousands bid in the last minute?
+! Performance (load) testing.
+
+=== Validation Testing and System Testing | Do validation testing against each case's requirements; Use alpha and beta testing; Run system tests
+## Validation testing
+= Validation checks the software against the requirements the customer agreed.
+R- **Check:** each requirement in the recruitment SRS has a test
+A- **Check:** each requirement in the auction SRS has a test
+? Which document is used to write the validation tests?
+! The requirements specification (SRS).
+## Alpha and beta testing
+@steps
+= Alpha: customers test at the developer's site; beta: customers test at their own site.
+R- **Alpha:** HR staff try the system in the developer's office
+R- **Beta:** a few colleges use the system for real campus drives
+A- **Alpha:** staff and selected sellers try it at the developer's site
+A- **Beta:** a small group of real buyers and sellers use it live
+? Who finds the problems in a beta test?
+! The users themselves, in their own environment.
+## System testing
+@tree System testing
+= System testing checks recovery, security, stress and performance of the whole system.
+R- **Recovery:** the system restarts after a crash with no lost applications
+R- **Security:** only HR can see candidate marks
+A- **Stress:** a very large number of bids in the last minute
+A- **Performance:** how fast the highest bid is shown
+? Which system test is "turn the server off and see whether all bids are still there"?
+! Recovery testing.
+
+=== The Art of Debugging | Follow the debugging process for both cases; Explain why debugging is hard; Use strategies and correct errors safely
+## The debugging process
+@steps
+= A test finds a failure; debugging finds the cause and removes it.
+R- **Symptom:** a qualified candidate is rejected
+R- **Cause:** the experience check uses "greater than" instead of "greater than or equal"
+R- **Fix and retest:** correct and re-run
+A- **Symptom:** a lower bid is accepted
+A- **Cause:** the comparison is reversed
+A- **Fix and retest:** correct and re-run
+? What follows a fix?
+! Re-testing, and regression tests to make sure nothing else broke.
+## Why debugging is difficult
+= The symptom may be far from the cause, may vanish when you look, or may be caused by timing.
+R- **Far from cause:** the wrong list appears on the HR screen but the fault is in the file read
+A- **Timing:** two bids at the same instant give a wrong highest bid only sometimes
+? Which of the two problems is hardest to reproduce?
+! The timing problem: it appears only sometimes.
+## Debugging strategies
+= Brute force, backtracking and cause elimination are the three main strategies.
+R- **Backtracking:** from the wrong result, trace the code backwards
+A- **Cause elimination:** list possible causes (bad data, timing, rule) and test each in turn
+? Which strategy fits a bug that happens only under load?
+! Cause elimination, testing each possible cause such as timing or data.
+## Correcting the error
+= Before fixing, ask: is the same fault elsewhere, and what new error might this fix cause?
+R- **Check:** other modules with the same experience rule
+A- **Check:** other places where bids are compared
+? Why check for the same fault elsewhere?
+! The same mistake is often repeated, for example by copying code.
+
+=== Testing Fundamentals and White-Box Testing | Judge the testability of both cases; Use black-box and white-box views; Draw flow graphs
+## Characteristics of testability
+= Software is testable if it is operable, observable, controllable, decomposable, simple, stable and understandable.
+R- **Observable:** HR can see the status of every application
+A- **Observable:** the bid log shows every bid and its time
+? Which testability feature does a bid log give?
+! Observability: you can see what the system did.
+## Black-box and white-box views
+@tree Two views
+= Black-box tests the function without looking inside; white-box tests the internal paths.
+R- **Black-box:** enter an application and check the short-list result
+R- **White-box:** check that every branch of the short-list rule runs
+A- **Black-box:** place bids and check the highest bid
+A- **White-box:** check that every branch of the bid check runs
+? Which view needs the source code?
+! White-box testing.
+## Flow graph notation
+= A flow graph shows statements as nodes and the flow of control as edges.
+RV: @flow_recruit
+R- **Code:** read candidate; if skills ok; if experience ≥ 2; add to list, else reject
+AV: @flow_auction
+A- **Code:** read bid; if auction open; if amount higher; store bid, else refuse
+? What does a node with two outgoing edges represent?
+! A decision (predicate): an if or loop condition.
+
+=== Basis Path Testing | Compute cyclomatic complexity for both cases; Derive independent paths and test cases; Use graph matrices
+## Three ways to compute V(G)
+@tree V(G)
+= V(G) = number of regions = E − N + 2 = predicate nodes + 1.
+R- **Edges and nodes:** E = 7, N = 6 → V(G) = 7 − 6 + 2 = 3
+R- **Predicate nodes:** 2 decisions + 1 = 3
+R- **Regions:** 3
+A- **Edges and nodes:** E = 8, N = 7 → V(G) = 8 − 7 + 2 = 3
+A- **Predicate nodes:** 2 decisions + 1 = 3
+A- **Regions:** 3
+? A module has 4 decisions. What is V(G)?
+! 4 + 1 = 5.
+## Four steps to derive test cases
+@steps
+= Draw the flow graph, find V(G), list independent paths, write one test case for each.
+R- **Draw:** nodes 1 to 6
+R- **V(G):** 3
+R- **Paths:** 1-2-3-4-6, 1-2-3-5-6, 1-2-5-6
+R- **Test cases:** one per path
+A- **Draw:** nodes 1 to 7
+A- **V(G):** 3
+A- **Paths:** 1-2-3-4-7, 1-2-3-6-7, 1-2-5-7
+A- **Test cases:** one per path
+? How many test cases does basis path testing need for V(G) = 3?
+! At least 3, one for each independent path.
+## Worked example from the book: procedure average
+@steps
+= We apply the four steps to our own code, in place of the book's example.
+R- **Test 1 (path 1-2-3-4-6):** skills ok, experience 3 years → short-listed
+R- **Test 2 (path 1-2-3-5-6):** skills ok, experience 1 year → rejected
+R- **Test 3 (path 1-2-5-6):** skills missing → rejected
+A- **Test 1 (path 1-2-3-4-7):** open, bid 600 over 500 → stored
+A- **Test 2 (path 1-2-3-6-7):** open, bid 400 under 500 → refused
+A- **Test 3 (path 1-2-5-7):** closed → refused
+? What is the expected result of Test 2 in the auction?
+! The bid is refused because it is not higher than the highest bid.
+## A small example to try
+= Try it yourself: find V(G) for a rule with one more decision.
+R- **Add:** "also check age 21 to 35" → 3 decisions
+R- **V(G):** 3 + 1 = 4
+A- **Add:** "also check that the bidder is not the seller" → 3 decisions
+A- **V(G):** 3 + 1 = 4
+? How many new independent paths does one extra decision add?
+! One.
+## Graph matrices
+= A graph matrix is a table with a row and a column for each node; a 1 shows an edge.
+R- **Row 2:** has 1 in column 3 and column 5
+A- **Row 2:** has 1 in column 3 and column 5
+? How can the matrix give V(G)?
+! In each row count the entries minus 1, add them up, then add 1.
+
+=== Control Structure Testing and Black-Box Testing | Test conditions and loops in both cases; Use equivalence partitioning and boundary values; Try orthogonal arrays
+## Control structure testing
+@tree Control structures
+= Condition, data flow and loop testing add to basis path testing.
+R- **Condition:** test experience ≥ 2 as both true and false
+R- **Loop:** test the loop over applications with 0, 1, many applications
+A- **Condition:** test amount > highest as both true and false
+A- **Loop:** test the loop over bids with 0, 1, many bids
+? How many times should a simple loop be tested with zero iterations?
+! At least once: skip the loop completely.
+## Black-box testing and graph-based methods
+= Black-box tests check function without looking at the code; graph-based tests check objects and their relationships.
+R- **Graph:** application → vacancy → candidate; delete a vacancy and see what happens to its applications
+A- **Graph:** user → bid → item; remove an item and see what happens to its bids
+? Which black-box question does this ask?
+! Whether the relationships between data objects are kept correct.
+## Equivalence partitioning
+@tree Classes
+= Divide the input into classes that behave the same and test one value from each.
+R- **Experience:** valid class ≥ 2 years; invalid class < 2 years; invalid: not a number
+A- **Bid:** valid class > 500; invalid class ≤ 500; invalid: not a number
+? Choose one test value for each class of the bid.
+! 600 (valid), 400 (invalid, too low), "abc" (invalid, not a number).
+## Boundary value analysis
+= Errors hide at the edges, so test just below, on and just above each boundary.
+R- **Experience boundary 2:** test 1, 2, 3
+R- **Age 21 to 35:** test 20, 21, 35, 36
+A- **Bid boundary 500:** test 499, 500, 501
+A- **Closing time:** a bid one second before and one second after closing
+? Which values would you test at the age limits 21 to 35?
+! 20, 21, 22, 34, 35, 36.
+## Orthogonal array testing
+= When inputs are many but small, use an array to cover all pairs with few tests.
+R- **Inputs:** skills (3), experience (3), qualification (3) → 27 combinations, but an L9 array needs only 9
+A- **Inputs:** browser (3), phone or laptop (2), payment method (3) → a few tests cover every pair
+? Why use an orthogonal array?
+! It tests every pair of values with far fewer tests than all combinations.
+
+=== Object-Oriented Testing Methods; Exam Preparation | Design OO test cases for both cases; Test a class randomly and by partitions; Test classes together
+## OO test-case design
+= Write the test case with the class name, a list of messages, the expected states and exceptions.
+R- **Class:** Application
+R- **Messages:** create, submit, shortlist, reject
+R- **States:** received → short-listed → rejected
+A- **Class:** Auction
+A- **Messages:** open, placeBid, close
+A- **States:** open → closed → sold
+? What would you test after sending close to an open Auction?
+! That its state is closed and no new bid is accepted.
+## Random and partition testing of a class
+= Random: test random sequences of the operations; partition: group operations by type and test each group.
+R- **Random:** create, submit, shortlist, reject, then shortlist again; should be refused
+A- **Random:** open, placeBid, close, placeBid; last bid should be refused
+? Name one partition of the Auction operations.
+! State-changing (open, close), reading (view highest), and bidding operations.
+## Interclass testing and behaviour models
+@steps
+= Test how classes collaborate, using sequence and state models.
+R- **Sequence:** Application → Vacancy → Candidate
+A- **Sequence:** Bid → Item → User
+? Which model is used to derive interclass test cases?
+! The sequence diagram, and the state diagram for behaviour.
+

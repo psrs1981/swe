@@ -1,0 +1,417 @@
+=== Design within the Context of Software Engineering | Explain firmness, commodity and delight for both cases; Show how the requirements model leads to design; See what goes wrong without design
+## Firmness, commodity and delight
+@tree Good design
+= A good design is firm (no bugs), useful (commodity) and a pleasure to use (delight).
+R- **Firmness:** no application is lost and no candidate sees another's marks
+R- **Commodity:** HR can short-list, schedule and announce from one system
+R- **Delight:** a job seeker sees status updates without calling HR
+A- **Firmness:** a bid is never lost or counted twice
+A- **Commodity:** sellers list, buyers bid and pay in one place
+A- **Delight:** a buyer is alerted at once when outbid
+? Which of the three is hardest to measure?
+! Delight: it depends on feeling. Firmness and commodity can be tested against requirements.
+## From requirements model to design model
+@steps
+= Each part of the analysis model feeds one part of the design model.
+R- **Use cases and classes** → component design (Candidate, Vacancy, Interview)
+R- **ERD** → data design (candidate file, vacancy file)
+R- **DFD** → architecture (receive, short-list, schedule, announce)
+A- **Use cases and classes** → component design (Bid, Item, User)
+A- **ERD** → data design (bid, item and user tables)
+A- **DFD** → architecture (register, list, take bid, close)
+? Which analysis model gives the screens (interface) of the system?
+! The use cases and scenarios: each step the user takes becomes a screen.
+## What happens without design
+= Coding without design leads to rework, hidden defects and a system that is hard to change.
+R- **Without design:** the program is built for one vacancy type and fails when a new test round is added
+R- **Result:** HR waits weeks for a simple change
+A- **Without design:** bids are checked in three different places in the code
+A- **Result:** a fix in one place leaves a bug in another
+? Give one cost of "start coding now, design later" in the auction.
+! Two bids at the same instant may be handled differently in different places, which causes disputes.
+
+=== The Design Process and Design Quality | Apply the three goals of design to both cases; Use the eight quality guidelines; Check both designs with FURPS and a technical review
+## Three goals of a good design (McGlaughlin)
+@steps
+= The design must implement all requirements, be readable by developers and testers, and give a complete picture.
+R- **Implement all requirements:** every step of recruitment is covered
+R- **Readable:** a new developer can follow it
+R- **Complete picture:** data, function and behaviour are all shown
+A- **Implement all requirements:** bidding, payment and closing are covered
+A- **Readable:** testers can see which module checks the bid
+A- **Complete picture:** data, function and behaviour are all shown
+? Which goal fails if the design says nothing about the data?
+! The third: a complete picture of data, function and behaviour.
+## Eight quality guidelines
+= A good design has a good architecture, is modular, has distinct representations, uses patterns and has clean interfaces.
+R- **Modular:** screening, scheduling and announcement are separate modules
+R- **Interfaces:** the scheduling module receives only the short-list
+A- **Modular:** user, item and bid handling are separate modules
+A- **Interfaces:** the closing module receives only the item id
+? Which guideline would a change from newspaper to web advertising test?
+! Modularity: the advertising part can change without touching screening.
+## FURPS quality attributes (Hewlett-Packard)
+@tree FURPS
+= FURPS: Functionality, Usability, Reliability, Performance, Supportability.
+R- **Functionality:** short-list, schedule, announce
+R- **Usability:** an application can be filled in a few minutes
+R- **Reliability:** no application is lost
+R- **Performance:** a result list is shown within seconds
+R- **Supportability:** HR can change the screening rules easily
+A- **Functionality:** list, bid, pay, close
+A- **Usability:** a buyer can bid in three clicks
+A- **Reliability:** a bid is stored even if the server restarts
+A- **Performance:** bids appear within 2 seconds
+A- **Supportability:** new payment methods can be added
+? Which letter is "the site shows a bid within 2 seconds"?
+! P: performance.
+## Assessing design quality: the technical review
+= Walk through the design with a team to find defects before coding starts.
+R- **Reviewers:** a developer, a tester, an HR representative
+R- **Questions:** does it cover every use case? Can the screening rule be changed?
+A- **Reviewers:** a developer, a tester, a seller
+A- **Questions:** does it handle two bids at once? What if payment fails?
+? Why include a user in the review?
+! A user spots missing needs that developers cannot see.
+## Generic task set for design
+@steps
+= Examine the requirements, choose an architecture, design data, interfaces and components, then review.
+R- **Choose architecture:** receive, screen, schedule, announce
+R- **Design data:** candidate, vacancy and interview records
+R- **Design interface:** application form and result page
+A- **Choose architecture:** layered: screens, rules, data
+A- **Design data:** user, item and bid records
+A- **Design interface:** item page, bid box and confirmation
+? What is the last design task in the set?
+! Review the design (a technical review) and refine it.
+
+=== Design Concepts (Part 1) | Apply abstraction and architecture to both cases; Show separation of concerns, modularity and information hiding; Judge cohesion and coupling
+## Abstraction
+@tree Abstraction
+= Abstraction hides detail and shows only what matters at one level.
+R- **High level:** "Select candidates"
+R- **Lower level:** check skills, check experience, rank, display
+A- **High level:** "Run the auction"
+A- **Lower level:** accept bids, update highest, close, notify
+? Is "bid" a data abstraction or a procedural abstraction in the auction?
+! Place bid is a procedural abstraction (a named sequence of steps); Bid as a record is a data abstraction.
+## Architecture and patterns
+= Architecture is the overall structure; a pattern is a proven solution to a repeated problem.
+R- **Architecture:** screens, rules, candidate file
+R- **Pattern:** a "workflow" pattern for step-by-step approval
+A- **Architecture:** screens, rules, bid database
+A- **Pattern:** an "observer" pattern to alert buyers when a bid changes
+? Name the pattern idea that alerts all watchers when the highest bid changes.
+! Observer: watchers are notified when the subject changes.
+## Separation of concerns and modularity
+@tree Modules
+= Divide a big problem into parts, each with one concern.
+R- **Application module:** receives and stores applications
+R- **Screening module:** applies the short-list rules
+R- **Scheduling module:** sets tests and interviews
+A- **Account module:** register and log in
+A- **Bidding module:** accept and store bids
+A- **Closing module:** pick the winner
+? What is gained by putting "closing" in its own module?
+! It can be tested and changed separately from bidding.
+## Information hiding
+= A module shows only what others need and hides how it works inside.
+R- **Shown:** shortlist(vacancy)
+R- **Hidden:** the exact scoring rule behind the short-list
+A- **Shown:** placeBid(item, amount)
+A- **Hidden:** how bids are stored and compared
+? Why is hiding the scoring rule helpful when rules change?
+! Only the screening module changes; no other module is affected.
+## Functional independence: cohesion and coupling
+@tree Cohesion and coupling
+= A good module has high cohesion (does one thing) and low coupling (depends little on others).
+R- **High cohesion:** a module that only schedules interviews
+R- **Low coupling:** scheduling receives only the short-list, not HR's whole database
+A- **High cohesion:** a module that only picks the highest bid
+A- **Low coupling:** it receives the bids of one item, not the whole system data
+? Is a module that "schedules interviews and prints offer letters" highly cohesive?
+! No: it does two unrelated jobs. Split it into two modules.
+
+=== Design Concepts (Part 2) and the Design Model | Apply refinement and refactoring; Find design classes; Name the design model elements
+## Refinement, aspects and refactoring
+@steps
+= Refinement adds detail step by step; aspects handle concerns that cut across modules; refactoring improves structure without changing behaviour.
+R- **Refine:** Short-list → check skills → compare with vacancy skills
+R- **Aspect:** logging who viewed a candidate record
+A- **Refine:** Close auction → find highest bid → mark winner → notify
+A- **Aspect:** security check used in many modules
+? Give an example of refactoring in the auction code.
+! Merging three copies of the "is this bid valid" check into one function, without changing behaviour.
+## Design classes
+@tree Design classes
+= Design classes refine analysis classes into user interface, business, process, persistent and system classes.
+R- **User interface class:** ApplicationForm
+R- **Business class:** Candidate, Vacancy
+R- **Process class:** Scheduler
+R- **Persistent class:** CandidateStore
+A- **User interface class:** BidScreen
+A- **Business class:** Item, Bid
+A- **Process class:** AuctionCloser
+A- **Persistent class:** BidStore
+? Which kind of class is AuctionCloser?
+! A process class: it controls the business classes.
+## Dimensions of the design model
+= The design model can be viewed by process (early to late) and by abstraction (high to low).
+R- **Early, high-level:** architecture of the recruitment system
+R- **Later, detailed:** the scheduling algorithm
+A- **Early, high-level:** architecture of the auction system
+A- **Later, detailed:** the bid-compare procedure
+? Which is more abstract: "architecture" or "component design"?
+! Architecture.
+## Data and architectural design elements
+@tree Data and architecture
+= Data design turns the ERD into data structures; architecture design shows the main modules and their connections.
+R- **Data design:** candidate, vacancy, interview tables from the ERD
+R- **Architecture:** receive → screen → schedule → announce
+A- **Data design:** user, item, bid, purchase tables from the ERD
+A- **Architecture:** screens → rules → database
+? Which analysis diagram becomes the data design?
+! The entity relationship diagram.
+## Interface design elements
+= Interface design covers the user interface, interfaces to other systems and interfaces between modules.
+R- **User interface:** application form, result page
+R- **External interface:** e-mail to candidates
+A- **User interface:** item page, bid box
+A- **External interface:** payment provider
+? Give one internal interface in the auction.
+! Bidding module to closing module: the item id and the list of bids.
+## Component-level and deployment-level elements
+= Component design details each module's inside; deployment design says where the parts run.
+R- **Component:** Screening module with its rules and data
+R- **Deployment:** web server, database server, HR computers
+A- **Component:** Bidding module with validation and storage
+A- **Deployment:** web servers for many buyers, a database server, a payment gateway
+? Why does the auction need more servers than recruitment?
+! Many buyers bid at the same time, so the load is higher and more evenly spread.
+
+=== Software Architecture and Architectural Styles | Say why architecture matters; Match each case to a style; Choose and judge a style
+## Why architecture is important
+= Architecture is a high-level picture that helps stakeholders talk, supports early decisions and makes reuse possible.
+R- **Communication:** HR and developers agree on the main modules
+R- **Early decisions:** web or desktop?
+A- **Communication:** owner and developers agree on the main modules
+A- **Early decisions:** how to handle many buyers?
+? Who uses the architecture diagram in the auction project?
+! Developers, testers, the owner (to see the structure) and operations staff.
+## What makes up a style
+@tree Style
+= A style has components, connectors, constraints and a way of seeing how the whole behaves.
+R- **Components:** screening module, candidate file
+R- **Connectors:** calls and data transfers
+A- **Components:** bid module, bid database
+A- **Connectors:** database queries and notifications
+? What does a connector do?
+! It joins components so that they can communicate.
+## Data-centered architecture
+= Many components share one central data store.
+R- **Fit:** HR, managers and interviewers all work on the candidate file
+A- **Fit:** all modules use the common bid database
+? What is a weakness of a shared data store?
+! It is a bottleneck and a single point of failure.
+## Data-flow architecture
+@steps
+= Data passes through a chain of filters.
+R- **Fit:** application → check form → short-list → schedule → announce
+A- **Fit:** bid → validate → compare → store → notify
+? When does a data-flow style fit poorly?
+! When the user keeps interacting in the middle of the work.
+## Call-and-return architecture
+@tree Call and return
+= A main program calls sub-programs, which call others.
+R- **Main:** Recruitment manager calls screening, scheduling, announcement
+A- **Main:** Auction manager calls register, list, bid, close
+? What is another name for this style?
+! Main program and subprograms (it can also appear as remote procedure calls).
+## Object-oriented and layered architectures
+@tree Layers
+= Object-oriented: objects pass messages. Layered: each layer uses the one below.
+AV: @arch_auction
+R- **Layers:** screens, business rules, candidate data
+R- **Objects:** Candidate, Vacancy, Interview send messages to each other
+A- **Layers:** screens, bidding rules, bid database
+A- **Objects:** Item, Bid and User objects exchange messages
+? What do the upper layers know about the lower layers?
+! They use them but the lower layers do not depend on the upper ones.
+## Choosing and assessing a style
+= Choose by comparing how well each style meets quality needs such as security, performance and change.
+R- **Need:** security and simple change: layered
+A- **Need:** speed and many users: layered with a central database and caching
+? Which quality is most important in the auction architecture?
+! Performance with correctness: many bids must be handled in order without errors.
+
+=== Architectural Design | Draw the context of both systems; Define archetypes; Refine into components and instantiate
+## The four steps
+@steps
+= Represent the system in context, define archetypes, refine into components, then instantiate.
+R- **Context:** recruitment system with job seekers, HR, managers, e-mail
+R- **Archetypes:** Candidate, Vacancy, Test, Interview
+A- **Context:** auction system with sellers, buyers, payment, notification
+A- **Archetypes:** User, Item, Bid, Purchase
+? What is the first step and why?
+! Represent the system in context: you must know what is outside before dividing the inside.
+## Step 1: architectural context diagram (ACD)
+= An ACD shows the system as one box with its neighbours.
+RV: @acd_recruit
+R- **Superordinate:** none; **subordinate:** e-mail service; **peers:** college placement portal
+AV: @acd_auction
+A- **Subordinate:** payment gateway, e-mail; **peers:** seller product database
+? What do the arrows on an ACD show?
+! The information exchanged between the system and its neighbours.
+## Step 2: defining archetypes
+@tree Archetypes
+= An archetype is an abstraction of a core idea in the system.
+R- **Node:** Candidate
+R- **Detector:** Application received
+R- **Controller:** Scheduler
+R- **Indicator:** Result status
+A- **Node:** Item
+A- **Detector:** Bid received
+A- **Controller:** Closer
+A- **Indicator:** Highest-bid display
+? Which archetype is the "highest bid" display on the item page?
+! Indicator.
+## Step 3: refining into components
+@steps
+= Split each archetype into the components that implement it.
+R- **Scheduler:** choose slot, notify candidate, record attendance
+A- **Closer:** find highest bid, mark winner, send confirmation
+? Which component of the Closer needs the payment gateway?
+! The component that arranges payment from the winner.
+## Step 4: instantiation
+= Show how the architecture applies to one concrete situation.
+R- **Instance:** the "Software developer" vacancy with 40 applications
+A- **Instance:** the "mobile phone" item with 12 bidders
+? What does instantiating show that the general design does not?
+! How the design behaves on real data and where it may fail.
+
+=== Pattern-Based Design | Apply context, problem, forces and solution; Choose patterns for both cases; Organise patterns in a table
+## Context, problem, forces, solution
+@steps
+= A pattern says in which context a problem occurs, what forces push on it, and the proven solution.
+R- **Context:** a multi-step selection process
+R- **Problem:** how to track each candidate's stage
+R- **Solution:** a state pattern
+A- **Context:** many buyers watching one item
+A- **Problem:** how to tell all of them when the bid changes
+A- **Solution:** the observer pattern
+? Give one force acting on the auction problem.
+! Timing: notifications must be quick. Cost: many buyers means many messages.
+## Kinds of patterns
+= Architectural, design and idiom (coding) patterns work at different levels.
+R- **Architectural:** layered
+R- **Design:** state
+R- **Idiom:** how a loop over applications is written
+A- **Architectural:** layered
+A- **Design:** observer
+A- **Idiom:** how bids are compared in code
+? Which level is "observer"?
+! A design pattern.
+## Frameworks and the pattern template
+= A framework gives reusable structure; a pattern template records name, intent, problem, forces and solution.
+R- **Framework:** a web framework that supplies forms and database access
+A- **Framework:** a web framework that supplies sessions, payments and database access
+? What does the template section "intent" say?
+! Why the pattern exists and what it achieves.
+## Pattern-based design in context
+= Patterns are chosen while designing architecture, components and user interface.
+R- **Architecture:** layered
+R- **Interface:** form wizard
+A- **Architecture:** layered
+A- **Interface:** bid box with live updates
+? Where would a "wizard" pattern help the recruitment case?
+! In the multi-page application form.
+## Pattern-based design tasks
+@steps
+= Examine the requirements, pick a pattern, adapt it and check it.
+R- **Pick:** state pattern for application status
+A- **Pick:** observer pattern for bid updates
+? What do you check after adapting a pattern?
+! That it solves the real problem and does not break other parts of the design.
+## Pattern-organizing table and common mistakes
+= A table organises patterns by problem; common mistakes include forcing a pattern where it does not fit.
+R- **Mistake:** adding a complicated pattern for a simple form
+A- **Mistake:** using a pattern only because it is popular
+? How can a pattern-organizing table help you choose?
+! You search it by the problem you have and see which patterns apply.
+
+=== Process and Project Metrics; Software Measurement | Choose metrics for both cases; Separate private from public metrics; Calculate size and function metrics
+## Metrics in process and project domains
+@tree Metrics
+= Process metrics improve the long-term process; project metrics control one project.
+R- **Process:** average days to fill a vacancy over a year
+R- **Project:** number of applications reviewed this week
+A- **Process:** defects found per release
+A- **Project:** bids processed per hour during the test
+? Which is the average of defects per release, process or project?
+! A process metric, because it spans many projects or releases.
+## Private and public metrics, and metrics etiquette
+= Individual metrics stay private; team results can be public; use metrics to improve, not to blame.
+R- **Private:** how many errors one developer found in their code
+R- **Public:** the team's defects per module
+A- **Private:** one tester's number of bugs reported
+A- **Public:** defects per release
+? Why should an individual's defect count stay private?
+! It is used for personal improvement; public use leads to fear and hidden errors.
+## Software measurement: direct and indirect
+@tree Measures
+= Direct measures (lines of code, defects) are counted; indirect measures (quality, complexity) are derived.
+R- **Direct:** lines of code, defects found, days taken
+R- **Indirect:** quality, maintainability
+A- **Direct:** lines of code, defects found, response time
+A- **Indirect:** reliability, usability
+? Is "defects per 1000 lines" direct or indirect?
+! Indirect: it is calculated from two direct measures.
+## Size-oriented metrics with calculations
+= Size-oriented metrics divide results by lines of code (KLOC).
+R- **Example:** 12,000 LOC, 60 defects, 24 person-months, Rs 960,000 → 5 defects per KLOC; 500 LOC per person-month; Rs 80 per LOC
+A- **Example:** 20,000 LOC, 100 defects, 40 person-months, Rs 2,000,000 → 5 defects per KLOC; 500 LOC per person-month; Rs 100 per LOC
+? Work out cost per LOC if the auction project cost Rs 2,000,000 for 20,000 LOC.
+! 2,000,000 / 20,000 = Rs 100 per LOC.
+## Function-oriented metrics: LOC versus FP
+= Function points measure functionality, not the number of lines, so they do not depend on the language.
+R- **Counts:** inputs (application form), outputs (result list), inquiries, files, external interfaces
+A- **Counts:** inputs (bid), outputs (confirmation), inquiries (view highest bid), files (bid database), interfaces (payment)
+? Why are function points better than LOC for comparing two teams that use different languages?
+! They measure what the system does for the user, not how many lines were written.
+## Object-oriented, use case and WebApp metrics
+= Class count, use case count and page count give a size estimate for object-oriented and web systems.
+R- **Count:** 6 use cases, 8 classes
+A- **Count:** 8 use cases, 6 classes, 12 pages
+? Which count is easiest to get early in the auction project?
+! The number of use cases, which is known right after requirements.
+
+=== Metrics for Software Quality; Exam Preparation | Apply Gilb's four measures; Calculate defect removal efficiency; Start a metrics programme
+## Four measures of quality (Gilb)
+@tree Quality measures
+= Correctness, maintainability, integrity and usability.
+R- **Correctness:** defects per KLOC
+R- **Maintainability:** time to change the screening rule
+R- **Integrity:** how well candidate data is protected
+R- **Usability:** time to complete an application
+A- **Correctness:** defects per KLOC
+A- **Maintainability:** time to add a payment method
+A- **Integrity:** protection of passwords and payments
+A- **Usability:** clicks to place a bid
+? Which measure is "time to add a payment method"?
+! Maintainability.
+## Defect removal efficiency (DRE)
+= DRE = E / (E + D): errors found before delivery divided by all errors found.
+R- **Example:** 45 errors found before release, 5 after → DRE = 45 / 50 = 0.90, or 90 percent
+A- **Example:** 90 errors found before release, 10 after → DRE = 90 / 100 = 0.90, or 90 percent
+? If 40 errors were found before release and 10 after, what is the DRE?
+! 40 / 50 = 0.80, or 80 percent.
+## Starting a metrics programme
+@steps
+= Define goals, define measures, collect data, analyse, improve.
+R- **Goal:** shorten the hiring time
+R- **Measure:** days from application to offer
+A- **Goal:** reduce failed bids
+A- **Measure:** failed bids per day
+? Which comes first: collecting data or defining the goal?
+! The goal: otherwise you collect data nobody needs.
+

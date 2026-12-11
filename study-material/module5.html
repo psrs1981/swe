@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5: Risk, Quality Management and Reengineering</title><link rel="stylesheet" href="board.css"></head><body>
+<div id="view"><div id="board"><section class="hub"><div class="tt"><div class="tth"><small>Software Engineering · Module 5</small><h1>Risk, Quality Management and Reengineering</h1><p>Teach from Class 1 to Class 9, left to right. Inside a class go top to bottom: Step 1, Step 2, Step 3… Just press <b>Next</b>.</p></div><table><tr><th style="width:150px">Order</th><th>What you teach</th></tr><tr class="node" data-zone="1" style="--c:#2563eb"><td><b>Class 1</b></td><td><strong>Risk strategies and software risks</strong><br><span>Reactive versus proactive → What is a software risk? Categories → Seven principles of risk management (SEI)</span></td></tr><tr class="node" data-zone="2" style="--c:#0d9488"><td><b>Class 2</b></td><td><strong>Risk identification</strong><br><span>The risk item checklist → Is the project at serious risk? Eleven questions → Impact assessment table</span></td></tr><tr class="node" data-zone="3" style="--c:#d97706"><td><b>Class 3</b></td><td><strong>Risk projection: risk table and risk exposure</strong><br><span>Four projection steps → The risk table → Risk and management concern → Risk exposure: the book's worked example</span></td></tr><tr class="node" data-zone="4" style="--c:#db2777"><td><b>Class 4</b></td><td><strong>Risk refinement, RMMM and the RMMM plan</strong><br><span>Risk refinement (CTC format) → Mitigation, monitoring and management → Cost of RMMM and the 80-20 rule → The RMMM plan and risk information sheet → Risk information sheet: “Delivery deadline will be tightened”</span></td></tr><tr class="node" data-zone="5" style="--c:#7c3aed"><td><b>Class 5</b></td><td><strong>Software quality and quality factors</strong><br><span>Garvin's eight quality dimensions → McCall's quality factors → ISO 9126 quality factors → The cost of fixing errors late</span></td></tr><tr class="node" data-zone="6" style="--c:#16a34a"><td><b>Class 6</b></td><td><strong>Reviews: defect amplification and formal technical reviews</strong><br><span>Defect amplification model → Without reviews → With reviews → Effort with and without reviews, and the review model → FTR: objectives and the review meeting → Review guidelines</span></td></tr><tr class="node" data-zone="7" style="--c:#dc2626"><td><b>Class 7</b></td><td><strong>Software quality assurance: tasks, goals, metrics</strong><br><span>Elements of SQA → The role of the SQA group → SQA tasks → SQA goals, attributes and metrics → Statistical SQA</span></td></tr><tr class="node" data-zone="8" style="--c:#0891b2"><td><b>Class 8</b></td><td><strong>Software reliability and safety; introduction to reengineering</strong><br><span>Measuring reliability → Software safety → Software maintenance and supportability</span></td></tr><tr class="node" data-zone="9" style="--c:#4f46e5"><td><b>Class 9</b></td><td><strong>Reengineering: BPR, software reengineering, reverse, restructure, forward</strong><br><span>Business process reengineering model → Software reengineering process model → Reverse engineering → Restructuring and forward engineering → Exam pattern: how to score 20 marks → Sample 20-mark questions → 20-mark model answers → 10-mark model answers → 5-mark model answers → Question bank map: where every question is answered → Module 5 summary</span></td></tr></table></div></section><section class="zone" data-n="1" style="--c:#2563eb"><header class="zh" data-where="Class 1 · Start"><small>CLASS 1 OF 9 · 30 MINUTES</small><h2>Risk strategies and software risks</h2><p>After this class students can:</p><ul><li>Compare reactive and proactive strategies</li><li>Classify software risks</li></ul><div class="say">Ask: "Your project demo is tomorrow and the laptop dies. Did you plan for that?"</div></header><article class="card" data-where="Class 1 · Step 1 of 4"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Reactive strategy</td><td>“At best, a reactive strategy monitors the project for likely risks. Resources are set aside to deal with them, should they become actual problems.” <small class="pg">Textbook p. 777</small></td></tr><tr><td>Proactive strategy</td><td>“A proactive strategy begins long before technical work is initiated. Potential risks are identified, their probability and impact are assessed, and they are ranked by importance.” <small class="pg">Textbook p. 777</small></td></tr><tr><td>Project risks</td><td>“Project risks threaten the project plan.” <small class="pg">Textbook p. 778</small></td></tr><tr><td>Technical risks</td><td>“Technical risks threaten the quality and timeliness of the software to be produced.” <small class="pg">Textbook p. 778</small></td></tr><tr><td>Business risks</td><td>“Business risks threaten the viability of the software to be built and often jeopardize the project or the product.” <small class="pg">Textbook p. 778</small></td></tr></table></div><div class="say">Dictate the first two. The rest are used in step 3.</div></article><article class="card" data-where="Class 1 · Step 2 of 4"><h3 class="ct"><i>Step 2</i>Reactive versus proactive</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5b</span></div>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🚒</i><div><b>Reactive</b><span>act after the problem happens ("fire-fighting mode")</span></div></li><li style="--k:#0d9488"><i>🛡️</i><div><b>Proactive</b><span>identify, assess, rank and plan before work starts</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th></th><th>Reactive</th><th>Proactive</th></tr>
+<tr><td>When</td><td>After something goes wrong</td><td>Long before technical work</td></tr>
+<tr><td>Action</td><td>Rush to fix; if that fails, crisis management</td><td>Avoid risk; keep a contingency plan</td></tr>
+<tr><td>Result</td><td>Project in real jeopardy</td><td>Controlled and effective response</td></tr>
+</table>
+<div class="book">Reactive risk strategies are laughingly called the “Indiana Jones school of risk management”: never worry until it happens, then say “Don’t worry, I’ll think of something!”</div></div><div class="say">The film example makes the difference easy to remember.</div></article><article class="card" data-where="Class 1 · Step 3 of 4"><h3 class="ct"><i>Step 3</i>What is a software risk? Categories</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5c</span></div>
+<p>A risk always has two characteristics: <b>uncertainty</b> (it may or may not happen) and <b>loss</b> (if it happens, there are unwanted consequences). A 100 percent certain "risk" is not a risk but a constraint.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>📅</i><div><b>Project risks</b><span>budget, schedule, staff, resources, requirements</span></div></li><li style="--k:#0d9488"><i>⚙️</i><div><b>Technical risks</b><span>design, interface, verification, new technology</span></div></li><li style="--k:#c2640a"><i>💼</i><div><b>Business risks</b><span>nobody wants it, or support is lost</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th>Business risk</th><th>Meaning</th></tr>
+<tr><td>Market risk</td><td>An excellent product that no one really wants</td></tr>
+<tr><td>Strategic risk</td><td>No longer fits the company's business strategy</td></tr>
+<tr><td>Sales risk</td><td>The sales force does not understand how to sell it</td></tr>
+<tr><td>Management risk</td><td>Senior management support is lost</td></tr>
+<tr><td>Budget risk</td><td>Budget or personnel commitment is lost</td></tr>
+</table>
+<div class="more"><h4>📖 In detail</h4><b>Charette's classification</b>
+<table>
+<tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Known</td><td>Found by careful study of the plan and environment</td><td>Unrealistic delivery date</td></tr>
+<tr><td>Predictable</td><td>Extrapolated from past projects</td><td>Staff turnover</td></tr>
+<tr><td>Unpredictable</td><td>The "joker in the deck"</td><td>Very hard to identify in advance</td></tr>
+</table></div></div><div class="say">Give a college-project example for each of the three main categories.</div></article><article class="card" data-where="Class 1 · Step 4 of 4"><h3 class="ct"><i>Step 4</i>Seven principles of risk management (SEI)</h3><div class="cb"><ol>
+<li>Maintain a global perspective.</li>
+<li>Take a forward-looking view.</li>
+<li>Encourage open communication.</li>
+<li>Integrate risk into the software process.</li>
+<li>Emphasize a continuous process.</li>
+<li>Develop a shared product vision.</li>
+<li>Encourage teamwork.</li>
+</ol></div><div class="say">The box is a ready 5-mark answer.</div></article></section><section class="zone" data-n="2" style="--c:#0d9488"><header class="zh" data-where="Class 2 · Start"><small>CLASS 2 OF 9 · 30 MINUTES</small><h2>Risk identification</h2><p>After this class students can:</p><ul><li>Use a risk item checklist</li><li>Name the four risk components</li></ul><div class="say">Say: "You cannot manage a risk you have not written down."</div></header><article class="card" data-where="Class 2 · Step 1 of 4"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Risk identification</td><td>“Risk identification is a systematic attempt to specify threats to the project plan (estimates, schedule, resource loading, etc.).” <small class="pg">Textbook p. 779</small></td></tr><tr><td>Performance risk</td><td>“The degree of uncertainty that the product will meet its requirements and be fit for its intended use.” <small class="pg">Textbook p. 781</small></td></tr><tr><td>Cost risk</td><td>“The degree of uncertainty that the project budget will be maintained.” <small class="pg">Textbook p. 781</small></td></tr><tr><td>Support risk</td><td>“The degree of uncertainty that the resultant software will be easy to correct, adapt, and enhance.” <small class="pg">Textbook p. 781</small></td></tr><tr><td>Schedule risk</td><td>“The degree of uncertainty that the project schedule will be maintained and that the product will be delivered on time.” <small class="pg">Textbook p. 781</small></td></tr></table></div><div class="say">The last four are called the risk components.</div></article><article class="card" data-where="Class 2 · Step 2 of 4"><h3 class="ct"><i>Step 2</i>The risk item checklist</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4a</span></div>
+<b>Generic risks</b> threaten every project. <b>Product-specific risks</b> need knowledge of this product; ask "What special characteristics of this product may threaten our project plan?"
+<div class="art"><p class="vh">Risk checklist</p><ul class="vl"><li style="--k:#2563eb"><i>📏</i><div><b>Product size</b><span>how big</span></div></li><li style="--k:#0d9488"><i>💼</i><div><b>Business impact</b><span>market and management</span></div></li><li style="--k:#c2640a"><i>👥</i><div><b>Stakeholders</b><span>skill and communication</span></div></li><li style="--k:#c0266d"><i>📋</i><div><b>Process definition</b><span>is it followed</span></div></li><li style="--k:#6d28d9"><i>🧰</i><div><b>Environment</b><span>tools</span></div></li><li style="--k:#15803d"><i>🚀</i><div><b>Technology</b><span>complexity, newness</span></div></li><li style="--k:#dc2626"><i>🎓</i><div><b>Staff</b><span>size and experience</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div></div><div class="say">Seven subcategories; draw them as spokes.</div></article><article class="card" data-where="Class 2 · Step 3 of 4"><h3 class="ct"><i>Step 3</i>Is the project at serious risk? Eleven questions</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4a</span></div>
+<ol>
+<li>Have top managers formally committed to support the project?</li>
+<li>Are end users enthusiastically committed?</li>
+<li>Are requirements fully understood?</li>
+<li>Have customers been involved fully in requirements?</li>
+<li>Do end users have realistic expectations?</li>
+<li>Is the project scope stable?</li>
+<li>Does the team have the right mix of skills?</li>
+<li>Are project requirements stable?</li>
+<li>Does the team have experience with the technology?</li>
+<li>Is the number of people adequate?</li>
+<li>Do all customers and users agree on its importance and requirements?</li>
+</ol>
+<p>Any "no" calls for mitigation, monitoring and management. The more "no" answers, the greater the risk.</p></div><div class="say">Let students answer these for their own mini project.</div></article><article class="card" data-where="Class 2 · Step 4 of 4"><h3 class="ct"><i>Step 4</i>Impact assessment table</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4a</span></div>
+<figure><img src="img/fig35_1.png" alt="Impact assessment"><figcaption><b class="t">Impact assessment <small style="color:#5b6478">(Pressman, 8th ed., Figure 35.1)</small></b><b>How to explain it:</b> Each of the four components is rated in one of four impact categories.</figcaption></figure>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Catastrophic</td><td>Mission failure; expected cost above $500K</td></tr>
+<tr><td>Critical</td><td>Mission success is questionable; $100K to $500K</td></tr>
+<tr><td>Marginal</td><td>Secondary mission degraded; $1K to $100K</td></tr>
+<tr><td>Negligible</td><td>Inconvenience only; less than $1K</td></tr>
+<tr><td>Rows 1 and 2</td><td>1 = effect of undetected errors; 2 = effect if the desired outcome is not achieved</td></tr>
+<tr><td>IOC</td><td>Initial operational capability (the first date the system can be used)</td></tr>
+</table></div><div class="say">Read one column from top to bottom to show how severity falls.</div></article></section><section class="zone" data-n="3" style="--c:#d97706"><header class="zh" data-where="Class 3 · Start"><small>CLASS 3 OF 9 · 30 MINUTES</small><h2>Risk projection: risk table and risk exposure</h2><p>After this class students can:</p><ul><li>Build and sort a risk table</li><li>Compute risk exposure</li></ul><div class="say">Ask: "Which is worse: a likely small problem or an unlikely disaster?"</div></header><article class="card" data-where="Class 3 · Step 1 of 5"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Risk projection</td><td>“Risk projection , also called risk estimation, attempts to rate each risk in two ways” <small class="pg">Textbook p. 781</small></td></tr></table></div><div class="say">The two ways are probability and consequences.</div></article><article class="card" data-where="Class 3 · Step 2 of 5"><h3 class="ct"><i>Step 2</i>Four projection steps</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4b</span></div>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>📊</i><div><b>Scale</b><span>of likelihood</span></div></li><li style="--k:#0d9488"><i>📝</i><div><b>Consequences</b><span>describe them</span></div></li><li style="--k:#c2640a"><i>💥</i><div><b>Impact</b><span>on project and product</span></div></li><li style="--k:#c0266d"><i>🎯</i><div><b>Accuracy</b><span>assess the projection</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<p>The aim is <b>prioritisation</b>, because no team can handle every risk with the same effort.</p></div><div class="say">One line per step is enough.</div></article><article class="card" data-where="Class 3 · Step 3 of 5"><h3 class="ct"><i>Step 3</i>The risk table</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4b</span></div>
+<figure><img src="img/fig35_2.png" alt="Sample risk table prior to sorting"><figcaption><b class="t">Sample risk table prior to sorting <small style="color:#5b6478">(Pressman, 8th ed., Figure 35.2)</small></b><b>How to explain it:</b> Each row is a risk with category, probability, impact and a pointer to its plan.</figcaption></figure>
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>PS</td><td>Product size risk</td></tr>
+<tr><td>BU</td><td>Business risk</td></tr>
+<tr><td>CU</td><td>Customer (stakeholder) risk</td></tr>
+<tr><td>TE</td><td>Technology risk</td></tr>
+<tr><td>DE</td><td>Development environment risk</td></tr>
+<tr><td>ST</td><td>Staff size and experience risk</td></tr>
+<tr><td>Impact 1 to 4</td><td>1 catastrophic, 2 critical, 3 marginal, 4 negligible</td></tr>
+<tr><td>RMMM</td><td>Pointer to the mitigation, monitoring and management plan</td></tr>
+</table>
+<b>Method:</b> list all risks, assign category, probability and impact, <b>sort</b> by probability and impact, then draw a <b>cutoff line</b>. Risks above the line are managed.</div><div class="say">The book writes PS as "project size"; the checklist calls it product size.</div></article><article class="card" data-where="Class 3 · Step 4 of 5"><h3 class="ct"><i>Step 4</i>Risk and management concern</h3><div class="cb"><figure><img src="img/fig35_3.png" alt="Risk and management concern"><figcaption><b class="t">Risk and management concern <small style="color:#5b6478">(Pressman, 8th ed., Figure 35.3)</small></b><b>How to explain it:</b> Concern depends on both impact and probability of occurrence.</figcaption></figure>
+<p>A high-impact but very improbable risk should not take much management time. High-impact risks with moderate to high probability, and low-impact risks with high probability, go forward to analysis.</p>
+<b>Impact depends on:</b> the <b>nature</b> of the risk (what problems), its <b>scope</b> (how severe and how widespread) and its <b>timing</b> (when and for how long).</div><div class="say">Point to the "disregard" corner of the figure.</div></article><article class="card" data-where="Class 3 · Step 5 of 5"><h3 class="ct"><i>Step 5</i>Risk exposure: the book's worked example</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q4b</span></div>
+<b>RE = P × C</b>, where P is the probability of the risk and C is the cost if it occurs.
+<div class="book"><b>Risk:</b> only 70 percent of the 60 reusable components will be used; 18 must be built. <b>Probability:</b> 80%. <b>Cost:</b> 18 × 100 LOC × $14 = $25,200. <b>Exposure:</b> RE = 0.80 × 25,200 ≈ $20,200.</div>
+<b>Use:</b> add RE of all risks above the cutoff to adjust the cost estimate. If RE is more than 50 percent of the project cost, question the project's viability.</div><div class="say">Give a second sum: P = 0.5, C = 40,000.</div></article></section><section class="zone" data-n="4" style="--c:#db2777"><header class="zh" data-where="Class 4 · Start"><small>CLASS 4 OF 9 · 30 MINUTES</small><h2>Risk refinement, RMMM and the RMMM plan</h2><p>After this class students can:</p><ul><li>Write a risk in CTC form</li><li>Explain mitigation, monitoring and management</li></ul><div class="say">Say: "Your best programmer may resign in the middle of the project. What do you do today?"</div></header><article class="card" data-where="Class 4 · Step 1 of 6"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>RMMM plan</td><td>“The RMMM plan documents all work performed as part of risk analysis and is used by the project manager as part of the overall project plan.” <small class="pg">Textbook p. 789</small></td></tr></table></div><div class="say">RMMM = Risk Mitigation, Monitoring and Management.</div></article><article class="card" data-where="Class 4 · Step 2 of 6"><h3 class="ct"><i>Step 2</i>Risk refinement (CTC format)</h3><div class="cb"><p>A general risk is broken into detailed risks, written as <b>condition, transition, consequence</b>:</p>
+<div class="book">Given that &lt;condition&gt; then there is concern that (possibly) &lt;consequence&gt;.</div>
+<b>Reuse risk, refined:</b>
+<ul>
+<li>Subcondition 1: some components were built by a third party that did not know the design standards.</li>
+<li>Subcondition 2: the interface standard is not yet final.</li>
+<li>Subcondition 3: some components use a language not supported on the target.</li>
+</ul></div><div class="say">The consequence stays the same; the causes become clearer.</div></article><article class="card" data-where="Class 4 · Step 3 of 6"><h3 class="ct"><i>Step 3</i>Mitigation, monitoring and management</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5i</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q1a</span><span class="m16"><b>⭐ Important for 16 marks:</b> Q3</span></div>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🛡️</i><div><b>Mitigation</b><span>avoid the risk</span></div></li><li style="--k:#0d9488"><i>🔭</i><div><b>Monitoring</b><span>watch the warning signs</span></div></li><li style="--k:#c2640a"><i>🧯</i><div><b>Management</b><span>act when it becomes real</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Book example: high staff turnover</b> (likelihood 0.70, impact critical).
+<table>
+<tr><th>Mitigation</th><th>Monitoring</th><th>Management and contingency</th></tr>
+<tr><td>Find the causes and remove those you control</td><td>Team attitude and pressure</td><td>Backup staff take over</td></tr>
+<tr><td>Spread information across the team</td><td>How well the team has jelled</td><td>Refocus resources, adjust schedule</td></tr>
+<tr><td>Set document standards; do peer reviews</td><td>Pay, benefits, jobs elsewhere</td><td>Leaving members do "knowledge transfer"</td></tr>
+<tr><td>Assign a backup for each critical person</td><td>Whether documents stand on their own</td><td>Newcomers get up to speed</td></tr>
+</table></div><div class="say">This one example answers most RMMM questions.</div></article><article class="card" data-where="Class 4 · Step 4 of 6"><h3 class="ct"><i>Step 4</i>Cost of RMMM and the 80-20 rule</h3><div class="cb"><div class="qbm"><span class="m16"><b>⭐ Important for 16 marks:</b> Q3</span></div>
+<ul>
+<li>RMMM steps cost money, so do a <b>cost-benefit analysis</b>.</li>
+<li>If RE is less than the cost of mitigation, only monitor the risk.</li>
+<li><b>Pareto rule:</b> about 80 percent of project risk comes from 20 percent of the risks. Put those in the plan.</li>
+<li>Risks also exist after delivery: <b>software safety and hazard analysis</b> looks at failures in the field.</li>
+</ul></div><div class="say">Ask whether it is worth paying a backup for every member.</div></article><article class="card" data-where="Class 4 · Step 5 of 6"><h3 class="ct"><i>Step 5</i>The RMMM plan and risk information sheet</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q1a, Q7b</span><span class="m16"><b>⭐ Important for 16 marks:</b> Q3</span></div>
+<p>The plan may be part of the project plan or a separate document. Some teams instead keep one <b>risk information sheet (RIS)</b> per risk, usually in a database.</p>
+<figure><img src="img/fig35_4.png" alt="Risk information sheet"><figcaption><b class="t">Risk information sheet <small style="color:#5b6478">(Pressman, 8th ed., Figure 35.4)</small></b><b>How to explain it:</b> One sheet records everything about one risk, here the reuse risk.</figcaption></figure>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td>Risk ID, date, prob, impact</td><td>Identification and rating</td></tr>
+<tr><td>Description</td><td>The risk in words</td></tr>
+<tr><td>Refinement/context</td><td>The subconditions</td></tr>
+<tr><td>Mitigation/monitoring</td><td>Steps to avoid and watch it</td></tr>
+<tr><td>Management/contingency plan/trigger</td><td>What to do, and the event that starts it</td></tr>
+<tr><td>Current status, originator, assigned</td><td>Progress and responsible persons</td></tr>
+</table>
+<b>Risk monitoring objectives:</b> (1) check whether predicted risks occur, (2) ensure aversion steps are applied, (3) collect information for future analysis.</div><div class="say">Ask students to fill one sheet for a risk of their own.</div></article><article class="card" data-where="Class 4 · Step 6 of 6"><h3 class="ct"><i>Step 6</i>Risk information sheet: “Delivery deadline will be tightened”</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q7b</span></div>
+<p><b>Question:</b> "Design a risk information sheet by refining the risk: 'Delivery deadline will be tightened'." Refine it first (CTC format: condition, transition, consequence), then fill the sheet.</p>
+<h4>Refinement (condition, transition, consequence)</h4>
+<ul><li><b>Condition:</b> the customer's market has a new competitor and the product is scheduled for release in 12 months.</li><li><b>Transition:</b> the customer/management announces that delivery must be 3 months earlier.</li><li><b>Consequence:</b> the team has less time for modeling, review and testing, so quality falls and the project overruns or ships with defects.</li></ul>
+<h4>Risk information sheet</h4>
+<table><tr><th>Field</th><th>Entry</th></tr>
+<tr><td>Risk ID / date / probability / impact</td><td>R-07 / today / 60% / Critical (impact 2 on a 1-4 scale)</td></tr>
+<tr><td>Description</td><td>Management or the customer may bring the delivery date forward.</td></tr>
+<tr><td>Refinement / context</td><td>Competitor activity, market pressure, fixed-price contract; sub-conditions listed above.</td></tr>
+<tr><td>Mitigation / monitoring</td><td>Build in increments so a useful core ships first; keep a 10% schedule buffer; keep key people; review the market and the customer's contact monthly; track velocity and the schedule weekly.</td></tr>
+<tr><td>Management / contingency plan, trigger</td><td>Trigger: written request or a slip of more than 5% of the milestones. Plan: release the must-have features only, hire contract staff, defer the "could have" features to the next release.</td></tr>
+<tr><td>Current status / originator / assigned to</td><td>Open / project manager / release manager</td></tr></table>
+<p>Compare with the general risk information sheet in the previous step: the format is the same, only the entries change.</p></div></article></section><section class="zone" data-n="5" style="--c:#7c3aed"><header class="zh" data-where="Class 5 · Start"><small>CLASS 5 OF 9 · 30 MINUTES</small><h2>Software quality and quality factors</h2><p>After this class students can:</p><ul><li>Define software quality</li><li>Explain McCall and ISO 9126 factors</li></ul><div class="say">Ask: "Name one app you call high quality. Why?"</div></header><article class="card" data-where="Class 5 · Step 1 of 5"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Software quality</td><td>“An effective software process applied in a manner that creates a useful product that provides measurable value for those who produce it and those who use it.” <small class="pg">Textbook p. 413</small></td></tr><tr><td>Correctness</td><td>“The extent to which a program satisfies its specification and fulfills the customer’s mission objectives.” <small class="pg">Textbook p. 415</small></td></tr><tr><td>Reliability</td><td>“The extent to which a program can be expected to perform its intended function with required precision.” <small class="pg">Textbook p. 416</small></td></tr></table></div><div class="say">Three parts of the first definition: effective process, useful product, value.</div></article><article class="card" data-where="Class 5 · Step 2 of 5"><h3 class="ct"><i>Step 2</i>Garvin's eight quality dimensions</h3><div class="cb"><table>
+<tr><th>Dimension</th><th>Question it asks</th></tr>
+<tr><td>Performance</td><td>Does it deliver the functions that give value?</td></tr>
+<tr><td>Feature</td><td>Does it surprise and delight first-time users?</td></tr>
+<tr><td>Reliability</td><td>Does it work without failure?</td></tr>
+<tr><td>Conformance</td><td>Does it follow the standards?</td></tr>
+<tr><td>Durability</td><td>Can it be changed without side effects?</td></tr>
+<tr><td>Serviceability</td><td>Can it be fixed in a short time?</td></tr>
+<tr><td>Aesthetics</td><td>Is it elegant?</td></tr>
+<tr><td>Perception</td><td>What does the user already believe about it?</td></tr>
+</table></div><div class="say">These are "soft" factors, mostly judged by opinion.</div></article><article class="card" data-where="Class 5 · Step 3 of 5"><h3 class="ct"><i>Step 3</i>McCall's quality factors</h3><div class="cb"><figure><img src="img/fig19_1.png" alt="McCall&#x27;s software quality factors"><figcaption><b class="t">McCall's software quality factors <small style="color:#5b6478">(Pressman, 8th ed., Figure 19.1)</small></b><b>How to explain it:</b> Eleven factors in three views of a product.</figcaption></figure>
+<table>
+<tr><th>View</th><th>Factors</th></tr>
+<tr><td>Product operation (using it)</td><td>Correctness, reliability, efficiency, integrity, usability</td></tr>
+<tr><td>Product revision (changing it)</td><td>Maintainability, flexibility, testability</td></tr>
+<tr><td>Product transition (moving it)</td><td>Portability, reusability, interoperability</td></tr>
+</table>
+<table>
+<tr><th>Factor</th><th>Meaning</th></tr>
+<tr><td>Efficiency</td><td>Computing resources and code needed</td></tr>
+<tr><td>Integrity</td><td>Control of unauthorised access</td></tr>
+<tr><td>Usability</td><td>Effort to learn and operate</td></tr>
+<tr><td>Maintainability</td><td>Effort to locate and fix an error</td></tr>
+<tr><td>Flexibility</td><td>Effort to modify the program</td></tr>
+<tr><td>Testability</td><td>Effort to test it</td></tr>
+<tr><td>Portability</td><td>Effort to move to another environment</td></tr>
+<tr><td>Reusability</td><td>How far parts can be reused</td></tr>
+<tr><td>Interoperability</td><td>Effort to couple with another system</td></tr>
+</table></div><div class="say">Draw the triangle: operation, revision, transition.</div></article><article class="card" data-where="Class 5 · Step 4 of 5"><h3 class="ct"><i>Step 4</i>ISO 9126 quality factors</h3><div class="cb"><table>
+<tr><th>Attribute</th><th>Sub-attributes</th></tr>
+<tr><td>Functionality</td><td>Suitability, accuracy, interoperability, compliance, security</td></tr>
+<tr><td>Reliability</td><td>Maturity, fault tolerance, recoverability</td></tr>
+<tr><td>Usability</td><td>Understandability, learnability, operability</td></tr>
+<tr><td>Efficiency</td><td>Time behaviour, resource behaviour</td></tr>
+<tr><td>Maintainability</td><td>Analyzability, changeability, stability, testability</td></tr>
+<tr><td>Portability</td><td>Adaptability, installability, conformance, replaceability</td></tr>
+</table>
+<p>These factors are mostly measured <b>indirectly</b>, and make a good checklist.</p></div><div class="say">Memory aid: FRUEMP.</div></article><article class="card" data-where="Class 5 · Step 5 of 5"><h3 class="ct"><i>Step 5</i>The cost of fixing errors late</h3><div class="cb"><figure><img src="img/fig19_2.png" alt="Relative cost of correcting errors and defects"><figcaption><b class="t">Relative cost of correcting errors and defects <small style="color:#5b6478">(Pressman, 8th ed., Figure 19.2)</small></b><b>How to explain it:</b> The same error costs far more to fix the later it is found.</figcaption></figure>
+<p>From about $139 at requirements to about $14,102 in maintenance. This is the reason for reviews, the next class.</p></div><div class="say">Ask students to read the two end values from the graph.</div></article></section><section class="zone" data-n="6" style="--c:#16a34a"><header class="zh" data-where="Class 6 · Start"><small>CLASS 6 OF 9 · 30 MINUTES</small><h2>Reviews: defect amplification and formal technical reviews</h2><p>After this class students can:</p><ul><li>Explain the defect amplification model</li><li>Conduct a formal technical review</li></ul><div class="say">Say: "A spelling mistake in a draft is cheap. The same mistake printed on 10,000 certificates is not."</div></header><article class="card" data-where="Class 6 · Step 1 of 7"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Defect amplification model</td><td>“…can be used to illustrate the generation and detection of errors during the design and code generation actions of a software process.” <small class="pg">Textbook p. 432</small></td></tr><tr><td>Formal technical review</td><td>“A formal technical review (FTR) is a software quality control activity performed by software engineers (and others).” <small class="pg">Textbook p. 440</small></td></tr></table></div><div class="say">The primary aim of reviews: find errors before they become defects.</div></article><article class="card" data-where="Class 6 · Step 2 of 7"><h3 class="ct"><i>Step 2</i>Defect amplification model</h3><div class="cb"><div class="qbm"><span class="m16"><b>⭐ Important for 16 marks:</b> Q8</span></div>
+<figure><img src="img/fig20_1.png" alt="Defect amplification model"><figcaption><b class="t">Defect amplification model <small style="color:#5b6478">(Pressman, 8th ed., Figure 20.1)</small></b><b>How to explain it:</b> Each box is one software engineering action.</figcaption></figure>
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Errors from previous step</td><td>Errors coming in</td></tr>
+<tr><td>Errors passed through</td><td>Old errors the review did not catch</td></tr>
+<tr><td>Amplified errors 1 : x</td><td>One old error grows into x errors</td></tr>
+<tr><td>Newly generated errors</td><td>Mistakes made in this step</td></tr>
+<tr><td>Percent efficiency for error detection</td><td>Share of errors the review removes</td></tr>
+<tr><td>Errors passed to next step</td><td>What goes forward</td></tr>
+</table></div><div class="say">Explain one box fully before showing the chains.</div></article><article class="card" data-where="Class 6 · Step 3 of 7"><h3 class="ct"><i>Step 3</i>Without reviews</h3><div class="cb"><figure><img src="img/fig20_2.png" alt="Defect amplification, no reviews"><figcaption><b class="t">Defect amplification, no reviews <small style="color:#5b6478">(Pressman, 8th ed., Figure 20.2)</small></b><b>How to explain it:</b> 10 preliminary design errors grow to 94 before testing; 12 reach the user.</figcaption></figure>
+<p>Each test step is assumed to remove 50 percent: 94 → 47 → 24 → <b>12 latent errors</b>.</p></div><div class="say">Follow the numbers along the arrows with the class.</div></article><article class="card" data-where="Class 6 · Step 4 of 7"><h3 class="ct"><i>Step 4</i>With reviews</h3><div class="cb"><figure><img src="img/fig20_3.png" alt="Defect amplification, reviews conducted"><figcaption><b class="t">Defect amplification, reviews conducted <small style="color:#5b6478">(Pressman, 8th ed., Figure 20.3)</small></b><b>How to explain it:</b> The same process with reviews: only 24 errors before testing and 3 latent errors.</figcaption></figure>
+<table>
+<tr><th></th><th>No reviews</th><th>With reviews</th></tr>
+<tr><td>Errors before testing</td><td>94</td><td>24</td></tr>
+<tr><td>Latent errors released</td><td>12</td><td>3</td></tr>
+<tr><td>Total cost (cost units)</td><td>2177</td><td>783</td></tr>
+</table>
+<p>Cost units per error: 1.5 design, 6.5 before test, 15 during test, 67 after release.</p></div><div class="say">"You can pay now or pay much more later."</div></article><article class="card" data-where="Class 6 · Step 5 of 7"><h3 class="ct"><i>Step 5</i>Effort with and without reviews, and the review model</h3><div class="cb"><figure><img src="img/fig20_4.png" alt="Effort expended with and without reviews"><figcaption><b class="t">Effort expended with and without reviews <small style="color:#5b6478">(Pressman, 8th ed., Figure 20.4)</small></b><b>How to explain it:</b> Reviews cost more effort early but less later, and deployment comes sooner.</figcaption></figure>
+<figure><img src="img/fig20_5.png" alt="Reference model for technical reviews"><figcaption><b class="t">Reference model for technical reviews <small style="color:#5b6478">(Pressman, 8th ed., Figure 20.5)</small></b><b>How to explain it:</b> A review has four elements around it.</figcaption></figure>
+<table>
+<tr><th>Element</th><th>Meaning</th></tr>
+<tr><td>Planning and preparation</td><td>Getting ready before the meeting</td></tr>
+<tr><td>Meeting structure</td><td>How the meeting runs</td></tr>
+<tr><td>Roles individuals play</td><td>Leader, recorder, producer, reviewers</td></tr>
+<tr><td>Correction and verification</td><td>Fixing errors and checking the fixes</td></tr>
+</table>
+<p>In figure 20.4 "inspections" means reviews.</p></div><div class="say">Compare the two curves at the deployment point.</div></article><article class="card" data-where="Class 6 · Step 6 of 7"><h3 class="ct"><i>Step 6</i>FTR: objectives and the review meeting</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5h</span><span class="m16"><b>⭐ Important for 16 marks:</b> Q8</span></div>
+<b>Objectives:</b> (1) uncover errors in function, logic or implementation; (2) verify requirements are met; (3) ensure standards are followed; (4) achieve uniform development; (5) make projects manageable. It also trains juniors and gives backup. Walkthroughs and inspections are kinds of FTR.
+<b>Constraints:</b> 3 to 5 people; at most 2 hours of preparation each; meeting under 2 hours.
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>👩‍💻</i><div><b>Producer</b><span>says the work is ready</span></div></li><li style="--k:#0d9488"><i>🧑‍💼</i><div><b>Review leader</b><span>checks, distributes, sets agenda</span></div></li><li style="--k:#c2640a"><i>🔍</i><div><b>Reviewers</b><span>prepare 1 to 2 hours</span></div></li><li style="--k:#c0266d"><i>📝</i><div><b>Meeting</b><span>walkthrough; recorder notes issues</span></div></li><li style="--k:#6d28d9"><i>✅</i><div><b>Decision</b><span>accept, reject or accept provisionally</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Outputs:</b> review issues list and a one-page summary report that answers: What was reviewed? Who reviewed it? What were the findings and conclusions?</div><div class="say">Role-play a five-minute review of a small program.</div></article><article class="card" data-where="Class 6 · Step 7 of 7"><h3 class="ct"><i>Step 7</i>Review guidelines</h3><div class="cb"><div class="qbm"><span class="m16"><b>⭐ Important for 16 marks:</b> Q8</span></div>
+<ol>
+<li>Review the product, not the producer.</li>
+<li>Set an agenda and maintain it.</li>
+<li>Limit debate and rebuttal.</li>
+<li>Point out problems; do not solve them all in the meeting.</li>
+<li>Take written notes.</li>
+<li>Limit participants and insist on preparation.</li>
+<li>Develop a checklist for each product.</li>
+<li>Allocate time and resources for reviews.</li>
+<li>Train all reviewers.</li>
+<li>Review your early reviews.</li>
+</ol>
+<div class="more"><h4>📖 In detail</h4><b>Sample-driven reviews:</b> when time is short, inspect a fraction of every work product, estimate the faults, sort, and give full FTRs to the most error-prone ones.</div></div><div class="say">Guideline 1 is the one students remember.</div></article></section><section class="zone" data-n="7" style="--c:#dc2626"><header class="zh" data-where="Class 7 · Start"><small>CLASS 7 OF 9 · 30 MINUTES</small><h2>Software quality assurance: tasks, goals, metrics</h2><p>After this class students can:</p><ul><li>List SQA tasks</li><li>Map goals to attributes and metrics</li><li>Apply statistical SQA</li></ul><div class="say">Ask: "Who is responsible for quality: only testers?"</div></header><article class="card" data-where="Class 7 · Step 1 of 6"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Software quality assurance</td><td>“Software quality assurance encompasses a broad range of concerns and activities that focus on the management of software quality.” <small class="pg">Textbook p. 449</small></td></tr><tr><td>Quality assurance system</td><td>“A quality assurance system may be defined as the organizational structure, responsibilities, procedures, processes, and resources for implementing quality management” <small class="pg">Textbook p. 460</small></td></tr></table></div><div class="say">The SQA group acts as the customer's in-house representative.</div></article><article class="card" data-where="Class 7 · Step 2 of 6"><h3 class="ct"><i>Step 2</i>Elements of SQA</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5f</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q5a, Q7a</span></div>
+<table>
+<tr><th>Element</th><th>Job of SQA</th></tr>
+<tr><td>Standards</td><td>See that adopted standards are followed</td></tr>
+<tr><td>Reviews and audits</td><td>Check that quality guidelines are followed</td></tr>
+<tr><td>Testing</td><td>Ensure testing is planned and efficient</td></tr>
+<tr><td>Error and defect collection</td><td>Measure, to improve</td></tr>
+<tr><td>Change management</td><td>Ensure changes are controlled</td></tr>
+<tr><td>Education</td><td>Lead process improvement and training</td></tr>
+<tr><td>Vendor management</td><td>Set quality requirements for suppliers</td></tr>
+<tr><td>Security management</td><td>Protect data and software</td></tr>
+<tr><td>Safety</td><td>Assess the effect of failures</td></tr>
+<tr><td>Risk management</td><td>Ensure it is done and plans exist</td></tr>
+</table></div><div class="say">Everyone has SQA responsibility: engineers, managers, customers, salespeople and the SQA group.</div></article><article class="card" data-where="Class 7 · Step 3 of 6"><h3 class="ct"><i>Step 3</i>The role of the SQA group</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q5a</span></div>
+<p>The <b>SQA group</b> is the team of people, separate from the developers, who serve as the customer's in-house representative: they assure that the product is built to meet quality standards.</p>
+<h4>Role: how the SQA group improves quality</h4>
+<ol><li><b>Prepares an SQA plan</b> for the project: evaluations, audits, standards, error reporting and records.</li>
+<li><b>Participates in developing the project's software process description</b> and checks it against company policy and standards.</li>
+<li><b>Reviews software engineering activities</b> to verify compliance with the defined process.</li>
+<li><b>Audits designated work products</b> to check compliance with the defined process and reports the results.</li>
+<li><b>Ensures that deviations are documented</b> and handled according to a documented procedure.</li>
+<li><b>Records any noncompliance</b> and reports it to senior management; tracks the problems until resolved.</li>
+<li>Coordinates the control and management of change and helps collect and analyse software metrics.</li></ol>
+<p>Independence: the group reports to a manager outside the project, so quality problems are not hidden for the sake of the schedule.</p></div></article><article class="card" data-where="Class 7 · Step 4 of 6"><h3 class="ct"><i>Step 4</i>SQA tasks</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5f</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q2a, Q5b, Q7a, Q10b</span></div>
+<p>An independent SQA group:</p>
+<ol>
+<li><b>Prepares an SQA plan</b> for the project.</li>
+<li><b>Participates</b> in developing the process description.</li>
+<li><b>Reviews</b> software engineering activities for compliance with the process.</li>
+<li><b>Audits</b> selected work products.</li>
+<li><b>Ensures deviations are documented</b> and handled by a procedure.</li>
+<li><b>Records noncompliance</b> and reports it to senior management.</li>
+</ol>
+<p>It also coordinates change control and helps to collect metrics.</p></div><div class="say">The syllabus names "SQA tasks, goals and metrics": these six are the tasks.</div></article><article class="card" data-where="Class 7 · Step 5 of 6"><h3 class="ct"><i>Step 5</i>SQA goals, attributes and metrics</h3><div class="cb"><div class="qbm"><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q2a</span></div>
+<figure><img src="img/fig21_1.png" alt="Software quality goals, attributes, and metrics"><figcaption><b class="t">Software quality goals, attributes, and metrics <small style="color:#5b6478">(Pressman, 8th ed., Figure 21.1)</small></b><b>How to explain it:</b> Each goal has attributes, and each attribute has something we can count.</figcaption></figure>
+<table>
+<tr><th>Goal</th><th>Meaning</th><th>Sample metric</th></tr>
+<tr><td>Requirement quality</td><td>Correct, complete, consistent requirements</td><td>Number of TBA/TBD items</td></tr>
+<tr><td>Design quality</td><td>Design is good and matches requirements</td><td>Number of patterns used</td></tr>
+<tr><td>Code quality</td><td>Follows standards and is maintainable</td><td>Cyclomatic complexity</td></tr>
+<tr><td>QC effectiveness</td><td>Review and test effort is well used</td><td>Errors found and their criticality</td></tr>
+</table>
+<b>TBA, TBD</b> mean "to be announced" and "to be determined".</div><div class="say">Learn four goals with two attributes each.</div></article><article class="card" data-where="Class 7 · Step 6 of 6"><h3 class="ct"><i>Step 6</i>Statistical SQA</h3><div class="cb"><ol>
+<li>Collect and categorise errors and defects.</li>
+<li>Trace each to its underlying cause.</li>
+<li>Use the <b>Pareto principle</b>: isolate the 20 percent of causes (the "vital few") behind 80 percent of defects.</li>
+<li>Correct those causes.</li>
+</ol>
+<figure><img src="img/fig21_2.png" alt="Data collection for statistical SQA"><figcaption><b class="t">Data collection for statistical SQA <small style="color:#5b6478">(Pressman, 8th ed., Figure 21.2)</small></b><b>How to explain it:</b> Counts of errors by cause and seriousness.</figcaption></figure>
+<table>
+<tr><th>Code</th><th>Cause</th></tr>
+<tr><td>IES</td><td>Incomplete or erroneous specifications</td></tr>
+<tr><td>MCC</td><td>Misinterpretation of customer communication</td></tr>
+<tr><td>IDS</td><td>Intentional deviation from specifications</td></tr>
+<tr><td>VPS</td><td>Violation of programming standards</td></tr>
+<tr><td>EDR</td><td>Error in data representation</td></tr>
+<tr><td>ICI</td><td>Inconsistent component interface</td></tr>
+<tr><td>EDL</td><td>Error in design logic</td></tr>
+<tr><td>IET</td><td>Incomplete or erroneous testing</td></tr>
+<tr><td>IID</td><td>Inaccurate or incomplete documentation</td></tr>
+<tr><td>PLT</td><td>Error in programming language translation of design</td></tr>
+<tr><td>HCI</td><td>Ambiguous or inconsistent human/computer interface</td></tr>
+<tr><td>MIS</td><td>Miscellaneous</td></tr>
+</table>
+<p>IES, MCC and EDR are the vital few: <b>53 percent</b> of all errors.</p>
+<div class="more"><h4>📖 In detail</h4><b>Six Sigma</b> (6 standard deviations, 3.4 defects per million). Core steps: define, measure, analyze. To improve an existing process add improve and control (<b>DMAIC</b>); for a new process add design and verify (<b>DMADV</b>).</div></div><div class="say">Ask which three bars they would attack first.</div></article></section><section class="zone" data-n="8" style="--c:#0891b2"><header class="zh" data-where="Class 8 · Start"><small>CLASS 8 OF 9 · 30 MINUTES</small><h2>Software reliability and safety; introduction to reengineering</h2><p>After this class students can:</p><ul><li>Compute MTBF and availability</li><li>Explain why software needs maintenance</li></ul><div class="say">Ask: "Which is better: fails once a month for a day, or once a day for a second?"</div></header><article class="card" data-where="Class 8 · Step 1 of 4"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Software reliability</td><td>“…the probability of failure-free operation of a computer program in a specified environment for a specified time” <small class="pg">Textbook p. 458</small></td></tr><tr><td>Software availability</td><td>“Software availability is the probability that a program is operating according to requirements at a given point in time” <small class="pg">Textbook p. 459</small></td></tr><tr><td>Software safety</td><td>“Software safety is a software quality assurance activity that focuses on the identification and assessment of potential hazards that may affect software negatively and cause an entire system to fail.” <small class="pg">Textbook p. 459</small></td></tr><tr><td>Maintainability</td><td>“…maintainability is a qualitative indication of the ease with which existing software can be corrected, adapted, or enhanced.” <small class="pg">Textbook p. 796</small></td></tr></table></div><div class="say">Reliability is a probability, so it lies between 0 and 1.</div></article><article class="card" data-where="Class 8 · Step 2 of 4"><h3 class="ct"><i>Step 2</i>Measuring reliability</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5g</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q1b, Q6a</span></div>
+<b>Failure</b> means nonconformance to requirements. Software does not wear out: failures come from design or implementation problems.
+<div class="book">Program X has reliability 0.999 over eight processing hours: in 1000 such runs it is likely to work correctly 999 times.</div>
+<pre>
+MTBF = MTTF + MTTR
+Availability = MTTF / (MTTF + MTTR) x 100%
+</pre>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>MTTF</td><td>Mean time to failure</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>MTBF</td><td>Mean time between failures</td></tr>
+<tr><td>FIT</td><td>Failures in one billion hours of operation</td></tr>
+</table>
+<b>Course example:</b> MTTF = 990 h, MTTR = 10 h. MTBF = 1000 h; availability = 99%.</div><div class="say">Ask them to find availability when MTTR drops to 1 hour.</div></article><article class="card" data-where="Class 8 · Step 3 of 4"><h3 class="ct"><i>Step 3</i>Software safety</h3><div class="cb"><p>Hazards are identified and ranked, analysed (fault tree analysis, real-time logic, Petri nets), and then safety requirements are specified.</p>
+<div class="book"><b>Cruise control hazards:</b> uncontrolled acceleration; no response to the brake; does not engage; slowly loses or gains speed.</div>
+<table>
+<tr><th>Reliability</th><th>Safety</th></tr>
+<tr><td>How likely is a failure?</td><td>Can a failure lead to a mishap?</td></tr>
+<tr><td>Statistical analysis</td><td>Looks at the whole system and environment</td></tr>
+</table></div><div class="say">This difference is a good 5-mark question.</div></article><article class="card" data-where="Class 8 · Step 4 of 4"><h3 class="ct"><i>Step 4</i>Software maintenance and supportability</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5a</span></div>
+<p>Software organisations may spend as much as <b>60 to 70 percent</b> of resources on maintenance: old software, many modifications, and original developers who have left.</p>
+<b>Maintainable software</b> has good modularity, uses design patterns, follows coding standards, has passed quality assurance, and helps the person who will change it.
+<b>Supportability</b> is the ability to support a system over its whole life: tools, people, defect database and end-user help.
+<div class="more"><h4>📖 In detail</h4><b>Lehman's laws (selection):</b> continuing change, increasing complexity, continuing growth and declining quality. Software that is used must keep changing, and gets more complex unless work is done to control it.</div></div><div class="say">Ask how old the software in their bank might be.</div></article></section><section class="zone" data-n="9" style="--c:#4f46e5"><header class="zh" data-where="Class 9 · Start"><small>CLASS 9 OF 9 · 30 MINUTES</small><h2>Reengineering: BPR, software reengineering, reverse, restructure, forward</h2><p>After this class students can:</p><ul><li>Explain the BPR and reengineering models</li><li>Distinguish reverse, restructuring and forward engineering</li></ul><div class="say">Say: "You bought an old house cheaply. Repaint, remodel or rebuild?"</div></header><article class="card" data-where="Class 9 · Step 1 of 12"><h3 class="ct"><i>Step 1</i>Key definitions for this class</h3><div class="cb"><p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Business process</td><td>“…a set of logically related tasks performed to achieve a defined business outcome” <small class="pg">Textbook p. 798</small></td></tr><tr><td>Business process reengineering</td><td>“…the search for, and the implementation of, radical change in business process to achieve breakthrough results.” <small class="pg">Textbook p. 798</small></td></tr><tr><td>Reverse engineering</td><td>“Reverse engineering for software is the process of analyzing a program in an effort to create a representation of the program at a higher level of abstraction than source code.” <small class="pg">Textbook p. 803</small></td></tr><tr><td>Restructuring</td><td>“Software restructuring modifies source code and/or data in an effort to make it amenable to future changes.” <small class="pg">Textbook p. 808</small></td></tr><tr><td>Forward engineering</td><td>“Forward engineering not only recovers design information from existing software but uses this information to alter or reconstitute the existing system in an effort to improve its overall quality.” <small class="pg">Textbook p. 804</small></td></tr></table></div><div class="say">BPR is about the business; the other three are about the software.</div></article><article class="card" data-where="Class 9 · Step 2 of 12"><h3 class="ct"><i>Step 2</i>Business process reengineering model</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5j</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q6b, Q10a</span></div>
+<p>A business is a hierarchy: business → business systems → processes → subprocesses. Examples of processes: hiring an employee, paying suppliers.</p>
+<figure><img src="img/fig36_1.png" alt="A BPR model"><figcaption><b class="t">A BPR model <small style="color:#5b6478">(Pressman, 8th ed., Figure 36.1)</small></b><b>How to explain it:</b> Six activities; the work is iterative, with no end.</figcaption></figure>
+<table>
+<tr><th>Activity</th><th>What happens</th></tr>
+<tr><td>Business definition</td><td>Goals: cost, time, quality, people development</td></tr>
+<tr><td>Process identification</td><td>Find and rank critical processes</td></tr>
+<tr><td>Process evaluation</td><td>Analyse and measure the existing process</td></tr>
+<tr><td>Process specification and design</td><td>Write use cases; design new tasks</td></tr>
+<tr><td>Prototyping</td><td>Test the new process</td></tr>
+<tr><td>Refinement and instantiation</td><td>Improve it and put it into the business</td></tr>
+</table></div><div class="say">Use college admission as the process and walk through the six steps.</div></article><article class="card" data-where="Class 9 · Step 3 of 12"><h3 class="ct"><i>Step 3</i>Software reengineering process model</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5a, 2-mark 5d</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q9a</span></div>
+<figure><img src="img/fig36_2.png" alt="A software reengineering process model"><figcaption><b class="t">A software reengineering process model <small style="color:#5b6478">(Pressman, 8th ed., Figure 36.2)</small></b><b>How to explain it:</b> A cycle of six activities.</figcaption></figure>
+<table>
+<tr><th>Activity</th><th>What happens</th></tr>
+<tr><td>Inventory analysis</td><td>List all applications; pick candidates</td></tr>
+<tr><td>Document restructuring</td><td>Create only the documentation needed</td></tr>
+<tr><td>Reverse engineering</td><td>Recover the design from the code</td></tr>
+<tr><td>Code restructuring</td><td>Rewrite badly structured modules</td></tr>
+<tr><td>Data restructuring</td><td>Rebuild weak data architecture</td></tr>
+<tr><td>Forward engineering</td><td>Rebuild with improved quality</td></tr>
+</table>
+<b>House rules:</b> inspect first; remodel if the structure is sound; understand the old before rebuilding; use modern material; be disciplined.</div><div class="say">Students should write the six names in order.</div></article><article class="card" data-where="Class 9 · Step 4 of 12"><h3 class="ct"><i>Step 4</i>Reverse engineering</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5e</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q2b</span></div>
+<figure><img src="img/fig36_3.png" alt="The reverse engineering process"><figcaption><b class="t">The reverse engineering process <small style="color:#5b6478">(Pressman, 8th ed., Figure 36.3)</small></b><b>How to explain it:</b> Dirty code is cleaned, abstractions are extracted and the specification is refined.</figcaption></figure>
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Dirty source code</td><td>Unstructured original code</td></tr>
+<tr><td>Clean source code</td><td>Contains only structured constructs</td></tr>
+<tr><td>Extract abstractions</td><td>Core step: work out processing, interface and database</td></tr>
+<tr><td>Initial and final specification</td><td>First draft, then refined and simplified</td></tr>
+</table>
+<b>Issues:</b> abstraction level, completeness, interactivity, directionality (one-way or two-way).
+<b>Reverse engineering of:</b> data (internal structures, database), processing (system, program, component, pattern, statement) and user interfaces.</div><div class="say">It is design recovery, like drawing the plan of an existing house.</div></article><article class="card" data-where="Class 9 · Step 5 of 12"><h3 class="ct"><i>Step 5</i>Restructuring and forward engineering</h3><div class="cb"><div class="qbm"><span class="m2"><b>⭐ Important for 2 marks:</b> 2-mark 5e</span><span class="m8"><b>⭐ Important for 8 marks (part of a 16-mark question):</b> Q9b</span></div>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🧹</i><div><b>Code restructuring</b><span>same function, better structure</span></div></li><li style="--k:#0d9488"><i>🗄️</i><div><b>Data restructuring</b><span>standard names and record formats</span></div></li><li style="--k:#c2640a"><i>🏗️</i><div><b>Forward engineering</b><span>rebuild, often with new functions</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Restructuring</b> keeps the overall architecture. <b>Data restructuring:</b> data analysis, then record standardisation and data name rationalisation, then format or database changes.
+<b>Options for a badly built program:</b> struggle with each change; understand it better; redesign the parts to be changed; or redesign it completely.
+<div class="more"><h4>📖 In detail</h4><b>Forward engineering for client-server:</b> three layers (database, business rules, client applications). <b>For object-oriented:</b> reverse engineer the models, write use cases, use CRC modelling to define classes.
+<b>Economics:</b> do a cost-benefit analysis (Sneed's model) and reengineer first the applications with the highest benefit.</div></div><div class="say">One-line difference: reverse goes up, forward comes down, restructuring stays level.</div></article><article class="card" data-where="Class 9 · Step 6 of 12"><h3 class="ct"><i>Step 6</i>Exam pattern: how to score 20 marks</h3><div class="cb"><table><tr><th>Question type</th><th>Write about</th><th>A good answer has</th></tr><tr><td>20 marks</td><td>5 to 6 pages</td><td>Introduction, every sub-topic under its own heading with its diagram, conclusion</td></tr><tr><td>10 marks</td><td>2 to 3 pages</td><td>Definition, neat diagram, 6 to 10 explained points, example or merits and demerits, conclusion</td></tr><tr><td>5 marks</td><td>About 1 page</td><td>Definition, small diagram or table, 4 to 6 points</td></tr></table><div class="cards c4"><div><b>One 20</b>One broad topic. Use headings.</div><div><b>10 + 10</b>Two big topics. Split time equally.</div><div><b>10 + 5 + 5</b>One big, two short.</div><div><b>5 + 5 + 5 + 5</b>Four short topics.</div></div><p class="mut">Page lengths are a guide, not a university rule.</p></div><div class="say">Tell students that the diagram is the fastest way to earn marks.</div></article><article class="card" data-where="Class 9 · Step 7 of 12"><h3 class="ct"><i>Step 7</i>Sample 20-mark questions</h3><div class="cb"><p><b>The paper has one 20-mark question from this module.</b> These are practice versions of it. The letters point to the model answers in the next steps.</p><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">X</td><td style="font-weight:400">Explain risk management in a software project: strategies, risks, projection and the RMMM plan.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">Y</td><td style="font-weight:400">Explain software quality: quality factors, defect amplification and formal technical reviews.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Practice 1 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">B</td><td style="font-weight:400">Explain risk projection with a risk table and risk exposure.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">F</td><td style="font-weight:400">Explain software reengineering: BPR, reverse engineering, restructuring and forward engineering.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 2 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">A</td><td style="font-weight:400">Explain reactive and proactive risk strategies and the types of software risks.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">c</td><td style="font-weight:400">List the SQA tasks.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">d</td><td style="font-weight:400">Explain SQA goals and metrics.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 3 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">E</td><td style="font-weight:400">Explain the defect amplification model and formal technical reviews.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">e</td><td style="font-weight:400">Explain software reliability and availability.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">f</td><td style="font-weight:400">Explain statistical software quality assurance.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 4 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">F</td><td style="font-weight:400">Explain software reengineering: BPR, reverse engineering, restructuring and forward engineering.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate reactive and proactive risk strategies.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">b</td><td style="font-weight:400">What is risk exposure? Solve an example.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 5 &nbsp;(5 + 5 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">c</td><td style="font-weight:400">List the SQA tasks.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">d</td><td style="font-weight:400">Explain SQA goals and metrics.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">e</td><td style="font-weight:400">Explain software reliability and availability.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">h</td><td style="font-weight:400">Differentiate reverse engineering, restructuring and forward engineering.</td><td style="width:70px">5</td></tr></table></div><div class="say">Give one practice question as a timed test or as homework. These are practice questions, not predictions of the actual paper.</div></article><article class="card" data-where="Class 9 · Step 8 of 12"><h3 class="ct"><i>Step 8</i>20-mark model answers</h3><div class="cb"><p>Click a question to open the answer.</p><details><summary>X. Explain risk management in a software project: strategies, risks, projection and the RMMM plan. <span class="mk">20 marks</span></summary><h3>Part: Explain reactive and proactive risk strategies and the types of software risks.</h3><p>Risk involves <b>uncertainty</b> and <b>loss</b>.</p>
+<b>Reactive:</b> “At best, a reactive strategy monitors the project for likely risks. Resources are set aside to deal with them, should they become actual problems.” <small class="pg">Textbook p. 777</small> More commonly nothing is done until something goes wrong: fire-fighting, then crisis management.
+<b>Proactive:</b> “A proactive strategy begins long before technical work is initiated. Potential risks are identified, their probability and impact are assessed, and they are ranked by importance.” <small class="pg">Textbook p. 777</small> A contingency plan covers risks that cannot be avoided.
+<b>Types:</b>
+<ul>
+<li><b>Project risks:</b> threaten the plan (budget, schedule, staff, resources, requirements).</li>
+<li><b>Technical risks:</b> threaten quality and timeliness (design, interface, new technology).</li>
+<li><b>Business risks:</b> market, strategic, sales, management and budget risks.</li>
+<li><b>Known, predictable, unpredictable</b> risks (Charette).</li>
+</ul>
+<p>Generic risks affect every project; product-specific risks affect this one.</p>
+<b>Conclusion:</b> a proactive strategy is the intelligent one.<h3>Part: Explain RMMM and the RMMM plan with an example.</h3><b>RMMM</b> = risk mitigation, monitoring and management.
+<b>Mitigation</b> avoids the risk. <b>Monitoring</b> watches whether it is becoming more likely. <b>Management</b> and contingency planning act when it has become real.
+<b>Example, high staff turnover (0.70, critical):</b>
+<ul>
+<li>Mitigation: find causes, spread knowledge, standards, peer reviews, backup staff.</li>
+<li>Monitoring: team mood, cohesion, pay, outside jobs, quality of documents.</li>
+<li>Management: backups take over, schedule adjusted, knowledge transfer.</li>
+</ul>
+<b>Cost:</b> apply cost-benefit analysis and the 80-20 rule.
+<b>RMMM plan:</b> “The RMMM plan documents all work performed as part of risk analysis and is used by the project manager as part of the overall project plan.” <small class="pg">Textbook p. 789</small> Alternatively one risk information sheet per risk.
+<p class="draw">✏️ Draw: Risk information sheet (Figure 35.4)</p><img class="ansfig" src="img/fig35_4.png" alt="Risk information sheet">
+<b>Monitoring objectives:</b> see whether risks occur; ensure steps are applied; collect data for the future.</details><details><summary>Y. Explain software quality: quality factors, defect amplification and formal technical reviews. <span class="mk">20 marks</span></summary><h3>Part: Explain software quality factors (McCall and ISO 9126).</h3><p>Software quality: “An effective software process applied in a manner that creates a useful product that provides measurable value for those who produce it and those who use it.” <small class="pg">Textbook p. 413</small></p>
+<p class="draw">✏️ Draw: McCall's quality factors (Figure 19.1)</p><img class="ansfig" src="img/fig19_1.png" alt="McCall&#x27;s quality factors">
+<ul>
+<li><b>Operation:</b> correctness, reliability, efficiency, integrity, usability.</li>
+<li><b>Revision:</b> maintainability, flexibility, testability.</li>
+<li><b>Transition:</b> portability, reusability, interoperability.</li>
+</ul>
+<b>ISO 9126:</b> functionality, reliability, usability, efficiency, maintainability, portability.
+<b>Garvin:</b> performance, feature, reliability, conformance, durability, serviceability, aesthetics, perception.
+<b>Conclusion:</b> most factors are measured indirectly; use them as a checklist.<h3>Part: Explain the defect amplification model and formal technical reviews.</h3><p class="draw">✏️ Draw: Defect amplification model (Figure 20.1)</p><img class="ansfig" src="img/fig20_1.png" alt="Defect amplification model">
+<p>A box is one action. Errors pass through, are amplified (1 : x) or are newly generated; the review removes a percentage.</p>
+<table>
+<tr><th></th><th>No reviews</th><th>With reviews</th></tr>
+<tr><td>Before testing</td><td>94</td><td>24</td></tr>
+<tr><td>Latent defects</td><td>12</td><td>3</td></tr>
+<tr><td>Cost units</td><td>2177</td><td>783</td></tr>
+</table>
+<b>FTR:</b> “A formal technical review (FTR) is a software quality control activity performed by software engineers (and others).” <small class="pg">Textbook p. 440</small>
+<b>Objectives:</b> uncover errors; verify requirements; follow standards; uniform development; manageable projects.
+<b>Meeting:</b> 3 to 5 people, under 2 hours; producer, review leader, reviewers, recorder. Decision: accept, reject, or accept provisionally. Outputs: issues list and summary report.
+<b>Guidelines:</b> review the product, not the producer; keep the agenda; limit debate; do not solve problems in the meeting; take notes; prepare; use checklists; schedule time; train; review early reviews.</details></div><div class="say">Open one answer and show its structure: definition, diagram, points, conclusion.</div></article><article class="card" data-where="Class 9 · Step 9 of 12"><h3 class="ct"><i>Step 9</i>10-mark model answers</h3><div class="cb"><p>Click a question to open the answer.</p><details><summary>A. Explain reactive and proactive risk strategies and the types of software risks. <span class="mk">10 marks</span></summary><p>Risk involves <b>uncertainty</b> and <b>loss</b>.</p>
+<b>Reactive:</b> “At best, a reactive strategy monitors the project for likely risks. Resources are set aside to deal with them, should they become actual problems.” <small class="pg">Textbook p. 777</small> More commonly nothing is done until something goes wrong: fire-fighting, then crisis management.
+<b>Proactive:</b> “A proactive strategy begins long before technical work is initiated. Potential risks are identified, their probability and impact are assessed, and they are ranked by importance.” <small class="pg">Textbook p. 777</small> A contingency plan covers risks that cannot be avoided.
+<b>Types:</b>
+<ul>
+<li><b>Project risks:</b> threaten the plan (budget, schedule, staff, resources, requirements).</li>
+<li><b>Technical risks:</b> threaten quality and timeliness (design, interface, new technology).</li>
+<li><b>Business risks:</b> market, strategic, sales, management and budget risks.</li>
+<li><b>Known, predictable, unpredictable</b> risks (Charette).</li>
+</ul>
+<p>Generic risks affect every project; product-specific risks affect this one.</p>
+<b>Conclusion:</b> a proactive strategy is the intelligent one.</details><details><summary>B. Explain risk projection with a risk table and risk exposure. <span class="mk">10 marks</span></summary><p>Risk projection rates each risk by <b>probability</b> and <b>consequences</b>.</p>
+<b>Steps:</b> scale of likelihood; describe consequences; estimate impact; assess accuracy.
+<p class="draw">✏️ Draw: Sample risk table (Figure 35.2)</p><img class="ansfig" src="img/fig35_2.png" alt="Sample risk table">
+<b>Building the table:</b> list risks; category; probability; impact (1 catastrophic to 4 negligible); sort; draw the cutoff line; manage risks above it.
+<p class="draw">✏️ Draw: Risk and management concern (Figure 35.3)</p><img class="ansfig" src="img/fig35_3.png" alt="Risk and management concern">
+<b>Impact factors:</b> nature, scope, timing.
+<b>Risk exposure:</b> RE = P × C. Example: P = 0.80, C = 18 × 100 × $14 = $25,200, RE ≈ $20,200.
+<b>Conclusion:</b> the table is revisited regularly as risks change.</details><details><summary>C. Explain RMMM and the RMMM plan with an example. <span class="mk">10 marks</span></summary><b>RMMM</b> = risk mitigation, monitoring and management.
+<b>Mitigation</b> avoids the risk. <b>Monitoring</b> watches whether it is becoming more likely. <b>Management</b> and contingency planning act when it has become real.
+<b>Example, high staff turnover (0.70, critical):</b>
+<ul>
+<li>Mitigation: find causes, spread knowledge, standards, peer reviews, backup staff.</li>
+<li>Monitoring: team mood, cohesion, pay, outside jobs, quality of documents.</li>
+<li>Management: backups take over, schedule adjusted, knowledge transfer.</li>
+</ul>
+<b>Cost:</b> apply cost-benefit analysis and the 80-20 rule.
+<b>RMMM plan:</b> “The RMMM plan documents all work performed as part of risk analysis and is used by the project manager as part of the overall project plan.” <small class="pg">Textbook p. 789</small> Alternatively one risk information sheet per risk.
+<p class="draw">✏️ Draw: Risk information sheet (Figure 35.4)</p><img class="ansfig" src="img/fig35_4.png" alt="Risk information sheet">
+<b>Monitoring objectives:</b> see whether risks occur; ensure steps are applied; collect data for the future.</details><details><summary>D. Explain software quality factors (McCall and ISO 9126). <span class="mk">10 marks</span></summary><p>Software quality: “An effective software process applied in a manner that creates a useful product that provides measurable value for those who produce it and those who use it.” <small class="pg">Textbook p. 413</small></p>
+<p class="draw">✏️ Draw: McCall's quality factors (Figure 19.1)</p><img class="ansfig" src="img/fig19_1.png" alt="McCall&#x27;s quality factors">
+<ul>
+<li><b>Operation:</b> correctness, reliability, efficiency, integrity, usability.</li>
+<li><b>Revision:</b> maintainability, flexibility, testability.</li>
+<li><b>Transition:</b> portability, reusability, interoperability.</li>
+</ul>
+<b>ISO 9126:</b> functionality, reliability, usability, efficiency, maintainability, portability.
+<b>Garvin:</b> performance, feature, reliability, conformance, durability, serviceability, aesthetics, perception.
+<b>Conclusion:</b> most factors are measured indirectly; use them as a checklist.</details><details><summary>E. Explain the defect amplification model and formal technical reviews. <span class="mk">10 marks</span></summary><p class="draw">✏️ Draw: Defect amplification model (Figure 20.1)</p><img class="ansfig" src="img/fig20_1.png" alt="Defect amplification model">
+<p>A box is one action. Errors pass through, are amplified (1 : x) or are newly generated; the review removes a percentage.</p>
+<table>
+<tr><th></th><th>No reviews</th><th>With reviews</th></tr>
+<tr><td>Before testing</td><td>94</td><td>24</td></tr>
+<tr><td>Latent defects</td><td>12</td><td>3</td></tr>
+<tr><td>Cost units</td><td>2177</td><td>783</td></tr>
+</table>
+<b>FTR:</b> “A formal technical review (FTR) is a software quality control activity performed by software engineers (and others).” <small class="pg">Textbook p. 440</small>
+<b>Objectives:</b> uncover errors; verify requirements; follow standards; uniform development; manageable projects.
+<b>Meeting:</b> 3 to 5 people, under 2 hours; producer, review leader, reviewers, recorder. Decision: accept, reject, or accept provisionally. Outputs: issues list and summary report.
+<b>Guidelines:</b> review the product, not the producer; keep the agenda; limit debate; do not solve problems in the meeting; take notes; prepare; use checklists; schedule time; train; review early reviews.</details><details><summary>F. Explain software reengineering: BPR, reverse engineering, restructuring and forward engineering. <span class="mk">10 marks</span></summary><b>BPR:</b> “…the search for, and the implementation of, radical change in business process to achieve breakthrough results.” <small class="pg">Textbook p. 798</small>
+<p class="draw">✏️ Draw: BPR model (Figure 36.1)</p><img class="ansfig" src="img/fig36_1.png" alt="BPR model">
+<b>Software reengineering</b> has six activities.
+<p class="draw">✏️ Draw: Software reengineering process model (Figure 36.2)</p><img class="ansfig" src="img/fig36_2.png" alt="Software reengineering process model">
+<b>Reverse engineering</b> recovers design from code: restructure code, extract abstractions, refine the specification.
+<p class="draw">✏️ Draw: Reverse engineering process (Figure 36.3)</p><img class="ansfig" src="img/fig36_3.png" alt="Reverse engineering process">
+<b>Restructuring</b> (code, data) makes software easier to change without altering the architecture.
+<b>Forward engineering</b> rebuilds the system, usually adding functions and improving quality.
+<b>Conclusion:</b> reengineering extends the life of legacy systems; justify it by cost-benefit analysis.</details></div><div class="say">Open one answer and show its structure: definition, diagram, points, conclusion.</div></article><article class="card" data-where="Class 9 · Step 10 of 12"><h3 class="ct"><i>Step 10</i>5-mark model answers</h3><div class="cb"><p>Click a question to open the answer.</p><details><summary>a. Differentiate reactive and proactive risk strategies. <span class="mk">5 marks</span></summary><table>
+<tr><th></th><th>Reactive</th><th>Proactive</th></tr>
+<tr><td>Starts</td><td>After the problem</td><td>Before technical work</td></tr>
+<tr><td>Method</td><td>Fire-fighting</td><td>Identify, assess, rank, plan</td></tr>
+<tr><td>Outcome</td><td>Crisis</td><td>Controlled response</td></tr>
+</table></details><details><summary>b. What is risk exposure? Solve an example. <span class="mk">5 marks</span></summary><p>RE = P × C (probability × cost). With P = 0.80 and C = $25,200, RE ≈ $20,200. It is added to the cost estimate for risks above the cutoff. If it exceeds 50 percent of project cost, viability must be evaluated.</p></details><details><summary>c. List the SQA tasks. <span class="mk">5 marks</span></summary><ol>
+<li>Prepare the SQA plan.</li>
+<li>Participate in the process description.</li>
+<li>Review activities for compliance.</li>
+<li>Audit work products.</li>
+<li>Document and handle deviations.</li>
+<li>Record noncompliance and report to senior management.</li>
+</ol></details><details><summary>d. Explain SQA goals and metrics. <span class="mk">5 marks</span></summary><p class="draw">✏️ Draw: Goals, attributes and metrics (Figure 21.1)</p><img class="ansfig" src="img/fig21_1.png" alt="Goals, attributes and metrics">
+<ul>
+<li><b>Requirement quality:</b> ambiguity, completeness, volatility, traceability.</li>
+<li><b>Design quality:</b> architectural integrity, component completeness, patterns.</li>
+<li><b>Code quality:</b> complexity, maintainability, reusability, documentation.</li>
+<li><b>QC effectiveness:</b> resource allocation, completion rate, review and testing effectiveness.</li>
+</ul></details><details><summary>e. Explain software reliability and availability. <span class="mk">5 marks</span></summary><p>Reliability: “…the probability of failure-free operation of a computer program in a specified environment for a specified time” <small class="pg">Textbook p. 458</small></p>
+<p>MTBF = MTTF + MTTR. Availability = MTTF / (MTTF + MTTR) × 100%. FIT = failures per billion hours. Example: MTTF 990 h and MTTR 10 h give 99% availability.</p></details><details><summary>f. Explain statistical software quality assurance. <span class="mk">5 marks</span></summary><p>Collect and categorise errors; trace causes; use the Pareto principle to find the vital few; correct them. In the book's data, IES, MCC and EDR cause 53 percent of errors. Six Sigma (DMAIC, DMADV) is the most widely used strategy.</p></details><details><summary>g. Explain the BPR model. <span class="mk">5 marks</span></summary><p class="draw">✏️ Draw: BPR model (Figure 36.1)</p><img class="ansfig" src="img/fig36_1.png" alt="BPR model">
+<p>Business definition, process identification, process evaluation, specification and design, prototyping, refinement and instantiation. The cycle is iterative.</p></details><details><summary>h. Differentiate reverse engineering, restructuring and forward engineering. <span class="mk">5 marks</span></summary><table>
+<tr><th></th><th>Reverse</th><th>Restructuring</th><th>Forward</th></tr>
+<tr><td>Purpose</td><td>Recover design</td><td>Improve code or data</td><td>Rebuild the system</td></tr>
+<tr><td>Result</td><td>Higher-level model</td><td>Same function, better form</td><td>New version, often with new functions</td></tr>
+</table></details></div><div class="say">Open one answer and show its structure: definition, diagram, points, conclusion.</div></article><article class="card" data-where="Class 9 · Step 11 of 12"><h3 class="ct"><i>Step 11</i>Question bank map: where every question is answered</h3><div class="cb"><p>Every question of the question bank (SE Question Bank, 22IT101001) for this module, with the steps of this board that answer it. <b class="mk m2">2</b> = 2-mark question, <b class="mk m8">8</b> = one part of a 16-mark question, <b class="mk m16">16</b> = a whole 16-mark question. A 2-mark answer is 3 to 4 lines (definition, list or small figure). Questions marked 16 or 8 need the full steps, with the figure.</p><table><tr><th>Marks</th><th>Question</th><th>Asked</th><th>Learn it from</th></tr><tr><td><b class="mk m2">2</b></td><td>5a</td><td>Define reengineering.</td><td>Class 9 · Step 3 Software reengineering process model; Class 8 · Step 4 Software maintenance and supportability</td></tr><tr><td><b class="mk m2">2</b></td><td>5b</td><td>Define reactive and proactive risk strategies with example.</td><td>Class 1 · Step 2 Reactive versus proactive</td></tr><tr><td><b class="mk m2">2</b></td><td>5c</td><td>List the types of software risks.</td><td>Class 1 · Step 3 What is a software risk? Categories</td></tr><tr><td><b class="mk m2">2</b></td><td>5d</td><td>Draw the software reengineering process model.</td><td>Class 9 · Step 3 Software reengineering process model</td></tr><tr><td><b class="mk m2">2</b></td><td>5e</td><td>Define forward and reverse engineering.</td><td>Class 9 · Step 4 Reverse engineering; Class 9 · Step 5 Restructuring and forward engineering</td></tr><tr><td><b class="mk m2">2</b></td><td>5f</td><td>Write the SQA activities of software.</td><td>Class 7 · Step 4 SQA tasks; Class 7 · Step 2 Elements of SQA</td></tr><tr><td><b class="mk m2">2</b></td><td>5g</td><td>Measures of reliability and availability with formulae.</td><td>Class 8 · Step 2 Measuring reliability</td></tr><tr><td><b class="mk m2">2</b></td><td>5h</td><td>Objectives of formal technical review.</td><td>Class 6 · Step 6 FTR: objectives and the review meeting</td></tr><tr><td><b class="mk m2">2</b></td><td>5i</td><td>Define risk mitigation.</td><td>Class 4 · Step 3 Mitigation, monitoring and management</td></tr><tr><td><b class="mk m2">2</b></td><td>5j</td><td>Draw the business process reengineering (BPR) model.</td><td>Class 9 · Step 2 Business process reengineering model</td></tr><tr><td><b class="mk m8">8</b></td><td>Q1a</td><td>RMMM plan and risk information sheet with neat diagram.</td><td>Class 4 · Step 5 The RMMM plan and risk information sheet; Class 4 · Step 3 Mitigation, monitoring and management</td></tr><tr><td><b class="mk m8">8</b></td><td>Q1b</td><td>Software reliability.</td><td>Class 8 · Step 2 Measuring reliability</td></tr><tr><td><b class="mk m8">8</b></td><td>Q2a</td><td>SQA tasks, goals and metrics.</td><td>Class 7 · Step 4 SQA tasks; Class 7 · Step 5 SQA goals, attributes and metrics</td></tr><tr><td><b class="mk m8">8</b></td><td>Q2b</td><td>Reverse engineering.</td><td>Class 9 · Step 4 Reverse engineering</td></tr><tr><td><b class="mk m16">16</b></td><td>Q3</td><td>Risk mitigation, monitoring and management with example.</td><td>Class 4 · Step 3 Mitigation, monitoring and management; Class 4 · Step 4 Cost of RMMM and the 80-20 rule; Class 4 · Step 5 The RMMM plan and risk information sheet</td></tr><tr><td><b class="mk m8">8</b></td><td>Q4a</td><td>Risk identification in detail.</td><td>Class 2 · Step 2 The risk item checklist; Class 2 · Step 3 Is the project at serious risk? Eleven questions; Class 2 · Step 4 Impact assessment table</td></tr><tr><td><b class="mk m8">8</b></td><td>Q4b</td><td>Risk projection.</td><td>Class 3 · Step 2 Four projection steps; Class 3 · Step 3 The risk table; Class 3 · Step 5 Risk exposure: the book's worked example</td></tr><tr><td><b class="mk m8">8</b></td><td>Q5a</td><td>Role of a software quality assurance group.</td><td>Class 7 · Step 3 The role of the SQA group; Class 7 · Step 2 Elements of SQA</td></tr><tr><td><b class="mk m8">8</b></td><td>Q5b</td><td>SQA tasks.</td><td>Class 7 · Step 4 SQA tasks</td></tr><tr><td><b class="mk m8">8</b></td><td>Q6a</td><td>Measures of availability and reliability.</td><td>Class 8 · Step 2 Measuring reliability</td></tr><tr><td><b class="mk m8">8</b></td><td>Q6b</td><td>Steps of the business process engineering model with sketch.</td><td>Class 9 · Step 2 Business process reengineering model</td></tr><tr><td><b class="mk m8">8</b></td><td>Q7a</td><td>Define SQA; list and explain SQA activities.</td><td>Class 7 · Step 2 Elements of SQA; Class 7 · Step 4 SQA tasks</td></tr><tr><td><b class="mk m8">8</b></td><td>Q7b</td><td>Risk information sheet for “Delivery deadline will be tightened”.</td><td>Class 4 · Step 6 Risk information sheet: “Delivery deadline will be tightened”; Class 4 · Step 5 The RMMM plan and risk information sheet</td></tr><tr><td><b class="mk m16">16</b></td><td>Q8</td><td>Need for formal technical reviews; planning and guidelines.</td><td>Class 6 · Step 6 FTR: objectives and the review meeting; Class 6 · Step 7 Review guidelines; Class 6 · Step 2 Defect amplification model</td></tr><tr><td><b class="mk m8">8</b></td><td>Q9a</td><td>Software reengineering process model with its activities.</td><td>Class 9 · Step 3 Software reengineering process model</td></tr><tr><td><b class="mk m8">8</b></td><td>Q9b</td><td>Code restructuring versus data restructuring.</td><td>Class 9 · Step 5 Restructuring and forward engineering</td></tr><tr><td><b class="mk m8">8</b></td><td>Q10a</td><td>Steps of the business process engineering model with sketch.</td><td>Class 9 · Step 2 Business process reengineering model</td></tr><tr><td><b class="mk m8">8</b></td><td>Q10b</td><td>SQA tasks.</td><td>Class 7 · Step 4 SQA tasks</td></tr></table></div></article><article class="card" data-where="Class 9 · Step 12 of 12"><h3 class="ct"><i>Step 12</i>Module 5 summary</h3><div class="cb"><table>
+<tr><th>Topic</th><th>Keywords to remember</th></tr>
+<tr><td>Risk</td><td>Reactive, proactive, project, technical, business</td></tr>
+<tr><td>Projection</td><td>Risk table, cutoff, RE = P × C</td></tr>
+<tr><td>RMMM</td><td>Mitigation, monitoring, management, RIS</td></tr>
+<tr><td>Quality</td><td>McCall, ISO 9126, Garvin</td></tr>
+<tr><td>Reviews</td><td>Defect amplification, FTR, guidelines</td></tr>
+<tr><td>SQA</td><td>Tasks, goals, metrics, vital few</td></tr>
+<tr><td>Reliability</td><td>MTBF, MTTF, MTTR, availability</td></tr>
+<tr><td>Reengineering</td><td>BPR, reverse, restructure, forward</td></tr>
+</table></div><div class="say">Quick round: one keyword per student.</div></article></section></div></div>
+<div id="top"><span class="mg"><a class="ml" href="module1.html" title="Module 1: Software Engineering and Software Process. Click to open its classes board."><b>Module 1</b></a><span class="sw"><a href="module1.html" class="on" title="M = Module 1 classes board: teach class by class, Class 1 to Class 9">M</a><a href="case1.html" class="" title="C = Module 1 case studies: both cases (recruitment and online auction) applied to every topic">C</a></span></span><span class="mg"><a class="ml" href="module2.html" title="Module 2: Requirements Engineering and Modeling. Click to open its classes board."><b>Module 2</b></a><span class="sw"><a href="module2.html" class="on" title="M = Module 2 classes board: teach class by class, Class 1 to Class 9">M</a><a href="case2.html" class="" title="C = Module 2 case studies: both cases (recruitment and online auction) applied to every topic">C</a></span></span><span class="mg"><a class="ml" href="module3.html" title="Module 3: Design Engineering and Metrics. Click to open its classes board."><b>Module 3</b></a><span class="sw"><a href="module3.html" class="on" title="M = Module 3 classes board: teach class by class, Class 1 to Class 9">M</a><a href="case3.html" class="" title="C = Module 3 case studies: both cases (recruitment and online auction) applied to every topic">C</a></span></span><span class="mg"><a class="ml" href="module4.html" title="Module 4: Software Testing Strategies and Applications. Click to open its classes board."><b>Module 4</b></a><span class="sw"><a href="module4.html" class="on" title="M = Module 4 classes board: teach class by class, Class 1 to Class 9">M</a><a href="case4.html" class="" title="C = Module 4 case studies: both cases (recruitment and online auction) applied to every topic">C</a></span></span><span class="mg cur"><a class="ml" href="module5.html" title="Module 5: Risk, Quality Management and Reengineering. Click to open its classes board."><b>Module 5</b><span>Risk, Quality Management and Reengineering</span></a><span class="sw"><a href="module5.html" class="on" title="M = Module 5 classes board: teach class by class, Class 1 to Class 9">M</a><a href="case5.html" class="" title="C = Module 5 case studies: both cases (recruitment and online auction) applied to every topic">C</a></span></span></div>
+<div id="bar"><div class="bl"><button onclick="step(-1)">◀ Back</button><button class="main" onclick="step(1)">Next ▶</button></div>
+<div class="cls"><span id="pos"></span><button style="--c:#2b3454" onclick="home()" title="Timetable (home)">⌂</button><button style="--c:#2563eb" onclick="goZone(1)" title="Class 1: Risk strategies and software risks">C1</button><button style="--c:#0d9488" onclick="goZone(2)" title="Class 2: Risk identification">C2</button><button style="--c:#d97706" onclick="goZone(3)" title="Class 3: Risk projection: risk table and risk exposure">C3</button><button style="--c:#db2777" onclick="goZone(4)" title="Class 4: Risk refinement, RMMM and the RMMM plan">C4</button><button style="--c:#7c3aed" onclick="goZone(5)" title="Class 5: Software quality and quality factors">C5</button><button style="--c:#16a34a" onclick="goZone(6)" title="Class 6: Reviews: defect amplification and formal technical reviews">C6</button><button style="--c:#dc2626" onclick="goZone(7)" title="Class 7: Software quality assurance: tasks, goals, metrics">C7</button><button style="--c:#0891b2" onclick="goZone(8)" title="Class 8: Software reliability and safety; introduction to reengineering">C8</button><button style="--c:#4f46e5" onclick="goZone(9)" title="Class 9: Reengineering: BPR, software reengineering, reverse, restructure, forward">C9</button></div>
+<div class="br"><button onclick="zoomBy(1.25)" title="Zoom in">＋</button><button onclick="zoomBy(0.8)" title="Zoom out">－</button><button onclick="read()" title="Reading view (R)" aria-label="Reading view">📖</button><button onclick="pdf()" title="Download this module as PDF: in the print window choose Save as PDF" aria-label="Export to PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></button><button id="clock" onclick="timer()" title="Class timer: starts by itself, restarts when you open a class. Click to restart it.">⏱ Timer</button><button onclick="full()" title="Full screen (F)" aria-label="Full screen">⛶</button></div></div>
+<aside id="steps"></aside>
+<aside id="panel"></aside>
+<div id="help">Press → to teach in order · scroll to move · Ctrl + scroll to zoom <button onclick="this.parentNode.remove()">Got it</button></div>
+<script src="board.js"></script></body></html>

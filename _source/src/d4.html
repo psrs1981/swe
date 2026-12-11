@@ -1,0 +1,650 @@
+<session n="1" t="A strategic approach to testing; strategic issues" goals="Separate verification and validation|Explain who tests|Describe the testing spiral">
+<say>Ask: "You wrote a program and it ran once. Is it tested?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Testing</td><td>“Testing is a set of activities that can be planned in advance and conducted systematically.” <small class="pg">Textbook p. 465</small></td></tr><tr><td>Verification</td><td>“Verification refers to the set of tasks that ensure that software correctly implements a specific function.” <small class="pg">Textbook p. 467</small></td></tr><tr><td>Validation</td><td>“Validation refers to a different set of tasks that ensure that the software that has been built is traceable to customer requirements.” <small class="pg">Textbook p. 467</small></td></tr></table>
+
+
+<say>Verification and validation is asked very often.</say>
+</slide>
+<slide t="Verification and validation">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🔧</i><div><b>Verification</b><span>"Are we building the product right?"</span></div></li><li style="--k:#0d9488"><i>🎯</i><div><b>Validation</b><span>"Are we building the right product?"</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th></th><th>Verification</th><th>Validation</th></tr>
+<tr><td>Checks against</td><td>Specification and design</td><td>Customer requirements</td></tr>
+<tr><td>Typical activity</td><td>Reviews, unit and integration tests</td><td>Validation and acceptance tests</td></tr>
+</table>
+<p>V&V also includes audits, performance monitoring, simulation, documentation and database review, and usability and installation testing.</p>
+<div class="book">“You can’t test in quality. If it’s not there before you begin testing, it won’t be there when you’re finished testing.”</div>
+
+<say>The two quoted questions are Boehm's.</say>
+</slide>
+<slide t="Characteristics of a testing strategy">
+<p>A strategy is a road map: the steps, when they are done, and the effort and resources needed. It includes test planning, test-case design, execution, and data collection and evaluation.</p>
+<b>Generic characteristics:</b>
+<ol>
+<li>Do effective technical reviews first.</li>
+<li>Begin at component level and work outward.</li>
+<li>Use different techniques at different times.</li>
+<li>Developers test, and for large projects an independent test group.</li>
+<li>Testing and debugging are different, but debugging must be accommodated.</li>
+</ol>
+
+<say>The work product is the Test Specification.</say>
+</slide>
+<slide t="Who tests the software?">
+<p>The developer has a conflict of interest: analysis, design and coding are <b>constructive</b>, while testing feels <b>destructive</b>.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>👩‍💻</i><div><b>Developer</b><span>tests own units, often integration too</span></div></li><li style="--k:#0d9488"><i>🕵️</i><div><b>Independent test group (ITG)</b><span>finds errors without conflict of interest</span></div></li><li style="--k:#c2640a"><i>🤝</i><div><b>Together</b><span>work closely through the project</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Three wrong ideas:</b> developers should not test at all; software should be thrown "over the wall" to strangers; testers join only when testing starts.
+
+<say>Ask why it is hard to find mistakes in your own answer sheet.</say>
+</slide>
+<slide t="The big picture: testing spiral">
+{{fig:22.1|Testing strategy|Software is developed by spiralling inward, and tested by spiralling outward.}}
+<table>
+<tr><th>Going inward (building)</th><th>Matching test going outward</th></tr>
+<tr><td>System engineering</td><td>System testing</td></tr>
+<tr><td>Requirements</td><td>Validation testing</td></tr>
+<tr><td>Design</td><td>Integration testing</td></tr>
+<tr><td>Code</td><td>Unit testing</td></tr>
+</table>
+{{fig:22.2|Software testing steps|The testing direction runs opposite to the development direction.}}
+<b>High-order tests</b> are the validation and system tests done after integration.
+
+<say>Draw the spiral and point outward as you name the four tests.</say>
+</slide>
+<slide t="When are we done testing?">
+<p>There is no definitive answer. Practical replies: you are never done, the burden shifts to the user; or you stop when time or money runs out. A better way is <b>statistical use testing</b> and metrics, as in cleanroom engineering.</p>
+<b>Strategic issues (Tom Gilb):</b>
+<ol>
+<li>State requirements in measurable form early.</li>
+<li>State testing objectives explicitly.</li>
+<li>Understand users and profile each category.</li>
+<li>Plan rapid cycle testing.</li>
+<li>Build robust software that tests itself (antibugging).</li>
+<li>Use technical reviews as a filter.</li>
+<li>Review the test strategy and test cases too.</li>
+<li>Improve the testing process continuously.</li>
+</ol>
+
+<say>"Strategic issues" is a syllabus heading, so learn at least six.</say>
+</slide>
+<session n="2" t="Test strategies for conventional software: unit and integration" goals="Describe unit testing with drivers and stubs|Compare top-down and bottom-up integration">
+<say>Say: "If every brick is good, is the wall good?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Unit testing</td><td>“Unit testing focuses verification effort on the smallest unit of software design— the software component or module.” <small class="pg">Textbook p. 472</small></td></tr><tr><td>Integration testing</td><td>“Integration testing is a systematic technique for constructing the software architecture while at the same time conducting tests to uncover errors associated with interfacing.” <small class="pg">Textbook p. 475</small></td></tr></table>
+
+
+<say>Unit means the smallest piece; integration means putting pieces together.</say>
+</slide>
+<slide t="What unit testing checks">
+{{fig:22.3|Unit test|Test cases are applied to a module to check five things.}}
+<table>
+<tr><th>Item</th><th>Check</th></tr>
+<tr><td>Interface</td><td>Information flows correctly in and out (tested first)</td></tr>
+<tr><td>Local data structures</td><td>Temporary data keeps its integrity</td></tr>
+<tr><td>Independent paths</td><td>Every statement runs at least once</td></tr>
+<tr><td>Boundary conditions</td><td>Behaviour at limits</td></tr>
+<tr><td>Error-handling paths</td><td>Errors are handled properly</td></tr>
+</table>
+<b>Boundary testing:</b> software often fails at its boundaries: the nth element of an array, the last pass of a loop, maximum and minimum values.
+<more><b>Antibugging:</b> design error-handling paths, and then test them. Check that the error message is understandable, matches the error, gives enough information to locate the cause, and that processing of the exception is correct.</more>
+<say>Many programmers write error handling and never test it.</say>
+</slide>
+<slide t="Unit test environment: drivers and stubs">
+{{fig:22.4|Unit-test environment|A driver calls the module under test; stubs stand in for the modules it calls.}}
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🚗</i><div><b>Driver</b><span>temporary main program; feeds test data, prints results</span></div></li><li style="--k:#0d9488"><i>📦</i><div><b>Module under test</b><span>the real component</span></div></li><li style="--k:#c2640a"><i>🧸</i><div><b>Stub</b><span>dummy for a called module</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<p>Drivers and stubs are <b>overhead</b>: they must be written but are not delivered.</p>
+
+<say>Driver is above, stub is below.</say>
+</slide>
+<slide t="Integration testing: big bang versus incremental">
+<p>Modules that work alone may fail together: data lost across an interface, side effects, imprecision that adds up, global data problems.</p>
+<table>
+<tr><th>Big bang</th><th>Incremental</th></tr>
+<tr><td>All components combined at once</td><td>Built and tested in small increments</td></tr>
+<tr><td>Errors are hard to isolate: chaos</td><td>Errors easy to isolate and correct</td></tr>
+</table>
+
+<say>Ask which they used in their mini project.</say>
+</slide>
+<slide t="Top-down integration">
+{{fig:22.5|Top-down integration|M1 is the main control module; M2, M3 and M4 are below it, then M5 to M8.}}
+<table>
+<tr><th>Approach</th><th>Order in the figure</th></tr>
+<tr><td>Depth-first</td><td>M1, M2, M5, then M8 (or M6), then the other paths</td></tr>
+<tr><td>Breadth-first</td><td>M2, M3, M4 first, then the next level M5, M6 and so on</td></tr>
+</table>
+<b>Five steps:</b> main module is the driver, stubs below; replace stubs one at a time; test after each; replace the next; do regression testing.
+<b>Merit:</b> major control decisions are checked early. <b>Demerit:</b> needs stubs.
+
+<say>Walk through both orders on the figure.</say>
+</slide>
+<slide t="Bottom-up integration">
+{{fig:22.6|Bottom-up integration|Low-level modules form clusters, each tested by a driver (D1, D2, D3).}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Cluster</td><td>A group of low-level components doing one sub-function (also called a build)</td></tr>
+<tr><td>D1, D2, D3</td><td>Drivers, shown dashed; removed after testing</td></tr>
+<tr><td>Ma, Mb, Mc</td><td>Higher modules the clusters are joined to</td></tr>
+</table>
+<b>Steps:</b> form clusters; write a driver; test the cluster; remove drivers and combine upward. <b>Merit:</b> no stubs needed. <b>Demerit:</b> the program as a whole appears only late.
+
+<say>Compare with top-down in a two-column table on the board.</say>
+</slide>
+<slide t="Integration test work products">
+<p>The <b>Test Specification</b> contains a test plan and a test procedure, and records phases and builds, schedule, overhead software, environment and resources, test cases and expected results. Actual results go into a <b>Test Report</b>.</p>
+<p>SafeHome test phases: user interaction, sensor processing, communications, alarm processing.</p>
+
+<say>These documents are vital during maintenance.</say>
+</slide>
+<session n="3" t="Regression and smoke testing; strategies for object-oriented software" goals="Explain regression and smoke testing|Test object-oriented, web and mobile software">
+<say>Ask: "You fix one bug and two new ones appear. Which test catches that?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Regression testing</td><td>“…regression testing is the reexecution of some subset of tests that have already been conducted to ensure that changes have not propagated unintended side effects.” <small class="pg">Textbook p. 477</small></td></tr></table>
+
+
+<say>Re-run old tests after a change.</say>
+</slide>
+<slide t="Regression testing">
+<p>Every added module changes data flow and logic, so previously working functions may break.</p>
+<b>The regression test suite has three classes of tests:</b>
+<ol>
+<li>A representative sample that exercises all functions.</li>
+<li>Tests of functions likely to be affected by the change.</li>
+<li>Tests of the changed components themselves.</li>
+</ol>
+<p>It can be run manually or with <b>capture/playback tools</b>.</p>
+
+<say>Keep the suite focused, or it grows too large.</say>
+</slide>
+<slide t="Smoke testing">
+<div class="art"><p class="vh">Daily build</p><ul class="vl arrows"><li style="--k:#2563eb"><i>🧩</i><div><b>Integrate</b><span>coded parts into a build</span></div></li><li style="--k:#0d9488"><i>💨</i><div><b>Smoke test</b><span>end to end, find show-stoppers</span></div></li><li style="--k:#c2640a"><i>🔧</i><div><b>Fix</b><span>errors in new parts</span></div></li><li style="--k:#c0266d"><i>➕</i><div><b>Add builds</b><span>and test again next day</span></div></li></ul><p class="vh">🔁 then the cycle repeats from the top</p><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Benefits:</b> less integration risk, better quality, easier diagnosis (the new part is the likely cause), progress easy to see.
+<more><p>A smoke test need not be exhaustive, but if the build passes it should be stable enough for more thorough testing.</p></more>
+<say>The name comes from "does it smoke when switched on?"; that explanation is a common classroom analogy.</say>
+</slide>
+<slide t="Object-oriented testing strategy">
+<p>The unit is now the <b>class</b> (data plus operations). An operation cannot be tested alone: operation X inherited by several subclasses must be tested in each of them.</p>
+<table>
+<tr><th>Integration approach</th><th>Meaning</th></tr>
+<tr><td>Thread-based</td><td>Integrate the classes needed to respond to one input or event</td></tr>
+<tr><td>Use-based</td><td>Test independent classes first, then dependent classes layer by layer</td></tr>
+<tr><td>Cluster testing</td><td>Exercise a group of collaborating classes found from CRC cards</td></tr>
+<tr><td></td><td>Conventional</td><td>Object-oriented</td></tr>
+<tr><td>Unit</td><td>Module or function</td><td>Class</td></tr>
+<tr><td>Driven by</td><td>Algorithm and interface data</td><td>Operations and state behaviour</td></tr>
+<tr><td>Integration</td><td>Top-down, bottom-up</td><td>Thread-based, use-based</td></tr>
+</table>
+
+<say>Top-down has little meaning because there is no control hierarchy.</say>
+</slide>
+<slide t="Testing web apps and mobile apps">
+<b>WebApp steps:</b> review content, interface and design models; test the user interface; unit test functions; test navigation; check configurations; security; performance; controlled end users.
+<b>Mobile app testing</b>
+<table>
+<tr><th>Type</th><th>Checks</th></tr>
+<tr><td>User experience</td><td>Usability on all supported devices</td></tr>
+<tr><td>Device compatibility</td><td>All hardware and software combinations</td></tr>
+<tr><td>Performance</td><td>Download time, speed, storage, power</td></tr>
+<tr><td>Connectivity</td><td>Weak or interrupted networks</td></tr>
+<tr><td>Security</td><td>Privacy of users</td></tr>
+<tr><td>Testing in the wild</td><td>Real devices and networks</td></tr>
+<tr><td>Certification</td><td>Standards of the app store</td></tr>
+</table>
+
+<say>Students enjoy listing failures they have seen on their phones.</say>
+</slide>
+<session n="4" t="Validation testing and system testing" goals="Explain alpha and beta testing|Describe the system tests">
+<say>Ask: "The program passes all your tests. Will the customer be happy?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Validation success</td><td>“…validation succeeds when software functions in a manner that can be reasonably expected by the customer.” <small class="pg">Textbook p. 483</small></td></tr><tr><td>Recovery testing</td><td>“Recovery testing is a system test that forces the software to fail in a variety of ways and verifies that recovery is properly performed.” <small class="pg">Textbook p. 485</small></td></tr><tr><td>Security testing</td><td>“Security testing attempts to verify that protection mechanisms built into a system will, in fact, protect it from improper penetration.” <small class="pg">Textbook p. 485</small></td></tr><tr><td>Stress testing</td><td>“Stress testing executes a system in a manner that demands resources in abnormal quantity, frequency, or volume.” <small class="pg">Textbook p. 486</small></td></tr><tr><td>Performance testing</td><td>“Performance testing is designed to test the run-time performance of software within the context of an integrated system.” <small class="pg">Textbook p. 486</small></td></tr></table>
+
+
+<say>These one-line definitions carry easy marks.</say>
+</slide>
+<slide t="Validation testing">
+<p>Begins after integration; focuses on user-visible actions and output.</p>
+<b>Validation test criteria:</b> all functional requirements met, behaviour achieved, content accurate, performance attained, documentation correct, usability and other requirements met. Deviations go into a <b>deficiency list</b>.
+<b>Configuration review (audit):</b> all software elements are properly developed, catalogued and detailed enough for support.
+
+<say>The criteria come from the requirements specification.</say>
+</slide>
+<slide t="Alpha and beta testing">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🏢</i><div><b>Alpha test</b><span>at the developer's site</span></div></li><li style="--k:#0d9488"><i>🏠</i><div><b>Beta test</b><span>at end-user sites</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th></th><th>Alpha</th><th>Beta</th></tr>
+<tr><td>Place</td><td>Developer's site</td><td>Users' own sites</td></tr>
+<tr><td>Developer present</td><td>Yes, watching and recording</td><td>Generally not</td></tr>
+<tr><td>Environment</td><td>Controlled</td><td>Not controlled</td></tr>
+<tr><td>Reporting</td><td>Developer notes problems</td><td>Users report at intervals</td></tr>
+</table>
+<b>Acceptance testing:</b> for custom software, the customer runs tests before accepting it.
+
+<say>A game's open beta is a familiar example.</say>
+</slide>
+<slide t="System testing">
+<p>Software joins hardware, people and databases. A classic problem is <b>finger pointing</b>: each team blames another. Prevent it by testing incoming data, simulating bad data, recording results and joining system test planning.</p>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>♻️</i><div><b>Recovery testing</b><span>force failure; check restart; measure MTTR</span></div></li><li style="--k:#0d9488"><i>🔐</i><div><b>Security testing</b><span>try to break in</span></div></li><li style="--k:#c2640a"><i>🏋️</i><div><b>Stress testing</b><span>how much until it fails?</span></div></li><li style="--k:#c0266d"><i>⏱️</i><div><b>Performance testing</b><span>run-time speed and resources</span></div></li><li style="--k:#6d28d9"><i>🖥️</i><div><b>Deployment testing</b><span>every platform, installer and document</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>MTTR</b> means mean time to repair.
+<more><b>Stress examples:</b> 10 interrupts per second instead of 1 or 2; input rate ten times higher; maximum memory use.
+<b>Sensitivity testing:</b> a small range of valid data that causes instability.
+<b>Security:</b> the designer's aim is to make breaking in cost more than the information is worth.</more>
+<say>Online results day is a natural stress test example.</say>
+</slide>
+<session n="5" t="The art of debugging" goals="Describe the debugging process|Compare the debugging strategies|Correct errors safely">
+<say>Ask: "How long did your worst bug take?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Debugging</td><td>“…debugging is the process that results in the removal of the error.” <small class="pg">Textbook p. 487</small></td></tr></table>
+
+
+<say>Testing finds the symptom; debugging finds and removes the cause.</say>
+</slide>
+<slide t="The debugging process">
+{{fig:22.7|The debugging process|Test results lead to debugging, which suspects causes, designs more tests, identifies the cause, corrects it and runs regression tests.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Suspected causes</td><td>Ideas that need checking</td></tr>
+<tr><td>Additional tests</td><td>Tests designed to confirm a suspicion</td></tr>
+<tr><td>Identified causes</td><td>The confirmed reason</td></tr>
+<tr><td>Corrections</td><td>Changes made to the code</td></tr>
+<tr><td>Regression tests</td><td>Re-run to check nothing else broke</td></tr>
+</table>
+<p>Two outcomes: the cause is found and corrected, or it is not found.</p>
+
+<say>Debugging is not testing; it follows testing.</say>
+</slide>
+<slide t="Why debugging is difficult">
+<ol>
+<li>Symptom and cause may be far apart, especially with high coupling.</li>
+<li>The symptom may vanish when another error is fixed.</li>
+<li>It may be caused by non-errors such as round-off.</li>
+<li>Human error that is hard to trace.</li>
+<li>Timing problems.</li>
+<li>Input conditions hard to reproduce.</li>
+<li>Intermittent symptoms, common in embedded systems.</li>
+<li>Causes spread over tasks on different processors.</li>
+</ol>
+<b>Psychology:</b> debugging ability varies greatly between programmers of equal training.
+
+<say>Pressure often makes a developer fix one error and add two.</say>
+</slide>
+<slide t="Debugging strategies">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🔨</i><div><b>Brute force</b><span>dumps, traces, print statements; least efficient</span></div></li><li style="--k:#0d9488"><i>↩️</i><div><b>Backtracking</b><span>trace code backward from the symptom</span></div></li><li style="--k:#c2640a"><i>🧠</i><div><b>Cause elimination</b><span>hypothesis, data, binary partitioning</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th>Strategy</th><th>Best for</th><th>Weakness</th></tr>
+<tr><td>Brute force</td><td>When all else fails</td><td>Masses of data, wasted time</td></tr>
+<tr><td>Backtracking</td><td>Small programs</td><td>Too many paths in big programs</td></tr>
+<tr><td>Cause elimination</td><td>Systematic reasoning</td><td>Needs good data</td></tr>
+</table>
+<p>Tools help, and so do people: <b>"When all else fails, get help!"</b></p>
+<div class="book"><b>SafeHome story:</b> Ed spent five hours on a bug. Shakira saw in 30 seconds that a variable, setAlarmCondition, was not set to false before the loop.</div>
+
+<say>The textbook suggests a time limit before asking for help.</say>
+</slide>
+<slide t="Correcting the error">
+<p>Ask Van Vleck's three questions:</p>
+<ol>
+<li>Is the cause of the bug repeated elsewhere in the program?</li>
+<li>What "next bug" might my fix introduce?</li>
+<li>What could we have done to prevent this bug?</li>
+</ol>
+
+<say>The third question improves the process, not only the program.</say>
+</slide>
+<session n="6" t="Testing fundamentals and white-box testing" goals="Explain testability and good tests|Compare black-box and white-box|Draw flow graphs">
+<say>Say: "Today we start designing test cases."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Testability</td><td>“Software testability is simply how easily [a computer program] can be tested.” <small class="pg">Textbook p. 496</small></td></tr><tr><td>White-box testing</td><td>“White-box testing, sometimes called glass-box testing or structural testing, is a test-case design philosophy that uses the control structure described as part of component-level design to derive test cases.” <small class="pg">Textbook p. 499</small></td></tr></table>
+
+
+<say>Testability is James Bach's definition.</say>
+</slide>
+<slide t="Characteristics of testability">
+<table>
+<tr><th>Characteristic</th><th>Idea</th></tr>
+<tr><td>Operability</td><td>The better it works, the more efficiently it can be tested</td></tr>
+<tr><td>Observability</td><td>What you see is what you test</td></tr>
+<tr><td>Controllability</td><td>Better control allows more automation</td></tr>
+<tr><td>Decomposability</td><td>Independent modules isolate problems</td></tr>
+<tr><td>Simplicity</td><td>Less to test means faster testing</td></tr>
+<tr><td>Stability</td><td>Fewer changes, fewer disruptions</td></tr>
+<tr><td>Understandability</td><td>More information means smarter testing</td></tr>
+</table>
+<b>A good test:</b> has a high chance of finding an error; is not redundant; is "best of breed"; is neither too simple nor too complex.
+<more><b>Example from the book:</b> for a password check, testing both 1234 and 6789 as wrong passwords is redundant; testing values close to the correct 8080, such as 8081 and 8180, is more useful.</more>
+<say>Goal of testing: find errors.</say>
+</slide>
+<slide t="Black-box and white-box views">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>⬛</i><div><b>Black-box</b><span>test functions at the interface, ignore internal logic</span></div></li><li style="--k:#0d9488"><i>⬜</i><div><b>White-box</b><span>test internal logic, paths, conditions and loops</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>White-box test cases:</b> (1) exercise all independent paths at least once, (2) exercise all decisions true and false, (3) execute loops at and within their bounds, (4) exercise internal data structures.
+<div class="book"><b>Exhaustive testing is impossible:</b> a 100-line C program with two nested loops of up to 20 passes and four if-then-else statements has about 10<sup>14</sup> paths. At one test per millisecond it would take 3170 years.</div>
+
+<say>This number surprises students; use it.</say>
+</slide>
+<slide t="Flow graph notation">
+{{fig:23.1|Flow graph notation|One small graph for each structured construct: sequence, if, while, until and case.}}
+{{fig:23.2|Flowchart and its flow graph|(a) is the flowchart; (b) is the flow graph made from it.}}
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Node (circle)</td><td>One or more statements</td></tr>
+<tr><td>Edge</td><td>Flow of control (arrow)</td></tr>
+<tr><td>Region (R)</td><td>An area bounded by edges and nodes; the outside area also counts</td></tr>
+<tr><td>Predicate node</td><td>A node with a condition; two or more edges leave it</td></tr>
+</table>
+{{fig:23.3|Compound logic|"IF a OR b" needs a separate predicate node for a and for b.}}
+
+<say>Convert a simple if-else into a flow graph together.</say>
+</slide>
+<session n="7" t="Basis path testing" goals="Compute cyclomatic complexity three ways|Derive a basis set and test cases">
+<say>Tell students this is the numerical question of the module.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Basis path testing</td><td>“Basis path testing is a white-box testing technique first proposed by Tom McCabe” <small class="pg">Textbook p. 499</small></td></tr><tr><td>Independent path</td><td>“An independent path is any path through the program that introduces at least one new set of processing statements or a new condition.” <small class="pg">Textbook p. 501</small></td></tr><tr><td>Cyclomatic complexity</td><td>“Cyclomatic complexity is a software metric that provides a quantitative measure of the logical complexity of a program.” <small class="pg">Textbook p. 502</small></td></tr></table>
+
+
+<say>The value of V(G) gives the number of paths in the basis set.</say>
+</slide>
+<slide t="Three ways to compute V(G)">
+<ol>
+<li><b>V(G) = number of regions</b></li>
+<li><b>V(G) = E − N + 2</b> (E edges, N nodes)</li>
+<li><b>V(G) = P + 1</b> (P predicate nodes)</li>
+</ol>
+<p>For the flow graph of Figure 23.2(b): 4 regions; 11 − 9 + 2 = 4; 3 + 1 = 4.</p>
+<b>Basis set:</b>
+<ul>
+<li>Path 1: 1-11</li>
+<li>Path 2: 1-2-3-4-5-10-1-11</li>
+<li>Path 3: 1-2-3-6-8-9-10-1-11</li>
+<li>Path 4: 1-2-3-6-7-9-10-1-11</li>
+</ul>
+
+<say>Each new path must use at least one new edge.</say>
+</slide>
+<slide t="Four steps to derive test cases">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>✏️</i><div><b>Flow graph</b><span>from design or code</span></div></li><li style="--k:#0d9488"><i>🔢</i><div><b>V(G)</b><span>complexity</span></div></li><li style="--k:#c2640a"><i>🛤️</i><div><b>Basis set</b><span>independent paths</span></div></li><li style="--k:#c0266d"><i>🧪</i><div><b>Test cases</b><span>force each path</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Learn the four steps in order.</say>
+</slide>
+<slide t="Worked example from the book: procedure average">
+{{fig:23.4|PDL with nodes identified|The numbers beside the statements become flow graph nodes.}}
+{{fig:23.5|Flow graph for the procedure average|13 nodes made from the numbered statements.}}
+<table>
+<tr><th>Method</th><th>Result</th></tr>
+<tr><td>Regions</td><td>6</td></tr>
+<tr><td>E − N + 2</td><td>17 − 13 + 2 = 6</td></tr>
+<tr><td>P + 1</td><td>5 + 1 = 6</td></tr>
+</table>
+<p>Predicate nodes: 2, 3, 5, 6, 10.</p>
+<b>Basis paths:</b> 1-2-10-11-13; 1-2-10-12-13; 1-2-3-10-11-13; 1-2-3-4-5-8-9-2-…; 1-2-3-4-5-6-8-9-2-…; 1-2-3-4-5-6-7-8-9-2-…
+<more><b>PDL</b> means program design language, a code-like way to write the logic. The procedure averages up to 100 numbers lying between a minimum and a maximum; −999 marks the end of input.
+<p>Some paths cannot be tested alone and are tested as part of another path.</p></more>
+<say>Do the E − N + 2 count with the class.</say>
+</slide>
+<slide t="A small example to try">
+<pre>
+1  read a, b, c
+2  big = a
+3  if b &gt; big
+4      big = b
+5  if c &gt; big
+6      big = c
+7  print big
+</pre>
+<small class="pg">Course example, not from the textbook.</small>
+<div class="ask"><b>Find V(G) and test cases.</b><details><summary>Show answer</summary>Two predicate nodes, so V(G) = 2 + 1 = 3. Tests: (5, 3, 2) gives 5 with both conditions false; (3, 5, 2) gives 5 with the first true; (3, 2, 5) gives 5 with the second true.</details></div>
+
+<say>Give three minutes, then reveal.</say>
+</slide>
+<slide t="Graph matrices">
+{{fig:23.6|Graph matrix|Rows and columns are nodes; a letter in a cell is the edge connecting them.}}
+<p>A <b>link weight</b> can be 1 or 0 (connected or not), or the probability of execution, processing time, memory or resources. This allows tools to automate path analysis.</p>
+
+<say>Show how node 3 connects to node 4 by edge b.</say>
+</slide>
+<session n="8" t="Control structure testing and black-box testing" goals="Test conditions, data flow and loops|Apply equivalence partitioning and boundary value analysis">
+<say>Say: "Basis path is good, but not enough on its own."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Black-box testing</td><td>“Black-box testing , also called behavioral testing or functional testing, focuses on the functional requirements of the software.” <small class="pg">Textbook p. 508</small></td></tr><tr><td>Equivalence partitioning</td><td>“Equivalence partitioning is a black-box testing method that divides the input domain of a program into classes of data from which test cases can be derived.” <small class="pg">Textbook p. 510</small></td></tr><tr><td>Boundary value analysis</td><td>“Boundary value analysis leads to a selection of test cases that exercise bounding values.” <small class="pg">Textbook p. 511</small></td></tr></table>
+
+
+<say>Black box and white box are complementary, not alternatives.</say>
+</slide>
+<slide t="Control structure testing">
+<table>
+<tr><th>Technique</th><th>Focus</th></tr>
+<tr><td>Condition testing</td><td>Logical conditions in a module</td></tr>
+<tr><td>Data flow testing</td><td>Paths chosen by where variables are defined and used</td></tr>
+<tr><td>Loop testing</td><td>Validity of loops</td></tr>
+</table>
+{{fig:23.7|Classes of loops|Simple, nested, concatenated and unstructured loops.}}
+<b>Simple loop (maximum n passes):</b> skip it; 1 pass; 2 passes; m passes where m < n; n−1, n, n+1 passes.
+<b>Nested:</b> start innermost with outer loops at minimum; work outward.
+<b>Concatenated:</b> test as simple loops if independent, otherwise as nested.
+<b>Unstructured:</b> redesign them.
+
+<say>For a loop of maximum 10, ask for the test values.</say>
+</slide>
+<slide t="Black-box testing and graph-based methods">
+<b>Error categories found:</b> incorrect or missing functions; interface errors; data structure or database errors; behaviour or performance errors; initialization and termination errors.
+{{fig:23.8|Graph notation and a simple example|Nodes are objects; links are relationships between them.}}
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Directed link</td><td>Relationship in one direction (arrow)</td></tr>
+<tr><td>Undirected link</td><td>Relationship in both directions</td></tr>
+<tr><td>Parallel links</td><td>Several relationships between two objects</td></tr>
+<tr><td>Node weight</td><td>Property of an object, such as window attributes</td></tr>
+<tr><td>Link weight</td><td>Property of a link, such as "generated in under 1.0 sec"</td></tr>
+</table>
+<more><p>Graph-based methods: transaction flow modeling, finite state modeling, data flow modeling and timing modeling.</p></more>
+<say>Example in the figure: choosing New file creates a document window.</say>
+</slide>
+<slide t="Equivalence partitioning">
+<table>
+<tr><th>Input condition</th><th>Classes</th></tr>
+<tr><td>A range</td><td>1 valid, 2 invalid</td></tr>
+<tr><td>A specific value</td><td>1 valid, 2 invalid</td></tr>
+<tr><td>Member of a set</td><td>1 valid, 1 invalid</td></tr>
+<tr><td>Boolean</td><td>1 valid, 1 invalid</td></tr>
+</table>
+<b>Example:</b> age must be 18 to 60.
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>❌</i><div><b>Invalid</b><span>age below 18, e.g. 10</span></div></li><li style="--k:#0d9488"><i>✅</i><div><b>Valid</b><span>18 to 60, e.g. 35</span></div></li><li style="--k:#c2640a"><i>❌</i><div><b>Invalid</b><span>age above 60, e.g. 70</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<small class="pg">The age example is a course illustration.</small>
+
+<say>One test from each class is enough for partitioning.</say>
+</slide>
+<slide t="Boundary value analysis">
+<p>More errors occur at the edges than in the centre.</p>
+<b>Guidelines:</b> test a, b and just below and above them; test minimum and maximum numbers of values; apply to outputs too; test internal data structure limits.
+<table>
+<tr><th>For age 18 to 60</th><th>Values</th></tr>
+<tr><td>Lower boundary</td><td>17, 18, 19</td></tr>
+<tr><td>Upper boundary</td><td>59, 60, 61</td></tr>
+</table>
+<div class="ask"><b>Try:</b> marks field accepts 0 to 100. Boundary values?<details><summary>Show answer</summary>−1, 0, 1, 99, 100, 101</details></div>
+
+<say>This is a very likely 5-mark part.</say>
+</slide>
+<slide t="Orthogonal array testing">
+<p>Used when the input domain is small but too large to test completely.</p>
+{{fig:23.9|A geometric view of test cases|Left: changing one input at a time covers little. Right: the L9 array spreads tests evenly.}}
+{{fig:23.10|An L9 orthogonal array|Nine test cases for four parameters P1 to P4, each with three values.}}
+<table>
+<tr><th>Approach (4 parameters, 3 values)</th><th>Tests</th></tr>
+<tr><td>Exhaustive</td><td>81</td></tr>
+<tr><td>L9 orthogonal array</td><td>9</td></tr>
+</table>
+
+<say>The book's example is the send function of a fax application.</say>
+</slide>
+<session n="9" t="Object-oriented testing methods; exam preparation" goals="Design tests for classes and collaborations|Prepare answers">
+<say>Recap: what is the unit in OO testing? The class.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Class testing</td><td>“Class testing for OO software is the equivalent of unit testing for conventional software.” <small class="pg">Textbook p. 480</small></td></tr></table>
+
+
+<say>Everything today builds on this sentence.</say>
+</slide>
+<slide t="OO test-case design">
+<b>Berard's approach:</b> identify each test case and its class; state the purpose; list steps: states, messages and operations, exceptions, external conditions, supporting information.
+<b>Implications of OO concepts:</b> encapsulation hides the object's state; inheritance requires retesting in each new context.
+<table>
+<tr><th>Method</th><th>Idea</th></tr>
+<tr><td>Fault-based testing</td><td>Guess plausible faults, design tests to expose them</td></tr>
+<tr><td>Scenario-based testing</td><td>Test what the user does, from use cases; finds interaction errors</td></tr>
+</table>
+<p>White-box methods apply to operations; black-box methods apply to the whole system.</p>
+
+<say>Fault-based testing misses wrong specifications; scenario testing catches them.</say>
+</slide>
+<slide t="Random and partition testing of a class">
+<p>Banking class <b>Account</b>: open, setup, deposit, withdraw, balance, summarize, creditLimit, close.</p>
+<b>Minimum sequence:</b> open • setup • deposit • withdraw • close
+<b>Random test:</b> open • setup • deposit • deposit • balance • summarize • withdraw • close
+<table>
+<tr><th>Partitioning</th><th>Groups operations by</th></tr>
+<tr><td>State-based</td><td>Whether they change state (deposit, withdraw) or not (balance)</td></tr>
+<tr><td>Attribute-based</td><td>The attributes they use</td></tr>
+<tr><td>Category-based</td><td>The generic function they perform</td></tr>
+</table>
+
+<say>Let students write two random sequences.</say>
+</slide>
+<slide t="Interclass testing and behaviour models">
+{{fig:24.2|Class collaboration diagram for a bank|Arrows show messages between ATM interface, Bank, Cashier, Account and Validation Info.}}
+<table>
+<tr><th>Class</th><th>Role</th></tr>
+<tr><td>ATM user interface</td><td>Card insertion, password, deposit, withdraw</td></tr>
+<tr><td>Bank</td><td>Verifies account and PIN, handles requests</td></tr>
+<tr><td>Cashier</td><td>Opens and closes accounts</td></tr>
+<tr><td>Validation Info</td><td>Checks PIN and account</td></tr>
+</table>
+<b>Steps (Kirani and Tsai):</b> generate random sequences for client classes; find the collaborator and server operation for each message; find the messages it sends; add the next level of operations.
+{{fig:24.3|State diagram for the Account class|Tests must cover every state: empty, set up, working, nonworking, dead.}}
+
+<say>Trace the minimum sequence through the state diagram.</say>
+</slide>
+<slide t="Exam pattern: how to score 20 marks">
+<table><tr><th>Question type</th><th>Write about</th><th>A good answer has</th></tr><tr><td>20 marks</td><td>5 to 6 pages</td><td>Introduction, every sub-topic under its own heading with its diagram, conclusion</td></tr><tr><td>10 marks</td><td>2 to 3 pages</td><td>Definition, neat diagram, 6 to 10 explained points, example or merits and demerits, conclusion</td></tr><tr><td>5 marks</td><td>About 1 page</td><td>Definition, small diagram or table, 4 to 6 points</td></tr></table><div class="cards c4"><div><b>One 20</b>One broad topic. Use headings.</div><div><b>10 + 10</b>Two big topics. Split time equally.</div><div><b>10 + 5 + 5</b>One big, two short.</div><div><b>5 + 5 + 5 + 5</b>Four short topics.</div></div><p class="mut">Page lengths are a guide, not a university rule.</p>
+
+<say>Tell students that the diagram is the fastest way to earn marks.</say>
+</slide>
+<slide t="Sample 20-mark questions">
+<p><b>The paper has one 20-mark question from this module.</b> These are practice versions of it. The letters point to the model answers in the next steps.</p><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">X</td><td style="font-weight:400">Explain testing strategies for conventional software, including validation and system testing.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">Y</td><td style="font-weight:400">Explain white-box and black-box testing techniques with examples.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Practice 1 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">A</td><td style="font-weight:400">Explain a strategic approach to software testing.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">F</td><td style="font-weight:400">Explain object-oriented testing strategies and methods.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 2 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">B</td><td style="font-weight:400">Explain unit testing and integration testing for conventional software.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">D</td><td style="font-weight:400">Explain basis path testing with an example.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 3 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">E</td><td style="font-weight:400">Explain black-box testing techniques.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate verification and validation.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">b</td><td style="font-weight:400">Differentiate alpha and beta testing.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 4 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">C</td><td style="font-weight:400">Explain validation testing and system testing.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">d</td><td style="font-weight:400">Explain debugging strategies.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">e</td><td style="font-weight:400">Explain loop testing.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 5 &nbsp;(5 + 5 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate verification and validation.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">c</td><td style="font-weight:400">Explain regression testing and smoke testing.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">f</td><td style="font-weight:400">Explain equivalence partitioning and boundary value analysis with an example.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">g</td><td style="font-weight:400">What is testability? List its characteristics.</td><td style="width:70px">5</td></tr></table>
+
+<say>Give one practice question as a timed test or as homework. These are practice questions, not predictions of the actual paper.</say>
+</slide>
+<slide t="20-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>X. Explain testing strategies for conventional software, including validation and system testing. <span class="mk">20 marks</span></summary><h3>Part: Explain unit testing and integration testing for conventional software.</h3><p>“Unit testing focuses verification effort on the smallest unit of software design— the software component or module.” <small class="pg">Textbook p. 472</small></p>
+<p class="draw">✏️ Draw: unit test environment (Figure 22.4)</p><img class="ansfig" src="img/fig22_4.png" alt="unit test environment">
+<p>Checks: interface, local data, paths, boundaries, error handling.</p>
+<p>“Integration testing is a systematic technique for constructing the software architecture while at the same time conducting tests to uncover errors associated with interfacing.” <small class="pg">Textbook p. 475</small></p>
+<p class="draw">✏️ Draw: top-down integration (Figure 22.5)</p><img class="ansfig" src="img/fig22_5.png" alt="top-down integration">
+<p>Depth-first or breadth-first; uses stubs.</p>
+<p class="draw">✏️ Draw: bottom-up integration (Figure 22.6)</p><img class="ansfig" src="img/fig22_6.png" alt="bottom-up integration">
+<p>Clusters and drivers. <b>Regression</b> and <b>smoke testing</b> support integration.</p><h3>Part: Explain validation testing and system testing.</h3><p>“…validation succeeds when software functions in a manner that can be reasonably expected by the customer.” <small class="pg">Textbook p. 483</small></p>
+<b>Criteria</b>, <b>configuration review</b>, <b>alpha</b> (developer's site, controlled) and <b>beta</b> (user site, uncontrolled) testing, acceptance testing.
+<b>System testing:</b>
+<ul>
+<li><b>Recovery:</b> force failures, check restart and MTTR.</li>
+<li><b>Security:</b> attempt penetration.</li>
+<li><b>Stress:</b> abnormal quantity, frequency or volume.</li>
+<li><b>Performance:</b> run-time performance with instrumentation.</li>
+<li><b>Deployment:</b> all platforms, installers, documents.</li>
+</ul></details><details><summary>Y. Explain white-box and black-box testing techniques with examples. <span class="mk">20 marks</span></summary><h3>Part: Explain basis path testing with an example.</h3><p>“Basis path testing is a white-box testing technique first proposed by Tom McCabe” <small class="pg">Textbook p. 499</small></p>
+<p class="draw">✏️ Draw: flowchart and flow graph (Figure 23.2)</p><img class="ansfig" src="img/fig23_2.png" alt="flowchart and flow graph">
+<p>Nodes, edges, regions, predicate nodes.</p>
+<b>V(G)</b> = regions = E − N + 2 = P + 1. Here 4 regions; 11 − 9 + 2 = 4; 3 + 1 = 4.
+<b>Basis set:</b> 1-11; 1-2-3-4-5-10-1-11; 1-2-3-6-8-9-10-1-11; 1-2-3-6-7-9-10-1-11.
+<b>Steps:</b> flow graph, complexity, basis set, test cases.
+<b>Use:</b> every statement runs at least once; high V(G) modules are likely to be error prone.<h3>Part: Explain black-box testing techniques.</h3><p>“Black-box testing , also called behavioral testing or functional testing, focuses on the functional requirements of the software.” <small class="pg">Textbook p. 508</small></p>
+<p>Finds missing functions, interface, data, performance and initialization errors.</p>
+<p class="draw">✏️ Draw: graph-based testing notation (Figure 23.8)</p><img class="ansfig" src="img/fig23_8.png" alt="graph-based testing notation">
+<b>Graph-based testing:</b> objects and relationships.
+<b>Equivalence partitioning:</b> range and value give 1 valid and 2 invalid classes; set and Boolean give 1 and 1.
+<b>Boundary value analysis:</b> for 18 to 60 test 17, 18, 19, 59, 60, 61.
+<b>Orthogonal array testing:</b> L9 covers 4 parameters of 3 values with 9 tests instead of 81.
+<p class="draw">✏️ Draw: L9 orthogonal array (Figure 23.10)</p><img class="ansfig" src="img/fig23_10.png" alt="L9 orthogonal array"></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="10-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>A. Explain a strategic approach to software testing. <span class="mk">10 marks</span></summary><p>“Testing is a set of activities that can be planned in advance and conducted systematically.” <small class="pg">Textbook p. 465</small></p>
+<b>Verification and validation:</b> "building the product right" versus "building the right product".
+<b>Characteristics:</b> reviews first; from component outward; different techniques; developer and independent test group; debugging accommodated.
+<p class="draw">✏️ Draw: testing strategy spiral (Figure 22.1)</p><img class="ansfig" src="img/fig22_1.png" alt="testing strategy spiral">
+<p>Unit, integration, validation and system testing.</p>
+<b>Strategic issues:</b> measurable requirements, explicit objectives, user profiles, rapid cycles, robust software, reviews, continuous improvement.
+<b>Completion:</b> no definitive answer; use statistical criteria.</details><details><summary>B. Explain unit testing and integration testing for conventional software. <span class="mk">10 marks</span></summary><p>“Unit testing focuses verification effort on the smallest unit of software design— the software component or module.” <small class="pg">Textbook p. 472</small></p>
+<p class="draw">✏️ Draw: unit test environment (Figure 22.4)</p><img class="ansfig" src="img/fig22_4.png" alt="unit test environment">
+<p>Checks: interface, local data, paths, boundaries, error handling.</p>
+<p>“Integration testing is a systematic technique for constructing the software architecture while at the same time conducting tests to uncover errors associated with interfacing.” <small class="pg">Textbook p. 475</small></p>
+<p class="draw">✏️ Draw: top-down integration (Figure 22.5)</p><img class="ansfig" src="img/fig22_5.png" alt="top-down integration">
+<p>Depth-first or breadth-first; uses stubs.</p>
+<p class="draw">✏️ Draw: bottom-up integration (Figure 22.6)</p><img class="ansfig" src="img/fig22_6.png" alt="bottom-up integration">
+<p>Clusters and drivers. <b>Regression</b> and <b>smoke testing</b> support integration.</p></details><details><summary>C. Explain validation testing and system testing. <span class="mk">10 marks</span></summary><p>“…validation succeeds when software functions in a manner that can be reasonably expected by the customer.” <small class="pg">Textbook p. 483</small></p>
+<b>Criteria</b>, <b>configuration review</b>, <b>alpha</b> (developer's site, controlled) and <b>beta</b> (user site, uncontrolled) testing, acceptance testing.
+<b>System testing:</b>
+<ul>
+<li><b>Recovery:</b> force failures, check restart and MTTR.</li>
+<li><b>Security:</b> attempt penetration.</li>
+<li><b>Stress:</b> abnormal quantity, frequency or volume.</li>
+<li><b>Performance:</b> run-time performance with instrumentation.</li>
+<li><b>Deployment:</b> all platforms, installers, documents.</li>
+</ul></details><details><summary>D. Explain basis path testing with an example. <span class="mk">10 marks</span></summary><p>“Basis path testing is a white-box testing technique first proposed by Tom McCabe” <small class="pg">Textbook p. 499</small></p>
+<p class="draw">✏️ Draw: flowchart and flow graph (Figure 23.2)</p><img class="ansfig" src="img/fig23_2.png" alt="flowchart and flow graph">
+<p>Nodes, edges, regions, predicate nodes.</p>
+<b>V(G)</b> = regions = E − N + 2 = P + 1. Here 4 regions; 11 − 9 + 2 = 4; 3 + 1 = 4.
+<b>Basis set:</b> 1-11; 1-2-3-4-5-10-1-11; 1-2-3-6-8-9-10-1-11; 1-2-3-6-7-9-10-1-11.
+<b>Steps:</b> flow graph, complexity, basis set, test cases.
+<b>Use:</b> every statement runs at least once; high V(G) modules are likely to be error prone.</details><details><summary>E. Explain black-box testing techniques. <span class="mk">10 marks</span></summary><p>“Black-box testing , also called behavioral testing or functional testing, focuses on the functional requirements of the software.” <small class="pg">Textbook p. 508</small></p>
+<p>Finds missing functions, interface, data, performance and initialization errors.</p>
+<p class="draw">✏️ Draw: graph-based testing notation (Figure 23.8)</p><img class="ansfig" src="img/fig23_8.png" alt="graph-based testing notation">
+<b>Graph-based testing:</b> objects and relationships.
+<b>Equivalence partitioning:</b> range and value give 1 valid and 2 invalid classes; set and Boolean give 1 and 1.
+<b>Boundary value analysis:</b> for 18 to 60 test 17, 18, 19, 59, 60, 61.
+<b>Orthogonal array testing:</b> L9 covers 4 parameters of 3 values with 9 tests instead of 81.
+<p class="draw">✏️ Draw: L9 orthogonal array (Figure 23.10)</p><img class="ansfig" src="img/fig23_10.png" alt="L9 orthogonal array"></details><details><summary>F. Explain object-oriented testing strategies and methods. <span class="mk">10 marks</span></summary><p>Unit is the encapsulated class. Integration: <b>thread-based</b>, <b>use-based</b>, cluster testing. Validation uses use cases.</p>
+<b>Methods:</b> fault-based, scenario-based, random testing and partition testing (state, attribute, category based).
+<b>Interclass testing:</b> follow messages between collaborating classes.
+<p class="draw">✏️ Draw: class collaboration diagram (Figure 24.2)</p><img class="ansfig" src="img/fig24_2.png" alt="class collaboration diagram">
+<p class="draw">✏️ Draw: state diagram for Account (Figure 24.3)</p><img class="ansfig" src="img/fig24_3.png" alt="state diagram for Account">
+<p>Tests from the state diagram must cover every state.</p></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="5-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>a. Differentiate verification and validation. <span class="mk">5 marks</span></summary><p>“Verification refers to the set of tasks that ensure that software correctly implements a specific function.” <small class="pg">Textbook p. 467</small> “Validation refers to a different set of tasks that ensure that the software that has been built is traceable to customer requirements.” <small class="pg">Textbook p. 467</small></p>
+<p>Verification: are we building the product right? Validation: are we building the right product?</p></details><details><summary>b. Differentiate alpha and beta testing. <span class="mk">5 marks</span></summary><table>
+<tr><th></th><th>Alpha</th><th>Beta</th></tr>
+<tr><td>Site</td><td>Developer</td><td>End user</td></tr>
+<tr><td>Developer present</td><td>Yes</td><td>Generally no</td></tr>
+<tr><td>Environment</td><td>Controlled</td><td>Uncontrolled</td></tr>
+</table>
+<p>Both find errors that only end users seem able to find.</p></details><details><summary>c. Explain regression testing and smoke testing. <span class="mk">5 marks</span></summary><p>Regression: re-running selected tests after changes (all functions sample, affected functions, changed components).</p>
+<p>Smoke: daily end-to-end test of the build to find show-stoppers; lowers integration risk, simplifies diagnosis, shows progress.</p></details><details><summary>d. Explain debugging strategies. <span class="mk">5 marks</span></summary><ul>
+<li><b>Brute force:</b> dumps, traces, output statements; last resort.</li>
+<li><b>Backtracking:</b> trace backward from the symptom; small programs.</li>
+<li><b>Cause elimination:</b> hypothesis and binary partitioning.</li>
+</ul>
+<p>Before correcting ask: is it repeated elsewhere, what new bug may arise, how could it have been prevented?</p></details><details><summary>e. Explain loop testing. <span class="mk">5 marks</span></summary><p class="draw">✏️ Draw: classes of loops (Figure 23.7)</p><img class="ansfig" src="img/fig23_7.png" alt="classes of loops">
+<p>Simple loops: 0, 1, 2, m, n−1, n, n+1 passes. Nested: innermost first. Concatenated: simple if independent. Unstructured: redesign.</p></details><details><summary>f. Explain equivalence partitioning and boundary value analysis with an example. <span class="mk">5 marks</span></summary><p>Partitioning divides input into valid and invalid classes. BVA tests the edges.</p>
+<p>For 18 to 60: classes below 18, 18 to 60, above 60; boundary values 17, 18, 19, 59, 60, 61.</p></details><details><summary>g. What is testability? List its characteristics. <span class="mk">5 marks</span></summary><p>“Software testability is simply how easily [a computer program] can be tested.” <small class="pg">Textbook p. 496</small></p>
+<p>Operability, observability, controllability, decomposability, simplicity, stability, understandability.</p></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="Module 4 summary">
+<table>
+<tr><th>Topic</th><th>Keywords to remember</th></tr>
+<tr><td>Strategy</td><td>V&V, ITG, unit, integration, validation, system</td></tr>
+<tr><td>Integration</td><td>Top-down, bottom-up, regression, smoke, thread-based, use-based</td></tr>
+<tr><td>High-order</td><td>Alpha, beta, recovery, security, stress, performance, deployment</td></tr>
+<tr><td>Debugging</td><td>Brute force, backtracking, cause elimination</td></tr>
+<tr><td>White box</td><td>Flow graph, V(G), basis path, loops</td></tr>
+<tr><td>Black box</td><td>Equivalence, boundary value, orthogonal array</td></tr>
+<tr><td>OO</td><td>Class testing, random, partition, scenario-based</td></tr>
+</table>
+
+<say>Quick round: one keyword per student.</say>
+</slide>

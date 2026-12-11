@@ -1,0 +1,100 @@
+## Why requirements engineering matters
+C: Before anyone designs or codes, someone must decide what the system is for. Requirements engineering is that bridge between what stakeholders need and what developers build. If the bridge is weak, the finished software may be well made but useless to the customer.
+R: HR wants to hire quickly and fairly, but "hire quickly" is only a wish. Requirements engineering turns it into statements such as "record every application and show its status", which a developer can build and a tester can check.
+A: The owner's wish is "make sure the highest bidder wins". That wish becomes a precise rule about which bid is accepted. Without that step, two bids arriving together could be settled wrongly and the site would lose its users' trust.
+
+## The seven tasks at a glance
+C: Requirements work is not one activity but seven connected tasks: inception, elicitation, elaboration, negotiation, specification, validation and management. They overlap and repeat, so students should see them as a cycle rather than a straight line.
+R: The recruitment case passes through all seven: the need is stated, HR and managers are asked, models are drawn, the interview rounds are negotiated, the rules are written, reviewed, and later kept up to date when hiring rules change.
+A: In the auction case the owner states the idea, sellers and buyers are asked what they need, models of item and bid are drawn, the fee is negotiated, the rules are written and reviewed, and a later change such as wallet payment is managed.
+
+## Tasks 1 to 3: inception, elicitation, elaboration
+C: Inception decides who wants the system and why. Elicitation collects what each person needs. Elaboration expands that raw list into models that show the objects and the work in more detail.
+R: Inception finds that technical management wants faster hiring. Elicitation lists what HR, interviewers and managers want. Elaboration then draws the candidate, vacancy, application and interview as a model.
+A: Inception finds that the owner wants to sell online. Elicitation lists listing, bidding, payment and confirmation. Elaboration draws user, item, bid and purchase and the links between them.
+
+## Problems of elicitation
+C: Gathering requirements is hard because of three kinds of problem: scope (the boundary is unclear), understanding (people do not know or cannot say what they need) and volatility (the needs change over time).
+R: Is salary negotiation part of the system? That is a scope question. HR and managers may use "short-listed" in different ways, which is an understanding problem. Hiring rules that change every year are a volatility problem.
+A: Whether the site also arranges delivery is a scope question. Sellers say "reserve price" and buyers say "minimum", an understanding problem. New payment methods keep arriving, which is volatility.
+
+## Tasks 4 to 7: negotiation, specification, validation, management
+C: After collecting the needs we must agree on them (negotiation), write them (specification), check them (validation) and control later changes (management). Each task reduces the chance of building the wrong thing.
+R: Negotiation limits the interview rounds to what HR can run. Specification writes each rule as a numbered requirement. Validation reads the document with HR. Management records each change to the screening rules.
+A: Negotiation agrees a seller fee. Specification writes "a bid must exceed the highest bid". Validation walks a test buyer through bidding on paper. Management records "add wallet payment" as a change request.
+
+## Functional and non-functional requirements
+C: A functional requirement says what the system does, such as accept an application. A non-functional requirement says how well it must do it, such as how fast, how secure or how available. Both are needed in a good specification.
+R: "Schedule the written test" is functional. "Candidate data is visible only to HR" is non-functional, because it is about security, not about a feature.
+A: "Let a buyer place a bid" is functional. "Show the new bid within 2 seconds" is non-functional, a performance requirement.
+
+## How to identify and state non-functional requirements
+C: Non-functional requirements are only useful if they can be tested. A vague word such as "fast" or "secure" must be replaced by a number or a clear rule so that the tester can say pass or fail.
+R: "Easy to use" becomes "a job seeker can apply in under 5 minutes". "Safe" becomes "only HR staff can view candidate marks".
+A: "Fast" becomes "show the highest bid within 2 seconds". "Reliable" becomes "available 99.5 percent of the time during auctions".
+
+## Stakeholders and multiple viewpoints
+C: A stakeholder is anyone who has a stake in the outcome. Different stakeholders see the same system differently, so a good analyst collects every viewpoint and watches for conflicts between them.
+R: Managers care about cost and skill, HR about a simple process, interviewers about candidate information and job seekers about fairness and quick news. These wishes are not always compatible.
+A: Sellers want high prices, purchasers want low prices, the owner wants fee income and the payment provider wants secure transfers. The analyst must find a balance between them.
+
+## The first questions to ask (context-free questions)
+C: The first questions should not suggest a solution. They ask who wants the system, what benefit it gives, what problem it solves and in what environment it will run. They open the conversation without limiting it.
+R: Who wants the recruitment system? Technical management. What should it achieve? Faster hiring. What is the problem now? Slow, paper-based screening.
+A: Who wants the auction site? The owner. What should it achieve? Sell items to the highest bidder online. What is the problem now? A physical auction reaches only nearby buyers.
+
+## The software requirements document (SRS)
+C: The SRS is the written agreement of what the system must do. It has an introduction, an overall description, the specific requirements and appendices. Developers build from it, testers test against it and the customer confirms it.
+R: The recruitment SRS states the purpose, lists HR, managers, interviewers and job seekers as users, numbers every functional and non-functional requirement, and attaches sample forms.
+A: The auction SRS states the purpose, lists sellers, purchasers and the owner as users, numbers the rules for bidding, payment and confirmation, and attaches the auction rules.
+
+## Traceability matrix
+C: A traceability matrix is a table that links each requirement to the design, code and test that implement it. When a requirement changes, the table shows everything affected.
+R: Requirement "Short-list" links to the screening rule in the design and to a test with a candidate who lacks a required skill. If the rule changes, both are found at once.
+A: Requirement "Close auction" links to the closing job in the design and to a test that the highest bidder becomes the owner. A change to the closing rule shows which items to re-test.
+
+## Collaborative requirements gathering: basic guidelines
+C: In collaborative gathering, stakeholders and developers meet together. They follow rules: agree who attends, keep an agenda, let a facilitator lead, and finish with an agreed list. The aim is shared understanding.
+R: The meeting includes the technical manager, HR, an interviewer and the developers. A facilitator keeps the discussion on the agenda.
+A: The meeting includes the owner, a sample seller, a sample purchaser and the developers. A facilitator is especially useful because their wishes conflict.
+
+## How the meeting runs
+C: Before the meeting each person lists objects, services and constraints. At the meeting the lists are combined and trimmed. Afterwards a short specification is written for each item.
+R: Each person lists objects such as resume and vacancy, and services such as short-list and schedule interview. The combined list is trimmed, and each item gets a mini-specification.
+A: Each person lists objects such as item and bid, and services such as place bid and close auction. The combined list is trimmed, and each item gets a mini-specification.
+
+## Quality function deployment (QFD)
+C: QFD converts customer wishes into requirements and sorts them in three kinds. Normal requirements are stated openly. Expected requirements are not stated but are assumed. Exciting requirements go beyond what the customer expects and delight them.
+R: Listing all applicants of a vacancy is normal. Keeping candidate details private is expected. Suggesting the best matching candidates automatically is exciting.
+A: Showing the current highest bid is normal. Never losing a bid is expected. Alerting a buyer when someone outbids them is exciting.
+
+## Usage scenarios, work products, agile and service-oriented elicitation
+C: A usage scenario is a short story of a user working with the system. The work products of elicitation include the need statement, a feasibility study, the scope, the list of stakeholders and the scenarios.
+R: HR logs in, opens a vacancy, sees ten applications and short-lists three. That one story already shows several requirements.
+A: A buyer logs in, picks a laptop, bids 500, is outbid, bids 550 and wins. That story shows registration, bidding and the closing rule.
+
+## Actors and the questions a use case answers
+C: An actor is anything outside the system that interacts with it, such as a person or another system. A use case answers who the actors are, what the goal is, what must be true before it starts and what can go wrong.
+R: The HR officer and the job seeker are primary actors. The technical manager and the interviewer are secondary. Before short-listing, applications must already exist.
+A: The seller and the purchaser are primary actors. The owner and the payment provider are secondary. Before bidding, the buyer must be registered and logged in.
+
+## Worked use case: InitiateMonitoring (SafeHome)
+C: A written use case has a name, a primary actor, numbered steps of actor and system, and exceptions. It is the most readable way to show a customer what the system will do.
+R: ShortlistCandidates: HR opens a vacancy, the system lists applications, HR marks the skills met, the system shows the short-list. If no one qualifies, the system says so.
+A: PlaceBid: the purchaser selects an item, the system shows the highest bid, the purchaser enters a higher amount, the system stores it. If the amount is too low, the bid is refused.
+
+## Use case diagram
+C: A use case diagram draws the system as a box, the actors outside it and each use case as an oval joined to the actors who take part. It gives a one-page view of what the system offers to whom.
+R: The recruitment diagram shows the job seeker applying, HR short-listing and the manager viewing the selected list. Each oval is a goal, not a screen.
+A: The auction diagram shows the seller listing items, the purchaser registering, bidding or paying the cut-off price, and the payment provider confirming the payment.
+
+## From elicitation to use cases
+C: The scenarios collected during elicitation are the raw material. Each scenario that has a goal becomes a use case, and the people in it become actors.
+R: "HR short-lists three of ten applications" becomes the use case ShortlistCandidates, with HR as the actor.
+A: "A buyer outbids another and wins" becomes the use case PlaceBid, with the purchaser and the payment provider as actors.
+
+## Elements of the analysis model
+C: The analysis model has four kinds of element: scenario-based (use cases), class-based (classes and objects), behavioral (states and events) and flow-oriented (how data moves). Together they describe the system from several sides.
+R: Short-listing is a use case; Candidate and Vacancy are classes; an application moves from received to selected; and data flows from job seeker to HR to the selected list.
+A: Bidding is a use case; User, Item, Bid and Purchase are classes; an auction moves from open to closed to sold; and data flows from purchaser to the bid database and back.
+

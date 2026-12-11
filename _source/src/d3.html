@@ -1,0 +1,789 @@
+<session n="1" t="Design within the context of software engineering" goals="Say what software design does|Name the four design models|Explain why design matters">
+<say>Open with: "Would you build a house without a plan?" Design is the plan of the software.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Place of design</td><td>“Software design sits at the technical kernel of software engineering and is applied regardless of the software process model that is used.” <small class="pg">Textbook p. 224</small></td></tr><tr><td>Why it matters</td><td>“Design is the place where quality is fostered in software engineering.” <small class="pg">Textbook p. 226</small></td></tr></table>
+
+
+<say>If asked "why is design important", the one-word answer in the book is "quality".</say>
+</slide>
+<slide t="Firmness, commodity and delight">
+<p>The textbook borrows three qualities of a good building from the Roman critic Vitruvius.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🧱</i><div><b>Firmness</b><span>no bugs that stop its function</span></div></li><li style="--k:#0d9488"><i>🎯</i><div><b>Commodity</b><span>suitable for its purpose</span></div></li><li style="--k:#c2640a"><i>😊</i><div><b>Delight</b><span>pleasant to use</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Diversification, then convergence:</b> first collect many alternatives (components, solutions, knowledge); then pick, reject and converge on one configuration.
+
+<say>Ask students to judge a familiar app on these three.</say>
+</slide>
+<slide t="From requirements model to design model">
+<p>Design is the last software engineering action in the modeling activity and prepares for construction.</p>
+{{fig:12.1|Translating the requirements model into the design model|The four kinds of analysis elements on the left feed the four design levels, stacked as a pyramid.}}
+<table>
+<tr><th>Design model</th><th>What it does</th><th>Main input</th></tr>
+<tr><td>Data / class design</td><td>Turns class models into design classes and data structures</td><td>Class-based elements</td></tr>
+<tr><td>Architectural design</td><td>Relationships between major structural elements; styles and patterns; constraints</td><td>Class-based and flow elements</td></tr>
+<tr><td>Interface design</td><td>How software talks to other systems and to people</td><td>Scenarios and behaviour</td></tr>
+<tr><td>Component-level design</td><td>Procedural description of each component</td><td>Class and behaviour models</td></tr>
+</table>
+<div class="memo">Pyramid from the base up: <b>Data, Architecture, Interface, Component</b>.</div>
+<more><table>
+<tr><th>Term in the figure</th><th>Meaning</th></tr>
+<tr><td>CRC models</td><td>Class, Responsibility, Collaborator cards</td></tr>
+<tr><td>Analysis packages</td><td>Groups of related classes</td></tr>
+<tr><td>Swimlane diagrams</td><td>Activity diagrams showing who does what</td></tr>
+<tr><td>Collaboration diagrams</td><td>How objects work together</td></tr>
+</table>
+<p>The textbook's advice: begin with data, the foundation; then derive the architecture; only then do the other design tasks.</p></more>
+<say>Draw the pyramid on the board and fill the four names with the class.</say>
+</slide>
+<slide t="What happens without design">
+<p>Design is the only way to accurately translate stakeholder requirements into a finished product. Without it you risk a system that:</p>
+<ul>
+<li>fails when small changes are made,</li>
+<li>is difficult to test,</li>
+<li>cannot be judged for quality until late, when time and money are spent.</li>
+</ul>
+<div class="book"><b>From the SafeHome dialogue:</b> a programming language is good for details such as data structures and algorithms, but not for seeing architecture; a bad architecture can ruin even the best code.</div>
+
+<say>Ask: "Jamie likes coding better than design. What would you tell Jamie?"</say>
+</slide>
+<session n="2" t="The design process and design quality" goals="List the quality guidelines|Explain FURPS|Describe a technical review">
+<say>Say: "Today we learn how to judge a design before any code exists."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>The design process</td><td>“Software design is an iterative process through which requirements are translated into a “blueprint” for constructing the software.” <small class="pg">Textbook p. 227</small></td></tr></table>
+
+
+<say>Stress the words iterative and blueprint.</say>
+</slide>
+<slide t="Three goals of a good design (McGlaughlin)">
+<ol>
+<li>Implement all explicit requirements and accommodate the implicit ones.</li>
+<li>Be a readable, understandable guide for coders, testers and maintainers.</li>
+<li>Give a complete picture: data, function and behaviour from an implementation view.</li>
+</ol>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🔭</i><div><b>High abstraction</b><span>whole system view</span></div></li><li style="--k:#0d9488"><i>🔎</i><div><b>Refinement</b><span>iteration after iteration</span></div></li><li style="--k:#c2640a"><i>🧩</i><div><b>Low abstraction</b><span>ready to code</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>The design starts broad and gets detailed, and stays traceable to requirements.</say>
+</slide>
+<slide t="Eight quality guidelines">
+<ol>
+<li>Architecture uses recognised styles or patterns, good components, and can be built in an evolutionary way.</li>
+<li>The design is <b>modular</b>.</li>
+<li>It has distinct representations of data, architecture, interfaces and components.</li>
+<li>Data structures suit the classes to be implemented.</li>
+<li>Components have independent functional characteristics.</li>
+<li>Interfaces reduce the complexity of connections.</li>
+<li>It is derived by a repeatable method driven by requirements.</li>
+<li>Its notation communicates meaning effectively.</li>
+</ol>
+<div class="memo">Keywords: <b>style, modular, distinct, data, independent, interface, repeatable, notation</b>.</div>
+
+<say>A good 5-mark answer lists six or more with a few words each.</say>
+</slide>
+<slide t="FURPS quality attributes (Hewlett-Packard)">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>F</i><div><b>Functionality</b><span>feature set, capabilities, generality, security</span></div></li><li style="--k:#0d9488"><i>U</i><div><b>Usability</b><span>human factors, aesthetics, consistency, documentation</span></div></li><li style="--k:#c2640a"><i>R</i><div><b>Reliability</b><span>failure frequency and severity, accuracy, MTTF, recovery</span></div></li><li style="--k:#c0266d"><i>P</i><div><b>Performance</b><span>speed, response time, resources, throughput, efficiency</span></div></li><li style="--k:#6d28d9"><i>S</i><div><b>Supportability</b><span>extensibility, adaptability, serviceability, testability</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>MTTF</b> means mean time to failure: the average time the software runs before it fails.
+<more><p>Not every attribute has equal weight. A banking system may stress security; a game may stress speed. All of them must be considered <b>when design starts</b>, not after construction.</p>
+<p>All design methods share: (1) a way to translate the requirements model into design, (2) a notation for components and interfaces, (3) heuristics for refinement and partitioning, (4) guidelines for quality assessment.</p></more>
+<say>Let students rank FURPS for a hospital system.</say>
+</slide>
+<slide t="Assessing design quality: the technical review">
+<p>Software cannot be tested at design time, so quality is judged by <b>technical reviews</b>, usually with 2 to 4 people for 60 to 90 minutes.</p>
+<table>
+<tr><th>Role</th><th>Does what</th></tr>
+<tr><td>Review leader</td><td>Plans the meeting, sets the agenda, runs it</td></tr>
+<tr><td>Recorder</td><td>Takes notes so nothing is missed</td></tr>
+<tr><td>Producer</td><td>Owns the work product being reviewed</td></tr>
+</table>
+<p>Reviewers read the work beforehand, looking for errors, omissions and ambiguity.</p>
+
+<say>Run a five-minute review of a small class diagram.</say>
+</slide>
+<slide t="Generic task set for design">
+<ol>
+<li>Design data structures from the information domain.</li>
+<li>Select an architectural style.</li>
+<li>Partition into subsystems and design their interfaces.</li>
+<li>Create design classes or components.</li>
+<li>Design external interfaces.</li>
+<li>Design the user interface.</li>
+<li>Conduct component-level design.</li>
+<li>Develop a deployment model.</li>
+</ol>
+
+<say>This list doubles as an answer to "explain the design process".</say>
+</slide>
+<session n="3" t="Design concepts (part 1)" goals="Explain abstraction, architecture and patterns|Explain modularity and information hiding|Use cohesion and coupling">
+<say>Quote M. A. Jackson from the book: the beginning of wisdom is knowing the difference between getting a program to work and getting it right.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Architecture</td><td>“…architecture is the structure or organization of program components (modules), the manner in which these components interact, and the structure of data that are used by the components.” <small class="pg">Textbook p. 232</small></td></tr><tr><td>Pattern</td><td>“A pattern is a named nugget of insight which conveys the essence of a proven solution to a recurring problem within a certain context amidst competing concerns” <small class="pg">Textbook p. 232</small></td></tr><tr><td>Cohesion</td><td>“Cohesion is an indication of the relative functional strength of a module.” <small class="pg">Textbook p. 235</small></td></tr><tr><td>Coupling</td><td>“Coupling is an indication of the relative interdependence among modules.” <small class="pg">Textbook p. 235</small></td></tr></table>
+
+
+<say>The pattern definition is Brad Appleton's, quoted in the textbook.</say>
+</slide>
+<slide t="Abstraction">
+<p>At the highest level the solution is stated in the language of the problem; at lower levels more detail appears.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🚪</i><div><b>Procedural abstraction</b><span>"open" a door: walk, grasp, turn, pull</span></div></li><li style="--k:#0d9488"><i>🗂️</i><div><b>Data abstraction</b><span>"door": type, swing direction, mechanism, weight, size</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<p>A <b>procedural abstraction</b> names a sequence of instructions and hides the details. A <b>data abstraction</b> is a named collection of data describing an object.</p>
+
+<say>Ask for another pair, for example "send" and "message".</say>
+</slide>
+<slide t="Architecture and patterns">
+<p>Shaw and Garlan's properties of an architectural design:</p>
+<table>
+<tr><th>Property</th><th>Meaning</th></tr>
+<tr><td>Structural</td><td>Components and how they are packaged and interact</td></tr>
+<tr><td>Extra-functional</td><td>How performance, capacity, reliability and security are achieved</td></tr>
+<tr><td>Families of related systems</td><td>Reuse of repeatable patterns from similar systems</td></tr>
+</table>
+<p>Architectural models: structural, framework, dynamic, process and functional. <b>ADL</b> means architectural description language.</p>
+<b>A design pattern helps you decide</b> whether it applies to your work, whether it can be reused, and whether it can guide a similar pattern.
+
+<say>Keep this short; architecture gets a full class later.</say>
+</slide>
+<slide t="Separation of concerns and modularity">
+<b>Separation of concerns:</b> divide a complex problem into pieces that can be solved independently (divide and conquer). A <b>concern</b> is a feature or behaviour in the requirements.
+<b>Modularity:</b> software is divided into separately named components called modules.
+{{fig:12.2|Modularity and software cost|Too few modules or too many both raise the cost. The lowest total cost lies near M.}}
+<table>
+<tr><th>Curve or label</th><th>Meaning</th></tr>
+<tr><td>Cost/module</td><td>Effort to build one module falls as modules get smaller</td></tr>
+<tr><td>Cost to integrate</td><td>Effort to connect modules rises with their number</td></tr>
+<tr><td>Total software cost</td><td>Sum of the two</td></tr>
+<tr><td>M</td><td>Number of modules giving minimum cost</td></tr>
+<tr><td>Region of minimum cost</td><td>The zone to aim for: avoid under- and over-modularity</td></tr>
+</table>
+<more><p>Modular design makes planning easier, lets increments be delivered, accommodates change, helps testing and debugging, and reduces side effects in maintenance. We cannot predict M exactly.</p></more>
+<say>Draw the three curves and ask where students would stop dividing.</say>
+</slide>
+<slide t="Information hiding">
+<p>Modules should be designed so that their algorithms and data are <b>inaccessible</b> to modules that do not need them. Modules communicate only the necessary information.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>📦</i><div><b>Public interface</b><span>what others may use</span></div></li><li style="--k:#0d9488"><i>🔒</i><div><b>Hidden inside</b><span>data structures and algorithms</span></div></li><li style="--k:#c2640a"><i>🛡️</i><div><b>Benefit</b><span>errors from changes do not spread</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>A TV remote is a good analogy: buttons are the interface, circuits are hidden.</say>
+</slide>
+<slide t="Functional independence: cohesion and coupling">
+<p>Functional independence means modules with a <b>single-minded</b> function and little interaction with others. Independent modules are easier to develop, test, maintain and reuse.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🎯</i><div><b>High cohesion</b><span>a module does one thing (good)</span></div></li><li style="--k:#0d9488"><i>🔗</i><div><b>Low coupling</b><span>few, simple connections (good)</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th></th><th>Cohesion</th><th>Coupling</th></tr>
+<tr><td>Looks at</td><td>Inside one module</td><td>Between modules</td></tr>
+<tr><td>Aim for</td><td>High</td><td>Low</td></tr>
+<tr><td>Bad example</td><td>One module that prints, sorts and sends mail</td><td>Modules sharing each other's internal data</td></tr>
+</table>
+<p>Simple connectivity reduces the <b>ripple effect</b>, where an error spreads through the system.</p>
+<div class="ask"><b>Quick check:</b> a module computes salary and also plays an alarm. What is wrong?<details><summary>Show answer</summary>Low cohesion.</details></div>
+
+<say>Remember: high cohesion, low coupling.</say>
+</slide>
+<session n="4" t="Design concepts (part 2) and the design model" goals="Explain refinement, aspects and refactoring|Describe design classes|Explain the elements of the design model">
+<say>Recap cohesion and coupling in one minute.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Refinement</td><td>“Stepwise refinement is a top-down design strategy originally proposed by Niklaus Wirth” <small class="pg">Textbook p. 236</small></td></tr><tr><td>Refactoring</td><td>“Refactoring is the process of changing a software system in such a way that it does not alter the external behavior of the code [design] yet improves its internal structure.” <small class="pg">Textbook p. 237</small></td></tr><tr><td>Aspect</td><td>“An aspect is a representation of a crosscutting concern.” <small class="pg">Textbook p. 237</small></td></tr></table>
+
+
+<say>The refactoring definition is Fowler's.</say>
+</slide>
+<slide t="Refinement, aspects and refactoring">
+<b>Refinement</b> adds detail step by step until programming statements are reached. It complements abstraction: abstraction hides detail, refinement reveals it.
+<b>Aspects:</b> requirement B ("users must be validated") affects many functions, such as viewing camera video. It <b>crosscuts</b> them, so it is best built as a separate module.
+<b>Refactoring</b> looks for redundancy, unused elements, poor algorithms or data structures. Example: split one low-cohesion component doing three things into three components.
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌳</i><div><b>Refine</b><span>add detail</span></div></li><li style="--k:#0d9488"><i>✂️</i><div><b>Separate aspects</b><span>security, logging</span></div></li><li style="--k:#c2640a"><i>🧹</i><div><b>Refactor</b><span>clean inside, same behaviour</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Refactoring tools generate tests to detect accidental behaviour changes.</say>
+</slide>
+<slide t="Design classes">
+<table>
+<tr><th>Type of design class</th><th>Role</th></tr>
+<tr><td>User interface</td><td>Human-computer interaction</td></tr>
+<tr><td>Business domain</td><td>Attributes and services of the business element</td></tr>
+<tr><td>Process</td><td>Lower-level abstractions that manage business classes</td></tr>
+<tr><td>Persistent</td><td>Data stores that live beyond program execution</td></tr>
+<tr><td>System</td><td>Control and communication with the environment</td></tr>
+</table>
+<b>A well-formed design class is:</b> complete and sufficient; primitive (one way to do each service); highly cohesive; loosely coupled.
+{{fig:12.3|Design class for FloorPlan|FloorPlan is composed of segments; wall segments and windows are kinds of segment; many cameras can be placed.}}
+<table>
+<tr><th>Mark</th><th>Meaning</th></tr>
+<tr><td>Diamond</td><td>Composite aggregation: the parts belong to the whole</td></tr>
+<tr><td>1 and *</td><td>One floor plan, many segments or cameras</td></tr>
+<tr><td>Triangle arrow</td><td>Inheritance: WallSegment and Window are Segments</td></tr>
+</table>
+<more><b>Law of Demeter:</b> a method should send messages only to neighbouring classes ("don't talk to strangers").
+<b>Dependency inversion principle:</b> high-level modules should not depend directly on low-level modules; both should depend on abstractions.
+<b>Design for test:</b> build "seams" where test code can observe and control the running software.</more>
+<say>Ask students to name one class of each type in an online shop.</say>
+</slide>
+<slide t="Dimensions of the design model">
+{{fig:12.4|Dimensions of the design model|Left to right: the process dimension, design tasks over time. Bottom to top: from low to high abstraction.}}
+<p>The dashed line separates the analysis model (above) from the design model (below). Elements along the horizontal axis: architecture, interface, component-level and deployment-level.</p>
+
+<say>Do not ask students to memorise the diagram names inside; the two axes and four elements are enough.</say>
+</slide>
+<slide t="Data and architectural design elements">
+<b>Data design:</b> a high-level model of data refined into implementable forms. At component level it is data structures; at application level, databases; at business level, data warehouses.
+<b>Architectural design:</b> like the <b>floor plan</b> of a house. It comes from (1) application domain knowledge, (2) requirements model elements, (3) available styles and patterns.
+
+<say>Use the house analogy for all four elements.</say>
+</slide>
+<slide t="Interface design elements">
+<p>Like the doors, windows and utility connections of a house. Three parts: <b>user interface</b>, <b>external interfaces</b>, <b>internal interfaces</b> between components.</p>
+{{fig:12.5|Interface representation for ControlPanel|ControlPanel offers keypad behaviour through an interface called KeyPad, which Tablet and SmartPhone can also use.}}
+<table>
+<tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td>Stereotype Interface</td><td>A set of public operations with no attributes</td></tr>
+<tr><td>Dashed line with open triangle</td><td>Realization: the class implements the interface</td></tr>
+<tr><td>Small labelled circle</td><td>Short form of an interface</td></tr>
+</table>
+
+<say>An interface says what can be done, not how.</say>
+</slide>
+<slide t="Component-level and deployment-level elements">
+<b>Component-level design</b> is like detailed drawings of each room: local data structures, algorithms and the interface of each component.
+{{fig:12.6|A UML component diagram|The SensorManagement component handles everything about SafeHome sensors; the dashed arrow points to the Sensor class assigned to it.}}
+<b>Deployment-level design</b> shows where software runs.
+{{fig:12.7|A UML deployment diagram|Three computing environments and the subsystems inside each.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Control panel</td><td>Wall unit; runs Security</td></tr>
+<tr><td>CPI server</td><td>Company server; HomeownerAccess for Internet use</td></tr>
+<tr><td>Personal computer</td><td>Runs security, surveillance, home management, communication and external access</td></tr>
+<tr><td>Descriptor form</td><td>Environment in general terms; "instance form" later names exact hardware</td></tr>
+</table>
+
+<say>Ask where a mobile app would appear in the diagram.</say>
+</slide>
+<session n="5" t="Software architecture and architectural styles" goals="Define software architecture|Compare the architectural styles|Choose a style for a problem">
+<say>Ask students to describe the "style" of their house or hostel.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Software architecture</td><td>“The software architecture of a program or computing system is the structure or structures of the system, which comprise software components, the externally visible properties of those components, and the relationships among them.” <small class="pg">Textbook p. 253</small></td></tr><tr><td>Architectural style</td><td>“An architectural style is a transformation that is imposed on the design of an entire system.” <small class="pg">Textbook p. 257</small></td></tr></table>
+
+
+<say>The first definition is by Bass, Clements and Kazman. Make students learn it.</say>
+</slide>
+<slide t="Why architecture is important">
+<p>The architecture is not the running software. It lets you (1) analyse whether the design meets requirements, (2) consider alternatives while changes are still easy, and (3) reduce construction risk.</p>
+<b>Three reasons (Bass):</b>
+<ul>
+<li>It helps all stakeholders communicate.</li>
+<li>It highlights early decisions that affect all later work.</li>
+<li>It is a small, understandable model of how the system is organised.</li>
+</ul>
+<more><b>Architectural description:</b> a set of views. Metaphors: blueprint (developers), language (communication), decision (trade-offs), literature (past solutions). IEEE-Std-1471-2000 gives recommended practice.
+<b>Decision template:</b> design issue, resolution, category, assumptions, constraints, alternatives, argument, implications, related decisions.
+<b>Genre:</b> the category of application, such as financial, games, medical or transportation.</more>
+<say>Ask what happens if the architecture is wrong after coding is finished.</say>
+</slide>
+<slide t="What makes up a style">
+<p>Each style has (1) <b>components</b>, (2) <b>connectors</b>, (3) <b>constraints</b> on how they combine, and (4) <b>semantic models</b> to understand the whole from its parts.</p>
+<table>
+<tr><th></th><th>Architectural style</th><th>Architectural pattern</th></tr>
+<tr><td>Scope</td><td>The whole architecture</td><td>One aspect</td></tr>
+<tr><td>Does</td><td>Sets the structure of all components</td><td>Imposes a rule, such as how concurrency is handled</td></tr>
+<tr><td>Example</td><td>Layered</td><td>Handling interrupts in real-time systems</td></tr>
+</table>
+
+<say>This style-versus-pattern table is a likely 5-mark part.</say>
+</slide>
+<slide t="Data-centered architecture">
+{{fig:13.1|Data-centered architecture|A central data store is used by many independent client programs.}}
+<table>
+<tr><th>Word in figure</th><th>Meaning</th></tr>
+<tr><td>Repository</td><td>A passive store: clients fetch and change data</td></tr>
+<tr><td>Blackboard</td><td>An active store: it notifies clients when data they care about changes</td></tr>
+</table>
+<b>Merit:</b> new clients can be added without affecting others. <b>Example:</b> a college database used by admission, library and examination programs.
+
+<say>Ask: is a shared cloud folder with notifications a repository or a blackboard?</say>
+</slide>
+<slide t="Data-flow architecture">
+{{fig:13.2|Pipes and filters|Data enters on the left, passes through filters connected by pipes, and leaves as output.}}
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Filter</td><td>A component that transforms data; it knows nothing about its neighbours</td></tr>
+<tr><td>Pipe</td><td>Carries data from one filter to the next</td></tr>
+<tr><td>Batch sequential</td><td>A single straight line of transforms on a batch of data</td></tr>
+</table>
+<b>Example:</b> a compiler: scan, parse, check, generate code.
+<small class="pg">The compiler and college examples are course illustrations.</small>
+
+<say>Linux command pipes are a familiar example.</say>
+</slide>
+<slide t="Call-and-return architecture">
+{{fig:13.3|Main program and subprogram architecture|A main program calls controller subprograms, which call application subprograms.}}
+<p>Easy to modify and scale. <b>Remote procedure call</b> architecture spreads these parts across computers on a network.</p>
+
+<say>Every C program students have written follows this.</say>
+</slide>
+<slide t="Object-oriented and layered architectures">
+<b>Object-oriented:</b> components encapsulate data and operations and communicate by <b>message passing</b>.
+{{fig:13.4|Layered architecture|Rings from the outer user interface layer to the inner core.}}
+<table>
+<tr><th>Layer</th><th>Work</th></tr>
+<tr><td>User interface (outer)</td><td>Serves user operations</td></tr>
+<tr><td>Application</td><td>Application software functions</td></tr>
+<tr><td>Utility</td><td>Utility services</td></tr>
+<tr><td>Core (inner)</td><td>Interfaces with the operating system</td></tr>
+</table>
+<more><p>Styles can be combined: layered plus data-centered suits many database applications. <b>MVC</b> (model-view-controller): the user's command goes to the controller, which works on the model (content) and asks the view to display it.</p></more>
+<say>Android or web apps give easy layered examples.</say>
+</slide>
+<slide t="Choosing and assessing a style">
+<table>
+<tr><th>Question group</th><th>Ask</th></tr>
+<tr><td>Control</td><td>Is there a control hierarchy? How is control passed? Synchronous or asynchronous?</td></tr>
+<tr><td>Data</td><td>How is data communicated? Continuous or sporadic? Are data components passive or active?</td></tr>
+</table>
+<b>Architectural considerations (Buschmann and Henney):</b> economy (no needless complexity), visibility (decisions are obvious), spacing (separate concerns without hidden dependencies), symmetry (consistent and balanced), emergence (allow self-organised behaviour).
+
+<say>Memory word: EVSSE.</say>
+</slide>
+<session n="6" t="Architectural design" goals="Draw a context diagram|Define archetypes|Refine into components and instantiate">
+<say>Say: "Today we design the SafeHome architecture in four steps."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Archetype</td><td>“An archetype is a class or pattern that represents a core abstraction that is critical to the design of an architecture for the target system.” <small class="pg">Textbook p. 268</small></td></tr></table>
+
+
+<say>Four steps today: context, archetypes, components, instantiation.</say>
+</slide>
+<slide t="The four steps">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌐</i><div><b>1 Context</b><span>external systems and actors</span></div></li><li style="--k:#0d9488"><i>🧬</i><div><b>2 Archetypes</b><span>core abstractions</span></div></li><li style="--k:#c2640a"><i>🧱</i><div><b>3 Components</b><span>refine structure</span></div></li><li style="--k:#c0266d"><i>🧪</i><div><b>4 Instantiation</b><span>apply to a real case</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Write these four on the board and keep them visible.</say>
+</slide>
+<slide t="Step 1: architectural context diagram (ACD)">
+{{fig:13.5|Architectural context diagram|The target system in the middle, with the systems and actors around it.}}
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Superordinate systems</td><td>Use the target system as part of higher-level processing</td></tr>
+<tr><td>Subordinate systems</td><td>Used by the target system to complete its work</td></tr>
+<tr><td>Peers</td><td>Exchange information on an equal basis</td></tr>
+<tr><td>Actors</td><td>People or devices that produce or consume information</td></tr>
+<tr><td>Small shaded rectangle</td><td>An interface</td></tr>
+</table>
+{{fig:13.6|Context diagram for the SafeHome security function|SafeHome product and Internet-based system are above, sensors below, surveillance is a peer, homeowner and control panel are actors.}}
+
+<say>Ask students to draw the ACD of a library system.</say>
+</slide>
+<slide t="Step 2: defining archetypes">
+{{fig:13.7|UML relationships for SafeHome archetypes|Controller communicates with Node; the triangle shows Detector and Indicator as specialised forms of Node.}}
+<table>
+<tr><th>Archetype</th><th>Meaning</th></tr>
+<tr><td>Node</td><td>A group of inputs and outputs</td></tr>
+<tr><td>Detector</td><td>All sensing equipment</td></tr>
+<tr><td>Indicator</td><td>All alarm mechanisms: siren, lights, bell</td></tr>
+<tr><td>Controller</td><td>Arms or disarms a node</td></tr>
+</table>
+
+<say>Archetypes are stable; they can be implemented in many ways.</say>
+</slide>
+<slide t="Step 3: refining into components">
+<p>Components come from the <b>application domain</b> (analysis classes), the <b>infrastructure domain</b> (memory, communication, database, task management) and the <b>interfaces</b> in the context diagram.</p>
+<p>SafeHome top-level components: external communication management, control panel processing, detector management, alarm processing.</p>
+{{fig:13.8|Overall architecture of SafeHome|A UML component diagram: the SafeHome executive selects Security, Surveillance or Home management.}}
+<table>
+<tr><th>Component</th><th>Job</th></tr>
+<tr><td>SafeHome executive</td><td>Selects the product function</td></tr>
+<tr><td>External communication management</td><td>Talks to the GUI, Internet and outside alarm services</td></tr>
+<tr><td>Detector management</td><td>Polls the sensors</td></tr>
+<tr><td>Alarm processing</td><td>Produces output when an alarm is detected</td></tr>
+</table>
+
+<say>Trace one event: window breaks, sensor, detector management, alarm processing.</say>
+</slide>
+<slide t="Step 4: instantiation">
+{{fig:13.9|An instantiation of the security function|The components are elaborated for one actual case, to show that the structure works.}}
+<table>
+<tr><th>Component</th><th>Meaning</th></tr>
+<tr><td>Keypad processing, CP display functions</td><td>Parts of control panel (CP) processing</td></tr>
+<tr><td>Scheduler, Sensor</td><td>Parts of detector management</td></tr>
+<tr><td>Phone communication, Alarm</td><td>Parts of alarm processing</td></tr>
+</table>
+<more><p>All design is iterative: after instantiation the architecture is refined again. Architecture can erode during maintenance, so decisions and reasons should be documented.</p></more>
+<say>Conclude by repeating the four steps.</say>
+</slide>
+<session n="7" t="Pattern-based design" goals="Explain what a design pattern is|Classify patterns|Apply the pattern-based design tasks">
+<say>Ask: "When your parents cook a new dish, do they invent frying again?" Patterns are reusable solutions.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Design pattern</td><td>“…a three-part rule which expresses a relation between a certain context, a problem, and a solution” <small class="pg">Textbook p. 347</small></td></tr><tr><td>Pattern language</td><td>“A pattern language encompasses a collection of patterns, each described using a standardized template” <small class="pg">Textbook p. 352</small></td></tr></table>
+
+
+<say>The first is Christopher Alexander's characterisation.</say>
+</slide>
+<slide t="Context, problem, forces, solution">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌍</i><div><b>Context</b><span>the environment</span></div></li><li style="--k:#0d9488"><i>❗</i><div><b>Problem</b><span>what recurs</span></div></li><li style="--k:#c2640a"><i>⚖️</i><div><b>Forces</b><span>constraints that pull</span></div></li><li style="--k:#c0266d"><i>💡</i><div><b>Solution</b><span>what fits best</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Effective pattern (Coplien):</b> solves a problem; is a proven concept; the solution is not obvious; describes a relationship; has a significant human component.
+<b>Generative</b> patterns describe the problem and also how to solve it. <b>Non-generative</b> patterns only describe a phenomenon, like "rubber-necking" traffic at an accident.
+
+<say>Forces are the reasons why one solution suits better than another.</say>
+</slide>
+<slide t="Kinds of patterns">
+<table>
+<tr><th>Kind</th><th>Solves</th></tr>
+<tr><td>Architectural</td><td>Broad structural design problems</td></tr>
+<tr><td>Data</td><td>Recurring data modeling problems</td></tr>
+<tr><td>Component (design)</td><td>Subsystems, components and their communication</td></tr>
+<tr><td>Interface</td><td>User interface problems</td></tr>
+<tr><td>WebApp and mobile</td><td>Problems of web and mobile platforms</td></tr>
+<tr><td>Idiom</td><td>Implementing something in a particular programming language</td></tr>
+</table>
+<b>Gang of Four types</b>
+<table>
+<tr><th>Type</th><th>Concern</th><th>Examples from the textbook sidebar</th></tr>
+<tr><td>Creational</td><td>Creating objects</td><td>Factory method, abstract factory, builder</td></tr>
+<tr><td>Structural</td><td>Organising classes and objects</td><td>Adapter, composite, proxy</td></tr>
+<tr><td>Behavioral</td><td>Responsibility and communication</td><td>Command, iterator, mediator, visitor</td></tr>
+</table>
+
+<say>Explain Adapter with a mobile charger plug adapter.</say>
+</slide>
+<slide t="Frameworks and the pattern template">
+<p>A <b>framework</b> is a reusable skeleton with "plug points" for a domain.</p>
+<table>
+<tr><th>Design pattern</th><th>Framework</th></tr>
+<tr><td>More abstract; only examples can be coded</td><td>Can be embodied in code and reused</td></tr>
+<tr><td>Smaller element</td><td>Larger; contains several patterns</td></tr>
+<tr><td>Used in nearly any application</td><td>Belongs to a particular domain</td></tr>
+</table>
+<b>Pattern template:</b> name, problem, motivation, context, forces, solution, intent, collaborations, consequences, implementation, known uses, related patterns.
+
+<say>A good name matters, because patterns are searched by name.</say>
+</slide>
+<slide t="Pattern-based design in context">
+{{fig:16.1|Pattern-based design in context|Start from the requirements model; if a pattern addresses the problem use it, otherwise apply other design methods.}}
+<table>
+<tr><th>Box</th><th>Meaning</th></tr>
+<tr><td>Extract problem, context, forces</td><td>Understand exactly what is to be solved</td></tr>
+<tr><td>Consider design concepts and quality attributes</td><td>The ideas from Classes 2 to 4</td></tr>
+<tr><td>Addressed by pattern?</td><td>The key decision</td></tr>
+</table>
+<b>Thinking in patterns (Shalloway and Trott):</b> understand the big picture; extract patterns at that level; start with them; work inward; repeat; refine and adapt each pattern.
+
+<say>Rule from the book: if a solution already exists, use it.</say>
+</slide>
+<slide t="Pattern-based design tasks">
+<ol>
+<li>Build a problem hierarchy from the requirements model.</li>
+<li>Check for a pattern language for the domain.</li>
+<li>For broad problems, look for architectural patterns.</li>
+<li>Using their collaborations, solve subsystem and component problems.</li>
+<li>Repeat steps 2 to 4 until all broad problems are addressed.</li>
+<li>Search user interface pattern repositories.</li>
+<li>Compare context and forces before adopting any pattern.</li>
+<li>Refine the design using quality criteria.</li>
+</ol>
+<b>SafeHome example:</b> "how to sell on the Internet" implies an E-commerce pattern, which leads to SetUpAccount, BuildInputForm, ManageFormsInput and ValidateFormsEntry.
+
+<say>This list plus the example makes a full 10-mark answer.</say>
+</slide>
+<slide t="Pattern-organizing table and common mistakes">
+{{fig:16.2|A pattern-organizing table|Rows are problem statements grouped by data, architecture, component and interface; columns are pattern types; cells hold candidate pattern names.}}
+<b>Common mistakes:</b> choosing before understanding the problem; force-fitting a wrong pattern; ignoring forces the pattern does not cover; applying a pattern too literally without adapting it.
+
+<say>Reviews are the cure for these mistakes.</say>
+</slide>
+<session n="8" t="Process and project metrics; software measurement" goals="Separate process and project metrics|Compare size and function oriented metrics|Compute simple metrics">
+<say>Ask: "How do you know you are studying better this semester?" You measure.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Why measure</td><td>“Measurement is a management tool.” <small class="pg">Textbook p. 703</small></td></tr><tr><td>Process metrics</td><td>“Process metrics are collected across all projects and over long periods of time.” <small class="pg">Textbook p. 703</small></td></tr></table>
+
+
+<say>Reasons to measure: characterise, evaluate, predict, improve.</say>
+</slide>
+<slide t="Metrics in process and project domains">
+<table>
+<tr><th></th><th>Process metrics</th><th>Project metrics</th></tr>
+<tr><td>Collected</td><td>Across all projects, long period</td><td>During one project</td></tr>
+<tr><td>Purpose</td><td>Long-term process improvement (strategic)</td><td>Control the current work (tactical)</td></tr>
+<tr><td>Used by</td><td>Organisation</td><td>Project manager and team</td></tr>
+</table>
+<b>Project metrics help to:</b> assess status, track risks, find problem areas early, adjust work flow, and check the team's control of quality.
+{{fig:32.1|Determinants for software quality and organizational effectiveness|Process sits at the centre of a triangle of People, Product and Technology, surrounded by environmental conditions.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>People</td><td>Skill and motivation: the most influential factor</td></tr>
+<tr><td>Product</td><td>Its complexity</td></tr>
+<tr><td>Technology</td><td>Methods and tools</td></tr>
+<tr><td>Development environment, business conditions, customer characteristics</td><td>Surrounding conditions</td></tr>
+</table>
+
+<say>Process efficiency is measured indirectly, through its outcomes.</say>
+</slide>
+<slide t="Private and public metrics, and metrics etiquette">
+<table>
+<tr><th>Level</th><th>Visible to</th><th>Example</th></tr>
+<tr><td>Private</td><td>The individual</td><td>Own defect rate</td></tr>
+<tr><td>Team</td><td>The project team</td><td>Errors found in reviews</td></tr>
+<tr><td>Public</td><td>The organisation</td><td>Project-level defect rates, effort, time</td></tr>
+</table>
+<b>Etiquette (Grady):</b> use common sense; give feedback; never appraise or threaten individuals with metrics; set clear goals with the team; problem data is not "negative"; do not obsess over one metric.
+
+<say>Stress "never use metrics to appraise individuals".</say>
+</slide>
+<slide t="Software measurement: direct and indirect">
+<table>
+<tr><th></th><th>Direct measures</th><th>Indirect measures</th></tr>
+<tr><td>Process</td><td>Cost, effort</td><td></td></tr>
+<tr><td>Product</td><td>Lines of code, execution speed, memory size, defects reported</td><td>Functionality, quality, complexity, efficiency, reliability, maintainability</td></tr>
+</table>
+<p>Raw numbers cannot be compared. Team A found 342 errors and team B 184: which is better? Unknown until measures are <b>normalized</b> by size or function.</p>
+
+<say>This example is from the textbook and works well in class.</say>
+</slide>
+<slide t="Size-oriented metrics with calculations">
+{{fig:32.2|Size-oriented metrics|A table of records for completed projects.}}
+<table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>LOC</td><td>Lines of code</td></tr>
+<tr><td>Effort</td><td>Person-months</td></tr>
+<tr><td>$(000)</td><td>Cost in thousands of dollars</td></tr>
+<tr><td>Pp. doc.</td><td>Pages of documentation</td></tr>
+<tr><td>Errors</td><td>Found before release</td></tr>
+<tr><td>Defects</td><td>Found after release</td></tr>
+</table>
+<b>Worked calculation for project alpha</b> (course calculation from the textbook data)
+<table>
+<tr><th>Metric</th><th>Calculation</th><th>Result</th></tr>
+<tr><td>Errors per KLOC</td><td>134 / 12.1</td><td>11.1</td></tr>
+<tr><td>Defects per KLOC</td><td>29 / 12.1</td><td>2.4</td></tr>
+<tr><td>Cost per KLOC</td><td>168,000 / 12.1</td><td>about $13,884</td></tr>
+<tr><td>Pages per KLOC</td><td>365 / 12.1</td><td>30.2</td></tr>
+<tr><td>KLOC per person-month</td><td>12.1 / 24</td><td>0.50</td></tr>
+</table>
+<div class="ask"><b>Try:</b> errors per KLOC for beta (321 errors, 27,200 LOC)?<details><summary>Show answer</summary>321 / 27.2 = 11.8</details></div>
+
+<say>KLOC means thousand lines of code.</say>
+</slide>
+<slide t="Function-oriented metrics: LOC versus FP">
+<p>The most widely used is the <b>function point (FP)</b>, computed from the information domain and complexity.</p>
+<table>
+<tr><th></th><th>LOC</th><th>FP</th></tr>
+<tr><td>For</td><td>Easy to count; many estimation models use it</td><td>Independent of language; known early</td></tr>
+<tr><td>Against</td><td>Depends on language; penalises short well-designed programs; hard to estimate early</td><td>Based on subjective data; no direct physical meaning</td></tr>
+</table>
+<b>Lines of code per function point (average):</b> C 148, Java 55, COBOL 80, SQL 31, Smalltalk 26.
+
+<say>Estimating existing size in FP from the LOC count is called "backfiring".</say>
+</slide>
+<slide t="Object-oriented, use case and WebApp metrics">
+<table>
+<tr><th>Group</th><th>Metrics</th></tr>
+<tr><td>Object-oriented (Lorenz and Kidd)</td><td>Number of scenario scripts, key classes, support classes, support classes per key class, subsystems</td></tr>
+<tr><td>Use case</td><td>Use cases and use-case points; no standard size for a use case</td></tr>
+<tr><td>WebApp</td><td>Static and dynamic pages, internal links, persistent data objects, external interfaces, content objects, executable functions</td></tr>
+</table>
+<b>Customization index</b> C = Ndp / (Ndp + Nsp), where Nsp is static pages and Ndp dynamic pages. C lies between 0 and 1.
+
+<say>Example: 60 dynamic and 40 static pages give C = 0.6.</say>
+</slide>
+<session n="9" t="Metrics for software quality; exam preparation" goals="Measure correctness, maintainability, integrity, usability|Compute DRE|Prepare answers">
+<say>Say: "Quality can also be put in numbers."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Correctness</td><td>“Correctness is the degree to which the software performs its required function.” <small class="pg">Textbook p. 716</small></td></tr><tr><td>Maintainability</td><td>“Maintainability is the ease with which a program can be corrected if an error is encountered, adapted if its environment changes, or enhanced if the customer desires a change in requirements.” <small class="pg">Textbook p. 716</small></td></tr></table>
+
+
+<say>An error is found before delivery, a defect after delivery.</say>
+</slide>
+<slide t="Four measures of quality (Gilb)">
+<table>
+<tr><th>Factor</th><th>Measure</th></tr>
+<tr><td>Correctness</td><td>Defects per KLOC, usually counted over one year</td></tr>
+<tr><td>Maintainability</td><td>Mean time to change (MTTC): analyse, design, implement, test, distribute</td></tr>
+<tr><td>Integrity</td><td>Ability to withstand attacks, from threat and security</td></tr>
+<tr><td>Usability</td><td>Ease of use</td></tr>
+</table>
+<b>Integrity = 1 − [threat × (1 − security)]</b>, summed over attack types.
+<b>Threat:</b> probability that an attack of a type occurs. <b>Security:</b> probability that it is repelled.
+<table>
+<tr><th>Case</th><th>Threat</th><th>Security</th><th>Integrity</th></tr>
+<tr><td>1</td><td>0.25</td><td>0.95</td><td>0.99 (very high)</td></tr>
+<tr><td>2</td><td>0.50</td><td>0.25</td><td>0.63 (unacceptably low)</td></tr>
+</table>
+
+<say>Work case 1 on the board: 1 − 0.25 × 0.05 = 0.9875.</say>
+</slide>
+<slide t="Defect removal efficiency (DRE)">
+<b>DRE = E / (E + D)</b> where E = errors found before delivery and D = defects found after delivery. Ideal value is 1.
+<p>Within a project, between activities: <b>DREi = Ei / (Ei + Ei+1)</b>, where Ei+1 are errors found in the next action that should have been caught in action i.</p>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🔎</i><div><b>Requirements review</b><span>filter 1</span></div></li><li style="--k:#0d9488"><i>📐</i><div><b>Design review</b><span>filter 2</span></div></li><li style="--k:#c2640a"><i>🧪</i><div><b>Testing</b><span>filter 3</span></div></li><li style="--k:#c0266d"><i>🚚</i><div><b>Delivered</b><span>what slips through = D</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<div class="ask"><b>Problem:</b> 134 errors before release and 29 defects after. DRE?<details><summary>Show answer</summary>134 / (134 + 29) = 0.82</details></div>
+
+<say>A DRE numerical is a safe exam question.</say>
+</slide>
+<slide t="Starting a metrics programme">
+<p>Most developers still do not measure; the problem is cultural. Begin with clear goals, collect only a few measures (the SafeHome manager limits them to five or six), focus on quality and give feedback.</p>
+
+<say>End the teaching part with the question: which three metrics would you collect in your mini project?</say>
+</slide>
+<slide t="Exam pattern: how to score 20 marks">
+<table><tr><th>Question type</th><th>Write about</th><th>A good answer has</th></tr><tr><td>20 marks</td><td>5 to 6 pages</td><td>Introduction, every sub-topic under its own heading with its diagram, conclusion</td></tr><tr><td>10 marks</td><td>2 to 3 pages</td><td>Definition, neat diagram, 6 to 10 explained points, example or merits and demerits, conclusion</td></tr><tr><td>5 marks</td><td>About 1 page</td><td>Definition, small diagram or table, 4 to 6 points</td></tr></table><div class="cards c4"><div><b>One 20</b>One broad topic. Use headings.</div><div><b>10 + 10</b>Two big topics. Split time equally.</div><div><b>10 + 5 + 5</b>One big, two short.</div><div><b>5 + 5 + 5 + 5</b>Four short topics.</div></div><p class="mut">Page lengths are a guide, not a university rule.</p>
+
+<say>Tell students that the diagram is the fastest way to earn marks.</say>
+</slide>
+<slide t="Sample 20-mark questions">
+<p><b>The paper has one 20-mark question from this module.</b> These are practice versions of it. The letters point to the model answers in the next steps.</p><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">X</td><td style="font-weight:400">Explain software architecture, architectural styles and architectural design.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">Y</td><td style="font-weight:400">Explain the design process and design concepts in detail.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Practice 1 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">C</td><td style="font-weight:400">Explain the architectural styles with neat diagrams.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">E</td><td style="font-weight:400">Explain design patterns and pattern-based software design.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 2 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">B</td><td style="font-weight:400">Explain the fundamental design concepts.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">F</td><td style="font-weight:400">Explain process and project metrics and software measurement.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 3 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">D</td><td style="font-weight:400">Explain the steps of architectural design with the SafeHome example.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate cohesion and coupling.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">g</td><td style="font-weight:400">What is defect removal efficiency? Give an example.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 4 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">E</td><td style="font-weight:400">Explain design patterns and pattern-based software design.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">d</td><td style="font-weight:400">Differentiate architectural style and architectural pattern.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">e</td><td style="font-weight:400">What is a pattern template and a framework?</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 5 &nbsp;(5 + 5 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate cohesion and coupling.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">b</td><td style="font-weight:400">Explain FURPS quality attributes.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">c</td><td style="font-weight:400">Explain the elements of the design model.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">f</td><td style="font-weight:400">Define integrity and compute it for threat 0.25 and security 0.95.</td><td style="width:70px">5</td></tr></table>
+
+<say>Give one practice question as a timed test or as homework. These are practice questions, not predictions of the actual paper.</say>
+</slide>
+<slide t="20-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>X. Explain software architecture, architectural styles and architectural design. <span class="mk">20 marks</span></summary><h3>Part: Explain the architectural styles with neat diagrams.</h3><p>“An architectural style is a transformation that is imposed on the design of an entire system.” <small class="pg">Textbook p. 257</small></p>
+<p>Each style has components, connectors, constraints and semantic models.</p>
+<p class="draw">✏️ Draw: data-centered architecture (Figure 13.1)</p><img class="ansfig" src="img/fig13_1.png" alt="data-centered architecture">
+<p>A repository or blackboard shared by independent clients.</p>
+<p class="draw">✏️ Draw: pipes and filters (Figure 13.2)</p><img class="ansfig" src="img/fig13_2.png" alt="pipes and filters">
+<p>Data is transformed by filters joined by pipes; a single line is batch sequential.</p>
+<p class="draw">✏️ Draw: main program and subprogram architecture (Figure 13.3)</p><img class="ansfig" src="img/fig13_3.png" alt="main program and subprogram architecture">
+<p>Call and return: easy to modify and scale; includes remote procedure call.</p>
+<b>Object-oriented:</b> encapsulated components communicating by messages.
+<p class="draw">✏️ Draw: layered architecture (Figure 13.4)</p><img class="ansfig" src="img/fig13_4.png" alt="layered architecture">
+<p>Layers from user interface to core.</p><h3>Part: Explain the steps of architectural design with the SafeHome example.</h3><p>“The software architecture of a program or computing system is the structure or structures of the system, which comprise software components, the externally visible properties of those components, and the relationships among them.” <small class="pg">Textbook p. 253</small></p>
+<ol>
+<li><b>Context:</b> superordinate, subordinate, peer systems and actors.</li>
+</ol>
+<p class="draw">✏️ Draw: context diagram for SafeHome security (Figure 13.6)</p><img class="ansfig" src="img/fig13_6.png" alt="context diagram for SafeHome security">
+<ol>
+<li><b>Archetypes:</b> Node, Detector, Indicator, Controller.</li>
+</ol>
+<p class="draw">✏️ Draw: archetype relationships (Figure 13.7)</p><img class="ansfig" src="img/fig13_7.png" alt="archetype relationships">
+<ol>
+<li><b>Components:</b> external communication management, control panel processing, detector management, alarm processing.</li>
+</ol>
+<p class="draw">✏️ Draw: overall architecture (Figure 13.8)</p><img class="ansfig" src="img/fig13_8.png" alt="overall architecture">
+<ol>
+<li><b>Instantiation:</b> apply the architecture to an actual case and refine iteratively.</li>
+</ol></details><details><summary>Y. Explain the design process and design concepts in detail. <span class="mk">20 marks</span></summary><h3>Part: Explain design within the context of software engineering and the design process with quality guidelines.</h3><p>“Software design sits at the technical kernel of software engineering and is applied regardless of the software process model that is used.” <small class="pg">Textbook p. 224</small></p>
+<p class="draw">✏️ Draw: translating the requirements model into the design model (Figure 12.1)</p><img class="ansfig" src="img/fig12_1.png" alt="translating the requirements model into the design model">
+<p>Four models: data/class, architectural, interface, component-level design.</p>
+<p>“Software design is an iterative process through which requirements are translated into a “blueprint” for constructing the software.” <small class="pg">Textbook p. 227</small></p>
+<b>Goals:</b> implement explicit and implicit requirements; be an understandable guide; give a complete picture.
+<b>Guidelines:</b> recognised architecture, modular, distinct representations, suitable data structures, independent components, simple interfaces, repeatable method, effective notation.
+<b>FURPS:</b> functionality, usability, reliability, performance, supportability.<h3>Part: Explain the fundamental design concepts.</h3><ul>
+<li><b>Abstraction:</b> procedural and data abstraction.</li>
+<li><b>Architecture:</b> organisation of components, their interaction and data.</li>
+<li><b>Patterns:</b> proven solutions to recurring problems.</li>
+<li><b>Separation of concerns and modularity:</b> divide and conquer.</li>
+</ul>
+<p class="draw">✏️ Draw: modularity and software cost (Figure 12.2)</p><img class="ansfig" src="img/fig12_2.png" alt="modularity and software cost">
+<ul>
+<li><b>Information hiding:</b> details are inaccessible to modules that do not need them.</li>
+<li><b>Functional independence:</b> high cohesion, low coupling.</li>
+<li><b>Refinement:</b> top-down elaboration.</li>
+<li><b>Aspects:</b> crosscutting concerns such as security.</li>
+<li><b>Refactoring:</b> improve internal structure without changing behaviour.</li>
+<li><b>Design classes:</b> complete, primitive, cohesive, loosely coupled.</li>
+</ul></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="10-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>A. Explain design within the context of software engineering and the design process with quality guidelines. <span class="mk">10 marks</span></summary><p>“Software design sits at the technical kernel of software engineering and is applied regardless of the software process model that is used.” <small class="pg">Textbook p. 224</small></p>
+<p class="draw">✏️ Draw: translating the requirements model into the design model (Figure 12.1)</p><img class="ansfig" src="img/fig12_1.png" alt="translating the requirements model into the design model">
+<p>Four models: data/class, architectural, interface, component-level design.</p>
+<p>“Software design is an iterative process through which requirements are translated into a “blueprint” for constructing the software.” <small class="pg">Textbook p. 227</small></p>
+<b>Goals:</b> implement explicit and implicit requirements; be an understandable guide; give a complete picture.
+<b>Guidelines:</b> recognised architecture, modular, distinct representations, suitable data structures, independent components, simple interfaces, repeatable method, effective notation.
+<b>FURPS:</b> functionality, usability, reliability, performance, supportability.</details><details><summary>B. Explain the fundamental design concepts. <span class="mk">10 marks</span></summary><ul>
+<li><b>Abstraction:</b> procedural and data abstraction.</li>
+<li><b>Architecture:</b> organisation of components, their interaction and data.</li>
+<li><b>Patterns:</b> proven solutions to recurring problems.</li>
+<li><b>Separation of concerns and modularity:</b> divide and conquer.</li>
+</ul>
+<p class="draw">✏️ Draw: modularity and software cost (Figure 12.2)</p><img class="ansfig" src="img/fig12_2.png" alt="modularity and software cost">
+<ul>
+<li><b>Information hiding:</b> details are inaccessible to modules that do not need them.</li>
+<li><b>Functional independence:</b> high cohesion, low coupling.</li>
+<li><b>Refinement:</b> top-down elaboration.</li>
+<li><b>Aspects:</b> crosscutting concerns such as security.</li>
+<li><b>Refactoring:</b> improve internal structure without changing behaviour.</li>
+<li><b>Design classes:</b> complete, primitive, cohesive, loosely coupled.</li>
+</ul></details><details><summary>C. Explain the architectural styles with neat diagrams. <span class="mk">10 marks</span></summary><p>“An architectural style is a transformation that is imposed on the design of an entire system.” <small class="pg">Textbook p. 257</small></p>
+<p>Each style has components, connectors, constraints and semantic models.</p>
+<p class="draw">✏️ Draw: data-centered architecture (Figure 13.1)</p><img class="ansfig" src="img/fig13_1.png" alt="data-centered architecture">
+<p>A repository or blackboard shared by independent clients.</p>
+<p class="draw">✏️ Draw: pipes and filters (Figure 13.2)</p><img class="ansfig" src="img/fig13_2.png" alt="pipes and filters">
+<p>Data is transformed by filters joined by pipes; a single line is batch sequential.</p>
+<p class="draw">✏️ Draw: main program and subprogram architecture (Figure 13.3)</p><img class="ansfig" src="img/fig13_3.png" alt="main program and subprogram architecture">
+<p>Call and return: easy to modify and scale; includes remote procedure call.</p>
+<b>Object-oriented:</b> encapsulated components communicating by messages.
+<p class="draw">✏️ Draw: layered architecture (Figure 13.4)</p><img class="ansfig" src="img/fig13_4.png" alt="layered architecture">
+<p>Layers from user interface to core.</p></details><details><summary>D. Explain the steps of architectural design with the SafeHome example. <span class="mk">10 marks</span></summary><p>“The software architecture of a program or computing system is the structure or structures of the system, which comprise software components, the externally visible properties of those components, and the relationships among them.” <small class="pg">Textbook p. 253</small></p>
+<ol>
+<li><b>Context:</b> superordinate, subordinate, peer systems and actors.</li>
+</ol>
+<p class="draw">✏️ Draw: context diagram for SafeHome security (Figure 13.6)</p><img class="ansfig" src="img/fig13_6.png" alt="context diagram for SafeHome security">
+<ol>
+<li><b>Archetypes:</b> Node, Detector, Indicator, Controller.</li>
+</ol>
+<p class="draw">✏️ Draw: archetype relationships (Figure 13.7)</p><img class="ansfig" src="img/fig13_7.png" alt="archetype relationships">
+<ol>
+<li><b>Components:</b> external communication management, control panel processing, detector management, alarm processing.</li>
+</ol>
+<p class="draw">✏️ Draw: overall architecture (Figure 13.8)</p><img class="ansfig" src="img/fig13_8.png" alt="overall architecture">
+<ol>
+<li><b>Instantiation:</b> apply the architecture to an actual case and refine iteratively.</li>
+</ol></details><details><summary>E. Explain design patterns and pattern-based software design. <span class="mk">10 marks</span></summary><p>“…a three-part rule which expresses a relation between a certain context, a problem, and a solution” <small class="pg">Textbook p. 347</small></p>
+<b>Effective pattern:</b> solves a problem, proven, non-obvious, describes a relationship, human component.
+<b>Kinds:</b> architectural, data, component, interface, WebApp, mobile, idioms; creational, structural, behavioral.
+<b>Template:</b> name, problem, context, forces, solution, consequences, known uses, related patterns.
+<p class="draw">✏️ Draw: pattern-based design in context (Figure 16.1)</p><img class="ansfig" src="img/fig16_1.png" alt="pattern-based design in context">
+<b>Design tasks:</b> problem hierarchy, pattern language, architectural patterns, component patterns, interface patterns, check context and forces, refine.
+<b>Mistakes:</b> wrong pattern, force-fitting, ignored forces, too literal use.</details><details><summary>F. Explain process and project metrics and software measurement. <span class="mk">10 marks</span></summary><b>Process metrics:</b> across projects, strategic, for improvement. <b>Project metrics:</b> tactical, to control a project.
+<p class="draw">✏️ Draw: determinants of software quality (Figure 32.1)</p><img class="ansfig" src="img/fig32_1.png" alt="determinants of software quality">
+<p>Private, team and public data; metrics etiquette.</p>
+<b>Direct measures:</b> cost, effort, LOC, speed, defects. <b>Indirect:</b> functionality, quality, maintainability.
+<b>Size-oriented:</b> errors, defects, cost and pages per KLOC.
+<p class="draw">✏️ Draw: table of size-oriented measures (Figure 32.2)</p><img class="ansfig" src="img/fig32_2.png" alt="table of size-oriented measures">
+<b>Function-oriented:</b> function points, independent of language. Also object-oriented, use case and WebApp metrics.</details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="5-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>a. Differentiate cohesion and coupling. <span class="mk">5 marks</span></summary><p>“Cohesion is an indication of the relative functional strength of a module.” <small class="pg">Textbook p. 235</small> “Coupling is an indication of the relative interdependence among modules.” <small class="pg">Textbook p. 235</small></p>
+<table>
+<tr><th></th><th>Cohesion</th><th>Coupling</th></tr>
+<tr><td>Scope</td><td>Within a module</td><td>Between modules</td></tr>
+<tr><td>Desired</td><td>High</td><td>Low</td></tr>
+<tr><td>Effect</td><td>Single-minded module</td><td>Less ripple effect</td></tr>
+</table>
+<p>Together they give functional independence.</p></details><details><summary>b. Explain FURPS quality attributes. <span class="mk">5 marks</span></summary><ul>
+<li><b>Functionality:</b> features, capabilities, security.</li>
+<li><b>Usability:</b> human factors, aesthetics, consistency, documentation.</li>
+<li><b>Reliability:</b> failure frequency, accuracy, MTTF, recovery.</li>
+<li><b>Performance:</b> speed, response time, resource use.</li>
+<li><b>Supportability:</b> extensibility, adaptability, serviceability, testability.</li>
+</ul></details><details><summary>c. Explain the elements of the design model. <span class="mk">5 marks</span></summary><ul>
+<li><b>Data:</b> data model refined into structures and databases.</li>
+<li><b>Architectural:</b> overall view, like a floor plan.</li>
+<li><b>Interface:</b> user, external and internal interfaces.</li>
+<li><b>Component-level:</b> internal detail of each component.</li>
+<li><b>Deployment:</b> allocation to computing environments.</li>
+</ul>
+<p class="draw">✏️ Draw: deployment diagram (Figure 12.7)</p><img class="ansfig" src="img/fig12_7.png" alt="deployment diagram"></details><details><summary>d. Differentiate architectural style and architectural pattern. <span class="mk">5 marks</span></summary><p>A style is imposed on the whole system and sets the structure of all components. A pattern is narrower: it addresses one aspect, imposes a rule on it and often deals with behaviour such as concurrency. Patterns can be used together with a style.</p></details><details><summary>e. What is a pattern template and a framework? <span class="mk">5 marks</span></summary><b>Template:</b> name, problem, motivation, context, forces, solution, intent, collaborations, consequences, implementation, known uses, related patterns.
+<b>Framework:</b> reusable skeleton with plug points. Patterns are more abstract, smaller and less specialised than frameworks.</details><details><summary>f. Define integrity and compute it for threat 0.25 and security 0.95. <span class="mk">5 marks</span></summary><p>Integrity is the ability of a system to withstand attacks.</p>
+<b>Integrity = 1 − [threat × (1 − security)]</b>
+<p>= 1 − [0.25 × (1 − 0.95)] = 1 − 0.0125 = <b>0.99</b> (very high).</p></details><details><summary>g. What is defect removal efficiency? Give an example. <span class="mk">5 marks</span></summary><b>DRE = E / (E + D)</b>; E errors before delivery, D defects after. Ideal is 1.
+<p>Example: E = 134, D = 29, DRE = 134 / 163 = <b>0.82</b>. Between activities: Ei / (Ei + Ei+1). Low DRE means reviews must improve.</p></details><details><summary>h. Compare LOC and function point metrics. <span class="mk">5 marks</span></summary><table>
+<tr><th></th><th>LOC</th><th>FP</th></tr>
+<tr><td>Basis</td><td>Size of code</td><td>Functionality delivered</td></tr>
+<tr><td>Language</td><td>Dependent</td><td>Independent</td></tr>
+<tr><td>Early estimation</td><td>Difficult</td><td>Easier</td></tr>
+<tr><td>Criticism</td><td>Penalises compact programs</td><td>Subjective</td></tr>
+</table></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="Module 3 summary">
+<table>
+<tr><th>Topic</th><th>Keywords to remember</th></tr>
+<tr><td>Design</td><td>Data, architecture, interface, component; FURPS; 8 guidelines</td></tr>
+<tr><td>Concepts</td><td>Abstraction, modularity, hiding, cohesion, coupling, refinement, aspects, refactoring</td></tr>
+<tr><td>Styles</td><td>Data-centered, data-flow, call-and-return, object-oriented, layered</td></tr>
+<tr><td>Architectural design</td><td>Context, archetypes, components, instantiation</td></tr>
+<tr><td>Patterns</td><td>Context, problem, forces, solution; creational, structural, behavioral</td></tr>
+<tr><td>Metrics</td><td>Process, project, LOC, FP, integrity, DRE</td></tr>
+</table>
+
+<say>Ask each group to explain one row.</say>
+</slide>

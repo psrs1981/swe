@@ -1,0 +1,785 @@
+<session n="1" t="Requirements engineering and its seven tasks" goals="Say what requirements engineering is|Explain the seven tasks|Explain why gathering requirements is hard">
+<say>Open with a question: "A customer says, make me a food delivery app. What do you build?" Collect three different answers to show why requirements work is needed.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Requirements engineering</td><td>“The broad spectrum of tasks and techniques that lead to an understanding of requirements is called requirements engineering.” <small class="pg">Textbook p. 131</small></td></tr><tr><td>Place in the process</td><td>“…requirements engineering is a major software engineering action that begins during the communication activity and continues into the modeling activity.” <small class="pg">Textbook p. 131</small></td></tr><tr><td>The seven tasks</td><td>“Requirements engineering encompasses seven distinct tasks: inception, elicitation, elaboration, negotiation, specification, validation, and management.” <small class="pg">Textbook p. 132</small></td></tr></table>
+
+
+<say>Ask students to write the first definition. It opens almost every answer in this module.</say>
+</slide>
+<slide t="Why requirements engineering matters">
+<div class="book">“The hardest single part of building a software system is deciding what to build.” (Fred Brooks, quoted in the textbook)</div>
+<p>Requirements engineering is the <b>bridge</b> between what stakeholders need and what developers design and build. Without it, the software has a high chance of not meeting the customer's needs.</p>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🗣️</i><div><b>Stakeholder needs</b><span>business need, scenarios</span></div></li><li style="--k:#0d9488"><i>📋</i><div><b>Requirements engineering</b><span>understand and agree</span></div></li><li style="--k:#c2640a"><i>📐</i><div><b>Design</b><span>how to build it</span></div></li><li style="--k:#c0266d"><i>🧱</i><div><b>Construction</b><span>code and test</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+<more><p>Developers often want to start coding at once. They argue that things will become clear while building, that requirements change anyway, and that only a working program matters. The textbook says these arguments contain some truth, but each is flawed and can lead to a failed project.</p>
+<p>Common failures it lists: requirements are poorly elicited, poorly understood, recorded in a disorganised way, verified too little, and changed without control.</p></more>
+<say>Tell a short story of a project where the team built the wrong thing. Students remember the story and then the reason.</say>
+</slide>
+<slide t="The seven tasks at a glance">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌱</i><div><b>1 Inception</b><span>get started</span></div></li><li style="--k:#0d9488"><i>👂</i><div><b>2 Elicitation</b><span>draw out needs</span></div></li><li style="--k:#c2640a"><i>🔍</i><div><b>3 Elaboration</b><span>refine and model</span></div></li><li style="--k:#c0266d"><i>🤝</i><div><b>4 Negotiation</b><span>settle conflicts</span></div></li><li style="--k:#6d28d9"><i>📝</i><div><b>5 Specification</b><span>write it down</span></div></li><li style="--k:#15803d"><i>✅</i><div><b>6 Validation</b><span>check quality</span></div></li><li style="--k:#dc2626"><i>🔄</i><div><b>7 Management</b><span>control change</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<p>Some tasks happen <b>in parallel</b>, and all are adapted to the project.</p>
+<div class="memo">Memory line: <b>I E E N S V M</b> – "In Every Exam, Nobody Should Vanish Midway".</div>
+
+<say>Point at each box and ask students what they think it means before showing the next cards.</say>
+</slide>
+<slide t="Tasks 1 to 3: inception, elicitation, elaboration">
+<b>Inception:</b> “At project inception, you establish a basic understanding of the problem, the people who want a solution, the nature of the solution that is desired, and the effectiveness of preliminary communication and collaboration between the other stakeholders and the software team.” <small class="pg">Textbook p. 133</small>
+<p>Most projects begin when a business need is identified or a new market or service is discovered. Business people make a business case, do a rough feasibility analysis and describe the scope.</p>
+<b>Elicitation:</b> ask customers and users what the objectives are, what must be accomplished, how the system fits the business and how it will be used daily. It sounds simple but is very hard.
+<b>Elaboration:</b> “The information obtained from the customer during inception and elicitation is expanded and refined during elaboration.” <small class="pg">Textbook p. 134</small>
+<p>Elaboration builds a requirements model of function, behaviour and information. User scenarios are studied to find <b>analysis classes</b>, their attributes, services and relationships.</p>
+<more><b>Example (food delivery app).</b> Inception: a restaurant owner wants online orders. Elicitation: owner, delivery staff and customers describe what they need. Elaboration: the scenario "customer places an order" gives the classes Customer, Order, MenuItem and Payment.
+<p>The textbook warns: elaboration is good, but know when to stop. Beyond a firm base for design, you are doing design.</p></more>
+<say>Use one running example (food delivery) for all seven tasks.</say>
+</slide>
+<slide t="Problems of elicitation">
+<table>
+<tr><th>Problem</th><th>What goes wrong</th><th>Example (food app)</th></tr>
+<tr><td>Scope</td><td>The boundary of the system is ill-defined, or users give unnecessary technical detail</td><td>"Should it also do the restaurant's accounts?"</td></tr>
+<tr><td>Understanding</td><td>Users are not sure what they need, omit "obvious" facts, give conflicting or untestable statements</td><td>"It should be fast and nice."</td></tr>
+<tr><td>Volatility</td><td>Requirements change over time</td><td>"Now add table booking too."</td></tr>
+</table>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🗺️</i><div><b>Scope</b><span>where does it end?</span></div></li><li style="--k:#0d9488"><i>❓</i><div><b>Understanding</b><span>what do they mean?</span></div></li><li style="--k:#c2640a"><i>🌪️</i><div><b>Volatility</b><span>it keeps changing</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>This is a favourite 5-mark question. The three headings are Scope, Understanding, Volatility.</say>
+</slide>
+<slide t="Tasks 4 to 7: negotiation, specification, validation, management">
+<b>Negotiation:</b> users ask for more than the resources allow, or ask for conflicting things. Stakeholders rank requirements; items are removed, combined or modified until each party is reasonably satisfied.
+<b>Specification:</b> “A specification can be a written document, a set of graphical models, a formal mathematical model, a collection of usage scenarios, a prototype, or any combination of these.” <small class="pg">Textbook p. 134</small>
+<b>Validation:</b> “Requirements validation examines the specification to ensure that all software requirements have been stated unambiguously; that inconsistencies, omissions, and errors have been detected and corrected; and that the work products conform to the standards established for the process, the project, and the product.” <small class="pg">Textbook p. 135</small>
+<b>Management:</b> “Requirements management is a set of activities that help the project team identify, control, and track requirements and changes to requirements at any time as the project proceeds.” <small class="pg">Textbook p. 137</small>
+<div class="ask"><b>Quick check:</b> which task are we in when two users want opposite features?<details><summary>Show answer</summary>Negotiation.</details></div>
+
+<say>Close the class by asking students to list the seven tasks without looking.</say>
+</slide>
+<session n="2" t="Functional and non-functional requirements; the requirements document" goals="Separate functional from non-functional requirements|Find stakeholders and viewpoints|Write the outline of an SRS">
+<say>Start by asking: "Name one thing your phone does, and one quality you expect from it."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Stakeholder</td><td>“…anyone who benefits in a direct or indirect way from the system which is being developed.” <small class="pg">Textbook p. 138</small></td></tr><tr><td>Nonfunctional requirement</td><td>“A nonfunctional requirement (NFR) can be described as a quality attribute, a performance attribute, a security attribute, or a general constraint on a system.” <small class="pg">Textbook p. 140</small></td></tr><tr><td>Software requirements specification</td><td>“A software requirements specification (SRS) is a work product that is created when a detailed description of all aspects of the software to be built must be specified before the project is to commence.” <small class="pg">Textbook p. 135</small></td></tr><tr><td>Traceability</td><td>“Traceability is a software engineering term that refers to documented links between software engineering work products (e.g., requirements and test cases).” <small class="pg">Textbook p. 141</small></td></tr></table>
+
+
+<say>The stakeholder definition is by Sommerville and Sawyer, quoted in the textbook.</say>
+</slide>
+<slide t="Functional and non-functional requirements">
+<div class="supp"><b>Supplementary:</b> the 8th edition defines non-functional requirements but gives no separate definition of "functional requirement". The functional side below is standard course material.</div>
+<b>Functional requirement:</b> a statement of a service the system must provide: what it should do, and how it should react to particular inputs or situations.
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>⚙️</i><div><b>Functional</b><span>WHAT the system does</span></div></li><li style="--k:#0d9488"><i>🏅</i><div><b>Non-functional</b><span>HOW WELL it does it, and under what limits</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<table>
+<tr><th></th><th>Functional</th><th>Non-functional</th></tr>
+<tr><td>Answers</td><td>What must it do?</td><td>How well? Under what limits?</td></tr>
+<tr><td>ATM example</td><td>Withdraw cash, check balance, change PIN</td><td>Respond within 5 seconds, available 24 hours, PIN encrypted</td></tr>
+<tr><td>If missing</td><td>A feature is absent</td><td>The whole system may be unusable</td></tr>
+<tr><td>Testing</td><td>Run the function and check output</td><td>Measure speed, security, reliability</td></tr>
+</table>
+<more><b>Kinds of non-functional requirements</b> (from the textbook definition): quality attributes (usability, maintainability), performance attributes (response time), security attributes (access control) and general constraints (must run on Android, must follow tax rules).
+<p>The textbook notes that stakeholders find NFRs hard to express, and that there is often too much emphasis on functionality, although software may be useless without the non-functional characteristics.</p></more>
+<say>Give five sentences and let students shout "functional" or "non-functional".</say>
+</slide>
+<slide t="How to identify and state non-functional requirements">
+<p>The textbook describes a two-phase approach:</p>
+<ol>
+<li>Set software engineering guidelines (best practice, architectural style, design patterns), list the NFRs, and compare each pair of guidelines: complementary, overlapping, conflicting or independent.</li>
+<li>Prioritise the NFRs and use decision rules to choose which guidelines to implement and which to reject.</li>
+</ol>
+<b>Make quality requirements testable.</b>
+<table>
+<tr><th>Vague (bad)</th><th>Better (testable)</th></tr>
+<tr><td>The software should be user friendly.</td><td>A new user can place an order within 3 minutes without help.</td></tr>
+<tr><td>The system should be secure.</td><td>The account is locked after 3 wrong passwords.</td></tr>
+<tr><td>The system should be fast.</td><td>95% of searches answer within 2 seconds.</td></tr>
+</table>
+<small class="pg">The first "vague" example is from the textbook (p. 137); the improved versions are illustrations.</small>
+
+<say>Ask students to improve "the app should be reliable".</say>
+</slide>
+<slide t="Stakeholders and multiple viewpoints">
+<p>Typical stakeholders: business managers, product managers, marketing people, customers, end users, consultants, engineers, support and maintenance staff.</p>
+<div class="art"><p class="vh">One system</p><ul class="vl"><li style="--k:#2563eb"><i>📣</i><div><b>Marketing</b><span>features that sell</span></div></li><li style="--k:#0d9488"><i>💼</i><div><b>Business manager</b><span>within budget and time</span></div></li><li style="--k:#c2640a"><i>🧑</i><div><b>End user</b><span>familiar, easy to learn</span></div></li><li style="--k:#c0266d"><i>👩‍💻</i><div><b>Software engineer</b><span>sound infrastructure</span></div></li><li style="--k:#6d28d9"><i>🔧</i><div><b>Support engineer</b><span>maintainable</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<p>Every stakeholder is also asked: <b>"Whom else do you think I should talk to?"</b> so the list grows.</p>
+<more><p>Viewpoints may conflict. All of them, including the conflicting ones, are categorised so that decision makers can choose a consistent set. The requirements engineer finds areas of <b>commonality</b> (everyone agrees) and areas of <b>conflict</b>. A "project champion" may take the final decision.</p>
+<b>Priority points:</b> each stakeholder gets a fixed number of points to spend on requirements; the totals show their relative importance.</more>
+<say>Run a two-minute priority-points vote on features of a college app.</say>
+</slide>
+<slide t="The first questions to ask (context-free questions)">
+<table>
+<tr><th>Set</th><th>Purpose</th><th>Sample question</th></tr>
+<tr><td>First</td><td>Stakeholders, goals and benefits</td><td>Who is behind the request? Who will use the solution?</td></tr>
+<tr><td>Second</td><td>Understand the problem</td><td>What problem will this solution address?</td></tr>
+<tr><td>Third (meta-questions)</td><td>Check the communication itself</td><td>Are you the right person to answer? Should I ask anything else?</td></tr>
+</table>
+
+<say>Role-play: one student is the customer, another asks one question from each set.</say>
+</slide>
+<slide t="The software requirements document (SRS)">
+<p>A formal SRS is <b>not always</b> written. It may be justified when a third party develops the software, when missing specification would cause serious business problems, or when the system is very complex or business critical.</p>
+<p><b>Outline of the SRS template (Karl Wiegers, given in the textbook, p. 136)</b></p>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>1️⃣</i><div><b>Introduction</b><span>purpose, conventions, audience, scope, references</span></div></li><li style="--k:#0d9488"><i>2️⃣</i><div><b>Overall description</b><span>perspective, features, users, environment, constraints</span></div></li><li style="--k:#c2640a"><i>3️⃣</i><div><b>System features</b><span>feature 1, feature 2, and so on</span></div></li><li style="--k:#c0266d"><i>4️⃣</i><div><b>External interface requirements</b><span>user, hardware, software, communication</span></div></li><li style="--k:#6d28d9"><i>5️⃣</i><div><b>Other nonfunctional requirements</b><span>performance, safety, security, quality</span></div></li><li style="--k:#15803d"><i>6️⃣</i><div><b>Other requirements</b><span>then glossary, analysis models, issues list</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+<more><b>Qualities of a good specification</b> (from the validation checklist idea): requirements are clear, have a known source, are bounded in quantitative terms, cross-referenced, testable, traceable and organised for easy reference.
+<p>The formality and format of a specification vary with the size and complexity of the software. A large system may need natural language plus graphical models; a small product may need only usage scenarios.</p></more>
+<say>Ask: "Which headings would your mini-project report need?"</say>
+</slide>
+<slide t="Traceability matrix">
+<p>Rows are requirements; columns are work products such as design elements or test cases. A mark shows a link.</p>
+<table>
+<tr><th>Requirement</th><th>Design element</th><th>Test case 1</th><th>Test case 2</th></tr>
+<tr><td>R1 Login</td><td>LoginController</td><td>✔</td><td></td></tr>
+<tr><td>R2 Place order</td><td>OrderManager</td><td></td><td>✔</td></tr>
+<tr><td>R3 Pay online</td><td>PaymentGateway</td><td></td><td></td></tr>
+</table>
+<small class="pg">Illustrative matrix. Here R3 has no test case: the matrix exposes the gap.</small>
+
+<say>Ask students what the empty row tells the tester.</say>
+</slide>
+<session n="3" t="Requirements elicitation and analysis" goals="Conduct a collaborative requirements meeting|Explain QFD|List elicitation work products">
+<say>Ask: "If 40 of you wanted different things from the canteen app, how would you collect them in one hour?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Requirements elicitation</td><td>“Requirements elicitation (also called requirements gathering ) combines elements of problem solving, elaboration, negotiation, and specification.” <small class="pg">Textbook p. 141</small></td></tr><tr><td>Quality function deployment</td><td>“Quality function deployment (QFD) is a quality management technique that translates the needs of the customer into technical requirements for software.” <small class="pg">Textbook p. 145</small></td></tr></table>
+
+
+<say>QFD is often asked as a 5-mark question.</say>
+</slide>
+<slide t="Collaborative requirements gathering: basic guidelines">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>👥</i><div><b>Meetings</b><span>engineers and other stakeholders attend</span></div></li><li style="--k:#0d9488"><i>📜</i><div><b>Rules</b><span>for preparation and participation</span></div></li><li style="--k:#c2640a"><i>🗒️</i><div><b>Agenda</b><span>formal enough, yet free-flowing</span></div></li><li style="--k:#c0266d"><i>🧑‍🏫</i><div><b>Facilitator</b><span>controls the meeting</span></div></li><li style="--k:#6d28d9"><i>🧷</i><div><b>Definition mechanism</b><span>flip charts, stickers, forum</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>Goal:</b> identify the problem, propose elements of the solution, negotiate approaches and specify a preliminary set of requirements.
+<more><p>This approach is also called a facilitated application specification technique (FAST). Joint Application Development (JAD) is a popular related technique.</p></more>
+<say>Point out that the facilitator can be a customer, a developer or an outsider.</say>
+</slide>
+<slide t="How the meeting runs">
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>📄</i><div><b>Product request</b><span>1 or 2 pages, sent early</span></div></li><li style="--k:#0d9488"><i>📝</i><div><b>Individual lists</b><span>objects, services, constraints, performance</span></div></li><li style="--k:#c2640a"><i>🧩</i><div><b>Combined list</b><span>remove duplicates, no criticism yet</span></div></li><li style="--k:#c0266d"><i>💬</i><div><b>Discussion</b><span>facilitator leads to consensus</span></div></li><li style="--k:#6d28d9"><i>📑</i><div><b>Mini-specs and issues list</b><span>detail entries, park open issues</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>SafeHome example from the textbook</b>
+<table>
+<tr><th>List</th><th>Examples</th></tr>
+<tr><td>Objects</td><td>control panel, smoke detectors, window and door sensors, motion detectors, alarm, display</td></tr>
+<tr><td>Services</td><td>configure the system, set the alarm, monitor sensors, dial the phone</td></tr>
+<tr><td>Constraints</td><td>must recognise sensors that are not working, must use a standard phone line</td></tr>
+<tr><td>Performance</td><td>a sensor event is recognised within one second</td></tr>
+</table>
+<more><b>Sample mini-specification (Control Panel):</b> a wall-mounted unit about 230 x 130 mm, wireless connection to sensors and PC, 12-key keypad, 75 x 75 mm colour display, with interactive prompts.
+<p>During discussion an <b>issues list</b> keeps ideas that cannot be settled in the meeting.</p></more>
+<say>Do a 10-minute mock meeting for a "smart library" with these four lists.</say>
+</slide>
+<slide t="Quality function deployment (QFD)">
+<p>QFD concentrates on <b>maximising customer satisfaction</b>.</p>
+<table>
+<tr><th>Type of requirement</th><th>Meaning</th><th>Mobile phone example</th></tr>
+<tr><td>Normal</td><td>Goals stated by the customer; if present, the customer is satisfied</td><td>Makes calls, takes photos</td></tr>
+<tr><td>Expected</td><td>So basic that the customer does not state them; absence causes great dissatisfaction</td><td>Does not hang or lose contacts</td></tr>
+<tr><td>Exciting</td><td>Beyond expectations; very satisfying when present</td><td>An unexpected helpful feature such as live translation</td></tr>
+</table>
+<p>QFD uses interviews, observation, surveys and historical data, and records them in a <b>customer voice table</b> reviewed with the customer.</p>
+
+<say>Ask students to name one exciting requirement that later became expected.</say>
+</slide>
+<slide t="Usage scenarios, work products, agile and service-oriented elicitation">
+<b>Usage scenarios</b> (use cases) describe how the system will be used by different classes of users.
+<b>Elicitation work products:</b>
+<ol>
+<li>Statement of need and feasibility</li>
+<li>Bounded statement of scope</li>
+<li>List of customers, users and stakeholders who took part</li>
+<li>Description of the technical environment</li>
+<li>List of requirements and domain constraints</li>
+<li>Set of usage scenarios</li>
+<li>Any prototypes</li>
+</ol>
+<b>Agile elicitation:</b> stakeholders write <b>user stories</b>, each a simple requirement from the user's view, often on note cards. Critics say overall business goals and non-functional requirements are often missed.
+<b>Service-oriented methods:</b> the system is seen as a collection of services; each contact between user and system is a <b>touchpoint</b> (like each staff member a hotel guest meets).
+
+<say>Give one user story: "As a student, I want to see my attendance so that I can avoid shortage."</say>
+</slide>
+<session n="4" t="Use cases and the analysis model" goals="Identify actors|Write a use case with a template|Name the elements of the analysis model">
+<say>Ask: "Who uses an ATM?" Students say customer; push them to add bank staff and the bank server.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Use case</td><td>“…a use case tells a stylized story about how an end user (playing one of a number of possible roles) interacts with the system under a specific set of circumstances.” <small class="pg">Textbook p. 148</small></td></tr><tr><td>Actor</td><td>“…an actor is anything that communicates with the system or product and that is external to the system itself.” <small class="pg">Textbook p. 148</small></td></tr><tr><td>Analysis model</td><td>“The intent of the analysis model is to provide a description of the required informational, functional, and behavioral domains for a computer-based system.” <small class="pg">Textbook p. 153</small></td></tr><tr><td>State</td><td>“A state is any observable mode of behavior.” <small class="pg">Textbook p. 155</small></td></tr></table>
+
+
+<say>Stress that an actor is a role, not a particular person.</say>
+</slide>
+<slide t="Actors and the questions a use case answers">
+<b>Primary actors</b> work directly and often with the software and get its benefit. <b>Secondary actors</b> support the system so primary actors can work.
+<p>A person may play several roles: one machine operator can be programmer, tester, monitor and troubleshooter, which are four actors.</p>
+<b>Jacobson's questions:</b>
+<ul>
+<li>Who are the primary and secondary actors?</li>
+<li>What are the actor's goals?</li>
+<li>What preconditions should exist?</li>
+<li>What main tasks are performed?</li>
+<li>What exceptions and variations are possible?</li>
+<li>What information will the actor acquire, produce or change?</li>
+</ul>
+
+<say>In SafeHome the actors are homeowner, setup manager, sensors, and the monitoring and response subsystem.</say>
+</slide>
+<slide t="Worked use case: InitiateMonitoring (SafeHome)">
+{{fig:8.1|SafeHome control panel|This is the device the homeowner uses in the use case. It has a number keypad, a small display and indicator lights.}}
+<table>
+<tr><th>Word on the panel</th><th>Meaning</th></tr>
+<tr><td>stay</td><td>Activates only the perimeter sensors; people remain inside</td></tr>
+<tr><td>away</td><td>Activates all sensors; nobody is inside</td></tr>
+<tr><td>not ready</td><td>A door or window is open, so the system cannot be set</td></tr>
+<tr><td>panic</td><td>Pressed in an emergency</td></tr>
+<tr><td>bypass, instant, code, chime</td><td>Other keys of the panel; this use case does not describe them</td></tr>
+</table>
+<table>
+<tr><th>Template field</th><th>Content</th></tr>
+<tr><td>Primary actor</td><td>Homeowner</td></tr>
+<tr><td>Goal in context</td><td>Set the system to monitor sensors when leaving or staying inside</td></tr>
+<tr><td>Preconditions</td><td>System has been programmed with a password and recognises the sensors</td></tr>
+<tr><td>Trigger</td><td>Homeowner decides to set the alarm</td></tr>
+<tr><td>Scenario</td><td>1. Observes control panel 2. Enters password 3. Selects stay or away 4. Observes red alarm light</td></tr>
+<tr><td>Exceptions</td><td>Panel not ready; password incorrect; password not recognised; stay selected; away selected</td></tr>
+<tr><td>Priority</td><td>Essential, first increment</td></tr>
+<tr><td>Open issues</td><td>Can the system be activated without a password? How much time to enter it?</td></tr>
+</table>
+<more><b>Other template fields:</b> when available, frequency of use (many times per day), channel to actor (control panel), secondary actors (support technician, sensors) and their channels.</more>
+<say>This template is the safest way to answer "write a use case for...".</say>
+</slide>
+<slide t="Use case diagram">
+{{fig:8.2|UML use case diagram for SafeHome home security|Each oval is a use case, the lines show which actor takes part, and the large box is the system boundary.}}
+<table>
+<tr><th>Symbol or label</th><th>Meaning</th></tr>
+<tr><td>Stick figure</td><td>A human actor (Homeowner, System administrator)</td></tr>
+<tr><td>Labelled square "Sensors"</td><td>An actor that is not a person; the textbook's facilitator adapted the notation</td></tr>
+<tr><td>Oval</td><td>One use case, for example "Arms/disarms system"</td></tr>
+<tr><td>Box</td><td>Boundary of the system</td></tr>
+<tr><td>Line</td><td>The actor takes part in that use case</td></tr>
+</table>
+
+<say>Ask students to add the "monitoring service" actor to the diagram.</say>
+</slide>
+<slide t="From elicitation to use cases">
+{{fig:8.3|UML activity diagram for eliciting requirements|Three levels of elaboration: gather, prioritise, then write use cases.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Make lists of functions, classes, constraints</td><td>The individual and combined lists of the meeting</td></tr>
+<tr><td>Formal prioritization?</td><td>A yes/no decision</td></tr>
+<tr><td>Use QFD to prioritize</td><td>The formal route</td></tr>
+<tr><td>Informally prioritize</td><td>The simple route</td></tr>
+<tr><td>Define actors, write scenario, draw diagram, complete template</td><td>Steps that turn requirements into use cases</td></tr>
+</table>
+
+<say>Trace one path with your finger on the board.</say>
+</slide>
+<slide t="Elements of the analysis model">
+<p>Using several representations makes it more likely that omissions and ambiguity are found.</p>
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🎭</i><div><b>Scenario-based</b><span>use cases, activity diagrams</span></div></li><li style="--k:#0d9488"><i>🧱</i><div><b>Class-based</b><span>classes, attributes, operations</span></div></li><li style="--k:#c2640a"><i>🔁</i><div><b>Behavioral</b><span>states and events</span></div></li><li style="--k:#c0266d"><i>🌊</i><div><b>Flow-oriented</b><span>how data is transformed</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+{{fig:8.4|Class diagram for Sensor|A class box has the name, the attributes (name, type, location, area, characteristics) and the operations (identify, enable, disable, reconfigure).}}
+{{fig:8.5|UML state diagram notation|A rounded box is one state. It shows the state name, state variables and state activities.}}
+<table>
+<tr><th>Label in Figure 8.5</th><th>Meaning</th></tr>
+<tr><td>State name</td><td>"Reading commands"</td></tr>
+<tr><td>State variables</td><td>Values that describe the state, such as system status = "Ready"</td></tr>
+<tr><td>State activities</td><td>What is done while in the state, shown after "Do:"</td></tr>
+</table>
+<more><b>Analysis patterns</b> are solutions (a class, function or behaviour) that recur within an application domain and can be reused. They speed up modelling and help move to design.
+<b>Agile requirements engineering</b> transfers ideas from stakeholders to the team instead of producing heavy documents; requirements emerge iteration by iteration.</more>
+<say>End with: "Which element would you use to explain the system to a customer?"</say>
+</slide>
+<session n="5" t="Negotiation, validation and management" goals="Negotiate a win-win result|Validate requirements with a checklist|Control requirement changes">
+<say>Ask: "Marketing wants the app in 1 month with 20 features. What do you say?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Validation</td><td>“Requirements validation examines the specification to ensure that all software requirements have been stated unambiguously; that inconsistencies, omissions, and errors have been detected and corrected; and that the work products conform to the standards established for the process, the project, and the product.” <small class="pg">Textbook p. 135</small></td></tr><tr><td>Management</td><td>“Requirements management is a set of activities that help the project team identify, control, and track requirements and changes to requirements at any time as the project proceeds.” <small class="pg">Textbook p. 137</small></td></tr></table>
+
+
+<say>These two are listed by name in the syllabus.</say>
+</slide>
+<slide t="Negotiating requirements: win-win">
+<p>Stakeholders balance functionality and performance against cost and time to market. In a <b>win-win</b> result they get a system meeting most needs, and the team gets realistic budgets and deadlines.</p>
+<b>Boehm's negotiation activities</b> at the start of each iteration:
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🔎</i><div><b>Identify</b><span>key stakeholders</span></div></li><li style="--k:#0d9488"><i>🏆</i><div><b>Determine</b><span>their win conditions</span></div></li><li style="--k:#c2640a"><i>🤝</i><div><b>Negotiate</b><span>into win-win conditions</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<b>The art of negotiation:</b> it is not a competition; map out a strategy; listen actively; focus on the other party's interests; do not let it get personal; be creative; be ready to commit.
+<more><b>SafeHome example:</b> marketing needs Internet access in release one; the manager says only home security can be ready in time. Possible win-win: ship security plus a limited Internet function first, and move other functions to later releases.
+<b>Handshaking:</b> the team proposes solutions and their impact; customer representatives review them. Requirements are good enough when the customer accepts the proposal.</more>
+<say>Pair students as marketing manager and software manager.</say>
+</slide>
+<slide t="Requirements validation: review questions">
+<p>Each part of the model is examined for inconsistency, omissions and ambiguity. The main mechanism is the <b>technical review</b> by engineers, customers, users and other stakeholders.</p>
+<ol>
+<li>Is each requirement consistent with the system objectives?</li>
+<li>Is it at the proper level of abstraction?</li>
+<li>Is it really necessary?</li>
+<li>Is it bounded and unambiguous?</li>
+<li>Does it have a source?</li>
+<li>Does it conflict with others?</li>
+<li>Is it achievable in the technical environment?</li>
+<li>Is it testable?</li>
+<li>Does the model reflect information, function and behaviour?</li>
+<li>Is the model partitioned to show progressively more detail? Have patterns been used and validated?</li>
+</ol>
+<div class="memo">Short form: <b>consistent, necessary, unambiguous, sourced, achievable, testable</b>.</div>
+
+<say>Give one bad requirement and let students find which question it fails.</say>
+</slide>
+<slide t="Requirements management and monitoring">
+<p>Requirements change throughout the life of a system. Formal management is used for large projects with hundreds of requirements; small projects do it less formally. Many activities match software configuration management.</p>
+<div class="art"><p class="vh">Change control</p><ul class="vl arrows"><li style="--k:#2563eb"><i>🏷️</i><div><b>Identify</b><span>give each requirement an ID</span></div></li><li style="--k:#0d9488"><i>🔗</i><div><b>Trace</b><span>link to design and tests</span></div></li><li style="--k:#c2640a"><i>📨</i><div><b>Change request</b><span>record the proposed change</span></div></li><li style="--k:#c0266d"><i>⚖️</i><div><b>Assess</b><span>impact, cost, risk</span></div></li><li style="--k:#6d28d9"><i>✔️</i><div><b>Approve and update</b><span>versions and documents</span></div></li></ul><p class="vh">🔁 then the cycle repeats from the top</p><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<small class="pg">The cycle is a course illustration of "identify, control, and track".</small>
+<b>Requirements monitoring</b> (useful with incremental development): distributed debugging, run-time verification, run-time validation, business activity monitoring, and evolution and codesign.
+<more><table>
+<tr><th>Monitoring task</th><th>What it does</th></tr>
+<tr><td>Distributed debugging</td><td>Uncovers errors and finds their cause</td></tr>
+<tr><td>Run-time verification</td><td>Does the software match its specification?</td></tr>
+<tr><td>Run-time validation</td><td>Does the evolving software meet user goals?</td></tr>
+<tr><td>Business activity monitoring</td><td>Does the system satisfy business goals?</td></tr>
+<tr><td>Evolution and codesign</td><td>Informs stakeholders as the system evolves</td></tr>
+</table>
+<p>Tools such as Rational RequisitePro keep a requirements database, record relationships and trace requirements.</p></more>
+<say>Show how one change ("add UPI payment") touches requirement, design and test.</say>
+</slide>
+<slide t="Common mistakes to avoid">
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>🧸</i><div><b>Featuritis</b><span>more functions instead of overall quality</span></div></li><li style="--k:#0d9488"><i>🪢</i><div><b>Flexibilitis</b><span>too many configuration options</span></div></li><li style="--k:#c2640a"><i>🏎️</i><div><b>Performitis</b><span>speed at the cost of maintainability and security</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<div class="exam"><b>Exam tip:</b> these three names (Buschmann) are an easy way to strengthen a conclusion.</div>
+
+<say>Ask students for an app that suffers from featuritis.</say>
+</slide>
+<session n="6" t="Requirements analysis and scenario-based modeling" goals="State the objectives of analysis modeling|Apply the rules of thumb|Write and refine a use case">
+<say>Remind students: analysis says WHAT, design says HOW.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Requirements analysis</td><td>“Requirements analysis results in the specification of software’s operational characteristics, indicates software’s interface with other system elements, and establishes constraints that software must meet.” <small class="pg">Textbook p. 166</small></td></tr><tr><td>Domain analysis</td><td>“Software domain analysis is the identification, analysis, and specification of common requirements from a specific application domain, typically for reuse on multiple projects within that application domain” <small class="pg">Textbook p. 169</small></td></tr><tr><td>Use case exception</td><td>“An exception describes a situation (either a failure condition or an alternative chosen by the actor) that causes the system to exhibit somewhat different behavior.” <small class="pg">Textbook p. 176</small></td></tr></table>
+
+
+<say>Domain analysis is Firesmith's description, quoted in the textbook.</say>
+</slide>
+<slide t="Objectives of the requirements model">
+<p>The model must: (1) describe what the customer requires, (2) establish a basis for software design, and (3) define requirements that can be validated once the software is built.</p>
+{{fig:9.1|The requirements model as a bridge|The analysis model sits between the system description and the design model and overlaps both.}}
+<table>
+<tr><th>Box</th><th>Meaning</th></tr>
+<tr><td>System description</td><td>What the whole system (software, hardware, people, data) should achieve</td></tr>
+<tr><td>Analysis model</td><td>What the software must do, from several viewpoints</td></tr>
+<tr><td>Design model</td><td>Architecture, user interface and component structure</td></tr>
+</table>
+{{fig:9.3|Elements of the analysis model|Four families of models describe the same software requirements.}}
+<table>
+<tr><th>Term in Figure 9.3</th><th>Meaning</th></tr>
+<tr><td>Collaboration diagrams</td><td>Show how classes work together</td></tr>
+<tr><td>DFDs</td><td>Data flow diagrams</td></tr>
+<tr><td>Sequence diagrams</td><td>Messages between objects over time</td></tr>
+<tr><td>State diagrams</td><td>States and the events that change them</td></tr>
+</table>
+
+<say>Two approaches exist: structured analysis (data and processes separate) and object-oriented analysis (classes).</say>
+</slide>
+<slide t="Analysis rules of thumb (Arlow and Neustadt)">
+<ol>
+<li>Focus on requirements visible in the business domain; keep abstraction high.</li>
+<li>Every element must add to understanding of information, function and behaviour.</li>
+<li>Delay infrastructure and non-functional models until design.</li>
+<li>Minimise coupling.</li>
+<li>Make the model valuable to all stakeholders.</li>
+<li>Keep the model as simple as it can be.</li>
+</ol>
+<more><b>Who uses the model?</b> Business stakeholders validate requirements with it, designers base the design on it, and QA people plan acceptance tests from it.</more>
+<say>Ask which rule is broken if a student draws database tables during analysis.</say>
+</slide>
+<slide t="Domain analysis">
+<p>Domain analysis looks at a whole application area (banking, avionics, games), not one project, to find reusable classes and patterns. This shortens time to market and cuts cost.</p>
+{{fig:9.2|Input and output for domain analysis|Left: where the knowledge comes from. Right: what is produced.}}
+<table>
+<tr><th>Output</th><th>Meaning</th></tr>
+<tr><td>Class taxonomies</td><td>Classification of the classes in the domain</td></tr>
+<tr><td>Reuse standards</td><td>Rules for reusing items</td></tr>
+<tr><td>Functional models</td><td>Functions common to the domain</td></tr>
+<tr><td>Domain languages</td><td>The vocabulary of the domain</td></tr>
+</table>
+
+<say>Example: every banking application has Account, Customer and Transaction.</say>
+</slide>
+<slide t="Scenario-based modeling: from narrative to steps">
+<p>To write use cases, first list the functions performed by one actor. Textbook example, SafeHome surveillance, homeowner functions: select camera, request thumbnails, display views, control pan and zoom, record, replay, access through the Internet.</p>
+<b>Use case: Access camera surveillance via the Internet, display camera views (ACS-DCV)</b>
+<ol>
+<li>Homeowner logs on to the SafeHome Products website.</li>
+<li>Enters user ID.</li>
+<li>Enters two passwords (each at least eight characters).</li>
+<li>System displays all major function buttons.</li>
+<li>Homeowner selects "surveillance".</li>
+<li>Selects "pick a camera".</li>
+<li>System displays the floor plan.</li>
+<li>Homeowner selects a camera icon.</li>
+<li>Selects "view".</li>
+<li>System displays a viewing window identified by camera ID.</li>
+<li>System shows video at one frame per second.</li>
+</ol>
+<p>This ordered main path is called the <b>primary scenario</b>.</p>
+
+<say>Students first write it as a story, then convert it into numbered steps.</say>
+</slide>
+<slide t="Refining the use case: secondary scenarios and exceptions">
+<p>Ask at each step:</p>
+<ul>
+<li>Can the actor take some other action here?</li>
+<li>Can the actor meet an error condition here?</li>
+<li>Can some other behaviour (an outside event) occur here?</li>
+</ul>
+<table>
+<tr><th>At steps 6 and 7</th><th>Result</th></tr>
+<tr><td>Other action</td><td>View thumbnail snapshots of all cameras</td></tr>
+<tr><td>Error</td><td>"No floor plan configured for this house"</td></tr>
+<tr><td>Outside event</td><td>An alarm condition occurs (written as a separate use case)</td></tr>
+</table>
+<more><b>Also explore:</b> does a validation function run here? Can a supporting function fail to respond? Can poor performance lead to wrong user actions, such as clicking a button many times?
+<p>An exception is listed only if the software can <b>detect</b> the condition and then <b>handle</b> it.</p>
+<b>Formal use case headings:</b> goal in context, precondition, trigger, scenario, exceptions, priority, when available, frequency, channel, secondary actors, open issues.
+<b>Limitations:</b> a use case is only as good as its author; it is generally unsuitable for non-functional requirements and may be insufficient for safety-critical detail.</more>
+<say>Have students find one exception for "withdraw cash".</say>
+</slide>
+<slide t="Use case diagram for SafeHome">
+{{fig:9.4|Preliminary use case diagram for the SafeHome system|Ovals are use cases; Homeowner and Cameras are actors; the box is the system.}}
+
+<say>Only the camera surveillance use case was described in detail.</say>
+</slide>
+<session n="7" t="UML models that supplement the use case" goals="Draw activity and swimlane diagrams|Understand classes, CRC cards, state and sequence diagrams">
+<say>Say: "A long paragraph is hard to follow. A diagram shows the same flow at a glance."</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Activity diagram</td><td>“The UML activity diagram supplements the use case by providing a graphical representation of the flow of interaction within a specific scenario.” <small class="pg">Textbook p. 179</small></td></tr><tr><td>Swimlane diagram</td><td>“The UML swimlane diagram is a useful variation of the activity diagram” <small class="pg">Textbook p. 180</small></td></tr><tr><td>Behavioral model</td><td>“The behavioral model indicates how software will respond to external events or stimuli.” <small class="pg">Textbook p. 202</small></td></tr></table>
+
+
+<say>The syllabus topic "UML models that supplement the use case" means mainly the first two.</say>
+</slide>
+<slide t="Activity diagram">
+{{fig:9.5|Activity diagram for ACS-DCV|Follow it from top to bottom: log in, choose surveillance, choose a camera, view, then see another or exit.}}
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Rounded rectangle</td><td>An activity (system function)</td></tr>
+<tr><td>Arrow</td><td>Flow to the next activity</td></tr>
+<tr><td>Diamond</td><td>A decision; each outgoing arrow is labelled</td></tr>
+<tr><td>Solid horizontal bar</td><td>Parallel activities</td></tr>
+</table>
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Input tries remain / No input tries remain</td><td>The user may try the password only a limited number of times</td></tr>
+<tr><td>Thumbnail views / Select a specific camera</td><td>The two ways of choosing a camera</td></tr>
+</table>
+
+<say>The limit on password tries is not stated in the use case: the diagram adds this detail.</say>
+</slide>
+<slide t="Swimlane diagram">
+{{fig:9.6|Swimlane diagram for ACS-DCV|The same activities, now placed in vertical lanes that show who is responsible.}}
+<table>
+<tr><th>Lane</th><th>Responsible for</th></tr>
+<tr><td>Homeowner</td><td>Entering the password, selecting functions and cameras</td></tr>
+<tr><td>Camera</td><td>Generating video output</td></tr>
+<tr><td>Interface</td><td>Prompting for re-entry or another view, showing output in a labelled window</td></tr>
+</table>
+<table>
+<tr><th></th><th>Activity diagram</th><th>Swimlane diagram</th></tr>
+<tr><td>Shows</td><td>What happens and in what order</td><td>What happens <b>and who does it</b></td></tr>
+<tr><td>Layout</td><td>Free</td><td>Divided into lanes</td></tr>
+</table>
+
+<say>Ask students to redraw the ATM withdrawal with lanes Customer, ATM, Bank.</say>
+</slide>
+<slide t="Class-based elements: finding classes">
+<p>Classes are found by a <b>grammatical parse</b> of use cases: underline the nouns. Classes may be external entities, things, events, roles, organisational units, places or structures.</p>
+<b>Six selection characteristics (Coad and Yourdon):</b> retained information, needed services, multiple attributes, common attributes, common operations, essential requirements.
+{{fig:10.1|Class diagram for the System class|Top: class name. Middle: attributes such as systemID, delayTime, masterPassword. Bottom: operations such as program(), arm(), disarm().}}
+{{fig:10.3|A CRC index card|CRC means Class, Responsibility, Collaborator. Left: what the class knows or does. Right: classes that help it.}}
+<small class="pg">Class-based modeling is not named in this syllabus module; it is included briefly because the case studies use classes.</small>
+
+<say>One-line test: if a noun has only one value, it is probably an attribute, not a class.</say>
+</slide>
+<slide t="Behavioral elements: state and sequence diagrams">
+<p>To build a behavioural model: study use cases, identify events, make a sequence for each use case, build a state diagram, and review it.</p>
+{{fig:11.1|State diagram for the ControlPanel class|Boxes are states; arrows are transitions labelled with the event that causes them.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>Reading</td><td>Waiting for the four digits</td></tr>
+<tr><td>Comparing</td><td>Checking the password</td></tr>
+<tr><td>Selecting</td><td>Password correct; user chooses a function</td></tr>
+<tr><td>Locked</td><td>Too many wrong tries</td></tr>
+<tr><td>numberOfTries, maxTries</td><td>Attempts made and the allowed limit</td></tr>
+<tr><td>Timer, lockedTime</td><td>The panel stays locked for this time</td></tr>
+<tr><td>Do: validatePassword</td><td>Action performed in that state</td></tr>
+</table>
+{{fig:11.2|Partial sequence diagram for SafeHome security|Objects are across the top; time runs downward; each arrow is an event passed between objects.}}
+<more><p>A <b>guard</b> is a condition that must be true for a transition (for example, four digits entered). An <b>action</b> occurs with the transition, such as validatePassword().</p>
+<p>A class has a <b>passive state</b> (current values of its attributes) and an <b>active state</b> (what it is currently doing).</p></more>
+<say>State diagram: one object, its states. Sequence diagram: many objects, their messages.</say>
+</slide>
+<session n="8" t="Data modeling and flow-oriented modeling" goals="Draw an entity relationship diagram|Explain cardinality and modality|Draw DFDs level by level">
+<say>Tell students these topics come from the 5th edition, because the 8th edition left them out.</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Data object</td><td>“A data object is a representation of almost any composite information that must be understood by software.” <small class="pg">Pressman 5th ed. p. 302</small></td></tr><tr><td>Attributes</td><td>“Attributes define the properties of a data object and take on one of three different characteristics.” <small class="pg">Pressman 5th ed. p. 303</small></td></tr><tr><td>Cardinality</td><td>“Cardinality is the specification of the number of occurrences of one [object] that can be related to the number of occurrences of another [object].” <small class="pg">Pressman 5th ed. p. 305</small></td></tr><tr><td>Modality</td><td>“The modality of a relationship is 0 if there is no explicit need for the relationship to occur or the relationship is optional. The modality is 1 if an occurrence of the relationship is mandatory.” <small class="pg">Pressman 5th ed. p. 305</small></td></tr><tr><td>Data flow diagram</td><td>“A data flow diagram is a graphical representation that depicts information flow and the transforms that are applied as data move from input to output.” <small class="pg">Pressman 5th ed. p. 310</small></td></tr></table>
+
+
+<say>The 8th edition says flow and data modeling are less commonly used now, but your syllabus includes them.</say>
+</slide>
+<slide t="Data objects, attributes and relationships">
+{{fig:e5:12.2|Data objects, attributes and relationships|Person and car are data objects, each described by attributes, connected by the relationship "owns".}}
+<b>Three kinds of attributes:</b> naming (identify the instance), descriptive (describe it) and referential (refer to another object). At least one attribute is the <b>identifier</b> or key.
+<table>
+<tr><th>Car attribute</th><th>Kind</th></tr>
+<tr><td>ID number</td><td>Naming, identifier</td></tr>
+<tr><td>Colour, body type</td><td>Descriptive</td></tr>
+<tr><td>Owner</td><td>Referential</td></tr>
+</table>
+<b>Relationships</b> are two-way: "a bookstore orders books" and "books are ordered by a bookstore".
+
+<say>A single value such as "width" is not a data object; "dimensions" can be.</say>
+</slide>
+<slide t="Cardinality and modality">
+<table>
+<tr><th>Cardinality</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>1:1</td><td>One A to one B</td><td>Student and roll number</td></tr>
+<tr><td>1:N</td><td>One A to many B</td><td>Mother and children</td></tr>
+<tr><td>M:N</td><td>Many to many</td><td>Students and courses</td></tr>
+</table>
+{{fig:e5:12.5|Cardinality and modality|A telephone company's customer and repair actions.}}
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Vertical bar nearest a box</td><td>Cardinality "one"</td></tr>
+<tr><td>Three-pronged fork (crow's foot)</td><td>Cardinality "many"</td></tr>
+<tr><td>Outer vertical bar</td><td>Modality mandatory (1): a repair action needs a customer</td></tr>
+<tr><td>Circle</td><td>Modality optional (0): there may be no repair action</td></tr>
+</table>
+
+<say>Cardinality asks "how many at most"; modality asks "must there be one".</say>
+</slide>
+<slide t="Entity relationship diagram (ERD)">
+<p>The ERD was proposed by Peter Chen. Data objects are rectangles; relationships are labelled lines, sometimes with a diamond.</p>
+{{fig:e5:12.6|A simple ERD and data object table|One manufacturer builds one or many cars.}}
+{{fig:e5:12.7|An expanded ERD|Shipper and Dealership are added, with relationships Transports, Contracts, Licenses and Stocks.}}
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>▭</i><div><b>Rectangle</b><span>data object</span></div></li><li style="--k:#0d9488"><i>◇</i><div><b>Diamond</b><span>relationship</span></div></li><li style="--k:#c2640a"><i>─</i><div><b>Line</b><span>connection</span></div></li><li style="--k:#c0266d"><i>🔑</i><div><b>Identifier</b><span>key attribute</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Let students draw an ERD for Student, Course and Faculty.</say>
+</slide>
+<slide t="Flow-oriented modeling: DFD symbols">
+{{fig:e5:12.10|Information flow model|Input enters from external entities, is transformed step by step, and leaves as output.}}
+<table>
+<tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr>
+<tr><td>Rectangle</td><td>External entity</td><td>Produces or receives information</td></tr>
+<tr><td>Circle (bubble)</td><td>Process or transform</td><td>Changes data</td></tr>
+<tr><td>Arrow</td><td>Data flow</td><td>Data items; every arrow is labelled</td></tr>
+<tr><td>Double line</td><td>Data store</td><td>Stored information</td></tr>
+</table>
+<p>A DFD does <b>not</b> show sequence, conditions or loops. It is not a flowchart.</p>
+<more><b>Data dictionary:</b> “…a repository that contains descriptions of all data objects consumed or produced by the software.” <small class="pg">Pressman 5th ed. p. 300</small>
+<b>PSPEC (process specification):</b> describes the input, algorithm and output of each bubble.
+<p>For real-time systems, Ward and Mellor and Hatley and Pirbhai added control flows.</p></more>
+<say>Ask: "Why is a DFD not a flowchart?"</say>
+</slide>
+<slide t="DFD levels and balancing">
+<p>“A level 0 DFD, also called a fundamental system model or a context model, represents the entire software element as a single bubble with input and output data indicated by incoming and outgoing arrows, respectively.” <small class="pg">Pressman 5th ed. p. 310</small></p>
+{{fig:e5:12.11|Information flow refinement|F is split into f1 to f7; f4 is split again into f41 to f45.}}
+<b>Balancing:</b> inputs and outputs must stay the same from one level to the next.
+<b>Guidelines:</b> (1) level 0 is a single bubble; (2) note primary input and output; (3) isolate processes, data and stores for the next level; (4) label all arrows and bubbles; (5) keep information flow continuity; (6) refine one bubble at a time.
+
+<say>Balancing is the point students lose marks on.</say>
+</slide>
+<slide t="SafeHome DFD: level 0, 1 and 2">
+{{fig:e5:12.20|Level 0 (context) DFD|The whole software is one bubble with its external entities.}}
+{{fig:e5:12.21|Level 1 DFD|The bubble is expanded into six processes.}}
+{{fig:e5:12.22|Level 2 DFD of "monitor sensors"|One process of level 1 is refined further.}}
+<table>
+<tr><th>Level</th><th>What you see</th></tr>
+<tr><td>0</td><td>SafeHome software; control panel, sensors, display, alarm, telephone line</td></tr>
+<tr><td>1</td><td>Interact with user, configure system, activate/deactivate system, process password, monitor sensors, display messages and status</td></tr>
+<tr><td>2</td><td>Inside monitor sensors: read sensors, assess against setup, generate alarm signal, dial phone, format for display</td></tr>
+</table>
+<div class="memo">Method: grammatical parse. <b>Verbs</b> become processes; <b>nouns</b> become entities, data or stores.</div>
+
+<say>Draw level 0 on the board first and make the class suggest the level 1 bubbles.</say>
+</slide>
+<session n="9" t="Web and mobile apps case study; exam preparation" goals="Name the five models for Web and mobile apps|Apply modeling to a case|Prepare answers">
+<say>Ask: "Before building a college app, how much analysis is enough?"</say>
+<slide t="Key definitions for this class">
+<p class="mut">Exact words from the textbook.</p><table><tr><th style="width:24%">Term</th><th>Definition</th></tr><tr><td>Content object</td><td>“…a content object is any item of cohesive information that is to be presented to an end user.” <small class="pg">Textbook p. 215</small></td></tr><tr><td>Objectives of the model</td><td>“The requirements model must achieve three primary objectives: (1) to describe what the customer requires, (2) to establish a basis for the creation of a software design, and (3) to define a set of requirements that can be validated once the software is built.” <small class="pg">Textbook p. 167</small></td></tr></table>
+
+
+<say>Remind them that "app" here covers both web and mobile.</say>
+</slide>
+<slide t="How much analysis is enough for Web and mobile apps?">
+<p>Solving the wrong problem takes even more time than analysis. The emphasis depends on: size and complexity of the increment, number of stakeholders, team size, how well the team knows each other, and how much the organisation depends on the app.</p>
+<b>Input</b> to modeling: information from communication (users, goals, scenarios, sketches).
+<b>Output:</b> five models.
+<div class="art"><ul class="vl"><li style="--k:#2563eb"><i>📚</i><div><b>Content</b><span>text, images, video, audio</span></div></li><li style="--k:#0d9488"><i>🖱️</i><div><b>Interaction</b><span>how users interact</span></div></li><li style="--k:#c2640a"><i>⚙️</i><div><b>Functional</b><span>operations and processing</span></div></li><li style="--k:#c0266d"><i>🧭</i><div><b>Navigation</b><span>how users move around</span></div></li><li style="--k:#6d28d9"><i>🖥️</i><div><b>Configuration</b><span>environment and infrastructure</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Learn these five names; they are the skeleton of the 10-mark answer.</say>
+</slide>
+<slide t="Case study: the SafeHome web app">
+<b>Content model:</b> content objects are found from use cases, for example "I will be able to get descriptive and pricing information for each product component."
+{{fig:11.5|Data tree for a SafeHome component|A tree of the information that describes one component.}}
+<p>In the data tree, shaded boxes are <b>content objects</b> and unshaded boxes are <b>data items</b>.</p>
+<b>Interaction model:</b> use cases, sequence diagrams, state diagrams and user interface prototypes.
+<b>Functional model:</b> what users can do, and operations inside classes.
+{{fig:11.6|Activity diagram for takeControlOfCamera()|The system asks for a camera lock; if it is not available, it reports who is using the camera.}}
+<table>
+<tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>requestCameraLock()</td><td>Tries to reserve the camera for this user</td></tr>
+<tr><td>getCurrentCameraUser()</td><td>Finds who controls it now</td></tr>
+<tr><td>Lock available / unavailable</td><td>The two outcomes of the first decision</td></tr>
+</table>
+<more><b>Navigation model, sample questions:</b> should some items be easier to reach? How are navigation errors handled? Links or search? Is a site map available? How are external links opened?
+<b>Configuration model:</b> supported browsers, mobile operating systems, servers and databases. A UML deployment diagram is used for complex setups.</more>
+<say>The textbook case is SafeHome at www.safehomeassured.com, an example site in the book.</say>
+</slide>
+<slide t="Worked case: online auction sales">
+<small class="pg">The syllabus lists this case study; the solution below is a course example, not from the textbook.</small>
+<table>
+<tr><th>Item</th><th>Online auction</th></tr>
+<tr><td>Actors</td><td>Seller, Bidder, Administrator, Payment gateway</td></tr>
+<tr><td>Functional</td><td>Register, list an item, place a bid, close auction, declare winner, pay</td></tr>
+<tr><td>Non-functional</td><td>Bids recorded within 1 second; only logged-in users bid; available 24x7</td></tr>
+<tr><td>Classes</td><td>User, Item, Auction, Bid, Payment</td></tr>
+<tr><td>Use case "Place bid"</td><td>Log in, open item, enter amount, system checks it is higher, bid saved, others notified</td></tr>
+<tr><td>Exceptions</td><td>Auction closed; bid too low; network failure</td></tr>
+</table>
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🏷️</i><div><b>List item</b><span>seller</span></div></li><li style="--k:#0d9488"><i>💰</i><div><b>Place bids</b><span>bidders</span></div></li><li style="--k:#c2640a"><i>⏱️</i><div><b>Close auction</b><span>timer</span></div></li><li style="--k:#c0266d"><i>🏆</i><div><b>Declare winner</b><span>system</span></div></li><li style="--k:#6d28d9"><i>💳</i><div><b>Pay and ship</b><span>winner and seller</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+
+
+<say>Give "recruitment procedure for a software company" as the matching homework: actors, requirements, use case, activity diagram.</say>
+</slide>
+<slide t="Exam pattern: how to score 20 marks">
+<table><tr><th>Question type</th><th>Write about</th><th>A good answer has</th></tr><tr><td>20 marks</td><td>5 to 6 pages</td><td>Introduction, every sub-topic under its own heading with its diagram, conclusion</td></tr><tr><td>10 marks</td><td>2 to 3 pages</td><td>Definition, neat diagram, 6 to 10 explained points, example or merits and demerits, conclusion</td></tr><tr><td>5 marks</td><td>About 1 page</td><td>Definition, small diagram or table, 4 to 6 points</td></tr></table><div class="cards c4"><div><b>One 20</b>One broad topic. Use headings.</div><div><b>10 + 10</b>Two big topics. Split time equally.</div><div><b>10 + 5 + 5</b>One big, two short.</div><div><b>5 + 5 + 5 + 5</b>Four short topics.</div></div><p class="mut">Page lengths are a guide, not a university rule.</p>
+
+<say>Tell students that the diagram is the fastest way to earn marks.</say>
+</slide>
+<slide t="Sample 20-mark questions">
+<p><b>The paper has one 20-mark question from this module.</b> These are practice versions of it. The letters point to the model answers in the next steps.</p><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">X</td><td style="font-weight:400">Explain the requirements engineering process in detail, including elicitation.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Single question = 20 marks</th></tr><tr><td style="width:60px">Y</td><td style="font-weight:400">Explain data modeling and flow-oriented modeling with suitable diagrams.</td><td style="width:70px">20</td></tr></table><table><tr><th colspan="3">Practice 1 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">A</td><td style="font-weight:400">Explain the tasks of requirements engineering.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">C</td><td style="font-weight:400">What is a use case? Develop a use case with template and diagram for a home security system.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 2 &nbsp;(10 + 10) = 20 marks</th></tr><tr><td style="width:60px">D</td><td style="font-weight:400">Explain data modeling concepts with an entity relationship diagram.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">E</td><td style="font-weight:400">Explain flow-oriented modeling with data flow diagrams for SafeHome.</td><td style="width:70px">10</td></tr></table><table><tr><th colspan="3">Practice 3 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">F</td><td style="font-weight:400">Explain requirements modeling for Web and mobile apps.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate functional and non-functional requirements with examples.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">b</td><td style="font-weight:400">What is an SRS? Give its outline.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 4 &nbsp;(10 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">C</td><td style="font-weight:400">What is a use case? Develop a use case with template and diagram for a home security system.</td><td style="width:70px">10</td></tr><tr><td style="width:60px">c</td><td style="font-weight:400">Explain requirements validation.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">d</td><td style="font-weight:400">Explain requirements management and traceability.</td><td style="width:70px">5</td></tr></table><table><tr><th colspan="3">Practice 5 &nbsp;(5 + 5 + 5 + 5) = 20 marks</th></tr><tr><td style="width:60px">a</td><td style="font-weight:400">Differentiate functional and non-functional requirements with examples.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">e</td><td style="font-weight:400">Draw and explain activity and swimlane diagrams.</td><td style="width:70px">5</td></tr><tr><td style="width:60px">g</td><td style="font-weight:400">What are the problems in eliciting requirements?</td><td style="width:70px">5</td></tr><tr><td style="width:60px">h</td><td style="font-weight:400">Explain the elements of the analysis model.</td><td style="width:70px">5</td></tr></table>
+
+<say>Give one practice question as a timed test or as homework. These are practice questions, not predictions of the actual paper.</say>
+</slide>
+<slide t="20-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>X. Explain the requirements engineering process in detail, including elicitation. <span class="mk">20 marks</span></summary><h3>Part: Explain the tasks of requirements engineering.</h3><b>Definition.</b> “The broad spectrum of tasks and techniques that lead to an understanding of requirements is called requirements engineering.” <small class="pg">Textbook p. 131</small> It begins in the communication activity and continues into modeling, and builds a bridge to design and construction.
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌱</i><div><b>Inception</b><span>get started</span></div></li><li style="--k:#0d9488"><i>👂</i><div><b>Elicitation</b><span>draw out needs</span></div></li><li style="--k:#c2640a"><i>🔍</i><div><b>Elaboration</b><span>refine and model</span></div></li><li style="--k:#c0266d"><i>🤝</i><div><b>Negotiation</b><span>settle conflicts</span></div></li><li style="--k:#6d28d9"><i>📝</i><div><b>Specification</b><span>write it down</span></div></li><li style="--k:#15803d"><i>✅</i><div><b>Validation</b><span>check quality</span></div></li><li style="--k:#dc2626"><i>🔄</i><div><b>Management</b><span>control change</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<ul>
+<li><b>Inception:</b> basic understanding of the problem, the people, the solution wanted and the communication between them; business case and scope.</li>
+<li><b>Elicitation:</b> find objectives and usage. Problems of scope, understanding and volatility occur.</li>
+<li><b>Elaboration:</b> build the requirements model from user scenarios; identify analysis classes, attributes and services.</li>
+<li><b>Negotiation:</b> rank requirements, assess cost and risk, reconcile conflicts so each party gains.</li>
+<li><b>Specification:</b> a document, models, formal model, scenarios or prototype; an SRS may be used.</li>
+<li><b>Validation:</b> technical review for ambiguity, omissions, inconsistencies and errors.</li>
+<li><b>Management:</b> identify, control and track requirements and their changes.</li>
+</ul>
+<b>Conclusion.</b> The tasks may run in parallel and are adapted to the project.<h3>Part: Explain requirements elicitation: collaborative gathering, QFD and work products.</h3><p>“Requirements elicitation (also called requirements gathering ) combines elements of problem solving, elaboration, negotiation, and specification.” <small class="pg">Textbook p. 141</small></p>
+<b>Guidelines for collaborative gathering:</b> joint meetings, rules, a suitable agenda, a facilitator and a definition mechanism.
+<b>Process:</b> product request, individual lists of objects, services, constraints and performance criteria, combined list without criticism, discussion to consensus, mini-specifications and an issues list.
+<b>SafeHome example:</b> objects (control panel, sensors, alarm), services (configure, set alarm, monitor), constraints (standard phone line), performance (event recognised within one second).
+<b>QFD:</b> normal, expected and exciting requirements; uses interviews, surveys and historical data; records them in a customer voice table.
+<b>Work products:</b> statement of need and feasibility, scope, stakeholder list, technical environment, requirements list, usage scenarios, prototypes.
+<b>Agile elicitation</b> uses user stories.</details><details><summary>Y. Explain data modeling and flow-oriented modeling with suitable diagrams. <span class="mk">20 marks</span></summary><h3>Part: Explain data modeling concepts with an entity relationship diagram.</h3><p>“A data object is a representation of almost any composite information that must be understood by software.” <small class="pg">Pressman 5th ed. p. 302</small></p>
+<b>Attributes:</b> naming, descriptive and referential; one or more is the identifier.
+<b>Relationships:</b> connections between objects, readable both ways.
+<b>Cardinality:</b> 1:1, 1:N, M:N. <b>Modality:</b> 0 optional, 1 mandatory.
+<p class="draw">✏️ Draw: cardinality and modality notation (Figure 12.5)</p><img class="ansfig" src="img/e5fig12_5.png" alt="cardinality and modality notation">
+<p class="draw">✏️ Draw: an expanded ERD (Figure 12.7)</p><img class="ansfig" src="img/e5fig12_7.png" alt="an expanded ERD">
+<b>ERD:</b> rectangles for data objects, labelled lines or diamonds for relationships, symbols for cardinality and modality. It focuses only on data, independent of processing, and also supports database design.<h3>Part: Explain flow-oriented modeling with data flow diagrams for SafeHome.</h3><p>“A data flow diagram is a graphical representation that depicts information flow and the transforms that are applied as data move from input to output.” <small class="pg">Pressman 5th ed. p. 310</small></p>
+<b>Symbols:</b> rectangle (external entity), circle (process), arrow (data flow), double line (data store).
+<p class="draw">✏️ Draw: level 0 context DFD (Figure 12.20)</p><img class="ansfig" src="img/e5fig12_20.png" alt="level 0 context DFD">
+<p class="draw">✏️ Draw: level 1 DFD (Figure 12.21)</p><img class="ansfig" src="img/e5fig12_21.png" alt="level 1 DFD">
+<b>Level 2</b> refines one bubble, for example monitor sensors: read sensors, assess against setup, generate alarm signal, dial phone, format for display.
+<b>Guidelines:</b> single bubble at level 0, label everything, refine one bubble at a time, maintain <b>balancing</b>. Use a grammatical parse: verbs give processes, nouns give data and entities. A data dictionary and PSPEC add detail.</details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="10-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>A. Explain the tasks of requirements engineering. <span class="mk">10 marks</span></summary><b>Definition.</b> “The broad spectrum of tasks and techniques that lead to an understanding of requirements is called requirements engineering.” <small class="pg">Textbook p. 131</small> It begins in the communication activity and continues into modeling, and builds a bridge to design and construction.
+<div class="art"><ul class="vl arrows"><li style="--k:#2563eb"><i>🌱</i><div><b>Inception</b><span>get started</span></div></li><li style="--k:#0d9488"><i>👂</i><div><b>Elicitation</b><span>draw out needs</span></div></li><li style="--k:#c2640a"><i>🔍</i><div><b>Elaboration</b><span>refine and model</span></div></li><li style="--k:#c0266d"><i>🤝</i><div><b>Negotiation</b><span>settle conflicts</span></div></li><li style="--k:#6d28d9"><i>📝</i><div><b>Specification</b><span>write it down</span></div></li><li style="--k:#15803d"><i>✅</i><div><b>Validation</b><span>check quality</span></div></li><li style="--k:#dc2626"><i>🔄</i><div><b>Management</b><span>control change</span></div></li></ul><span class="vn">Illustration drawn for this course (not a textbook figure)</span></div>
+<ul>
+<li><b>Inception:</b> basic understanding of the problem, the people, the solution wanted and the communication between them; business case and scope.</li>
+<li><b>Elicitation:</b> find objectives and usage. Problems of scope, understanding and volatility occur.</li>
+<li><b>Elaboration:</b> build the requirements model from user scenarios; identify analysis classes, attributes and services.</li>
+<li><b>Negotiation:</b> rank requirements, assess cost and risk, reconcile conflicts so each party gains.</li>
+<li><b>Specification:</b> a document, models, formal model, scenarios or prototype; an SRS may be used.</li>
+<li><b>Validation:</b> technical review for ambiguity, omissions, inconsistencies and errors.</li>
+<li><b>Management:</b> identify, control and track requirements and their changes.</li>
+</ul>
+<b>Conclusion.</b> The tasks may run in parallel and are adapted to the project.</details><details><summary>B. Explain requirements elicitation: collaborative gathering, QFD and work products. <span class="mk">10 marks</span></summary><p>“Requirements elicitation (also called requirements gathering ) combines elements of problem solving, elaboration, negotiation, and specification.” <small class="pg">Textbook p. 141</small></p>
+<b>Guidelines for collaborative gathering:</b> joint meetings, rules, a suitable agenda, a facilitator and a definition mechanism.
+<b>Process:</b> product request, individual lists of objects, services, constraints and performance criteria, combined list without criticism, discussion to consensus, mini-specifications and an issues list.
+<b>SafeHome example:</b> objects (control panel, sensors, alarm), services (configure, set alarm, monitor), constraints (standard phone line), performance (event recognised within one second).
+<b>QFD:</b> normal, expected and exciting requirements; uses interviews, surveys and historical data; records them in a customer voice table.
+<b>Work products:</b> statement of need and feasibility, scope, stakeholder list, technical environment, requirements list, usage scenarios, prototypes.
+<b>Agile elicitation</b> uses user stories.</details><details><summary>C. What is a use case? Develop a use case with template and diagram for a home security system. <span class="mk">10 marks</span></summary><p>“…a use case tells a stylized story about how an end user (playing one of a number of possible roles) interacts with the system under a specific set of circumstances.” <small class="pg">Textbook p. 148</small></p>
+<b>Actors:</b> primary and secondary. SafeHome: homeowner, setup manager, sensors, monitoring subsystem.
+<table>
+<tr><th>Field</th><th>InitiateMonitoring</th></tr>
+<tr><td>Primary actor</td><td>Homeowner</td></tr>
+<tr><td>Goal</td><td>Set the system to monitor sensors</td></tr>
+<tr><td>Precondition</td><td>Password programmed, sensors recognised</td></tr>
+<tr><td>Trigger</td><td>Homeowner decides to set the alarm</td></tr>
+<tr><td>Scenario</td><td>Observe panel, enter password, select stay or away, observe red light</td></tr>
+<tr><td>Exceptions</td><td>Not ready, wrong password, password not recognised</td></tr>
+<tr><td>Priority</td><td>Essential, first increment</td></tr>
+</table>
+<p class="draw">✏️ Draw: use case diagram for SafeHome home security (Figure 8.2)</p><img class="ansfig" src="img/fig8_2.png" alt="use case diagram for SafeHome home security">
+<b>Refinement:</b> at each step ask about other actions, errors and outside events to obtain secondary scenarios.</details><details><summary>D. Explain data modeling concepts with an entity relationship diagram. <span class="mk">10 marks</span></summary><p>“A data object is a representation of almost any composite information that must be understood by software.” <small class="pg">Pressman 5th ed. p. 302</small></p>
+<b>Attributes:</b> naming, descriptive and referential; one or more is the identifier.
+<b>Relationships:</b> connections between objects, readable both ways.
+<b>Cardinality:</b> 1:1, 1:N, M:N. <b>Modality:</b> 0 optional, 1 mandatory.
+<p class="draw">✏️ Draw: cardinality and modality notation (Figure 12.5)</p><img class="ansfig" src="img/e5fig12_5.png" alt="cardinality and modality notation">
+<p class="draw">✏️ Draw: an expanded ERD (Figure 12.7)</p><img class="ansfig" src="img/e5fig12_7.png" alt="an expanded ERD">
+<b>ERD:</b> rectangles for data objects, labelled lines or diamonds for relationships, symbols for cardinality and modality. It focuses only on data, independent of processing, and also supports database design.</details><details><summary>E. Explain flow-oriented modeling with data flow diagrams for SafeHome. <span class="mk">10 marks</span></summary><p>“A data flow diagram is a graphical representation that depicts information flow and the transforms that are applied as data move from input to output.” <small class="pg">Pressman 5th ed. p. 310</small></p>
+<b>Symbols:</b> rectangle (external entity), circle (process), arrow (data flow), double line (data store).
+<p class="draw">✏️ Draw: level 0 context DFD (Figure 12.20)</p><img class="ansfig" src="img/e5fig12_20.png" alt="level 0 context DFD">
+<p class="draw">✏️ Draw: level 1 DFD (Figure 12.21)</p><img class="ansfig" src="img/e5fig12_21.png" alt="level 1 DFD">
+<b>Level 2</b> refines one bubble, for example monitor sensors: read sensors, assess against setup, generate alarm signal, dial phone, format for display.
+<b>Guidelines:</b> single bubble at level 0, label everything, refine one bubble at a time, maintain <b>balancing</b>. Use a grammatical parse: verbs give processes, nouns give data and entities. A data dictionary and PSPEC add detail.</details><details><summary>F. Explain requirements modeling for Web and mobile apps. <span class="mk">10 marks</span></summary><b>Why:</b> solving the wrong problem costs more than analysis. Emphasis depends on size, stakeholders, team size, familiarity and business dependence.
+<b>Input:</b> information from communication. <b>Output:</b> five models.
+<ul>
+<li><b>Content model:</b> content objects and analysis classes; data tree.</li>
+</ul>
+<p class="draw">✏️ Draw: data tree for a component (Figure 11.5)</p><img class="ansfig" src="img/fig11_5.png" alt="data tree for a component">
+<ul>
+<li><b>Interaction model:</b> use cases, sequence diagrams, state diagrams, interface prototype.</li>
+<li><b>Functional model:</b> user-observable functions and class operations; activity diagrams.</li>
+</ul>
+<p class="draw">✏️ Draw: activity diagram for takeControlOfCamera (Figure 11.6)</p><img class="ansfig" src="img/fig11_6.png" alt="activity diagram for takeControlOfCamera">
+<ul>
+<li><b>Navigation model:</b> priorities, links or search, errors, site map.</li>
+<li><b>Configuration model:</b> server and client environment; deployment diagram.</li>
+</ul></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="5-mark model answers">
+<p>Click a question to open the answer.</p><details><summary>a. Differentiate functional and non-functional requirements with examples. <span class="mk">5 marks</span></summary><b>Functional:</b> a service the system must provide (what it does). <b>Non-functional:</b> “A nonfunctional requirement (NFR) can be described as a quality attribute, a performance attribute, a security attribute, or a general constraint on a system.” <small class="pg">Textbook p. 140</small>
+<table>
+<tr><th></th><th>Functional</th><th>Non-functional</th></tr>
+<tr><td>Answers</td><td>What?</td><td>How well?</td></tr>
+<tr><td>ATM</td><td>Withdraw cash</td><td>Respond within 5 seconds</td></tr>
+<tr><td>Test</td><td>Check the output</td><td>Measure the quality</td></tr>
+</table>
+<p>NFRs must be stated in a testable way; they are often listed separately in the SRS.</p></details><details><summary>b. What is an SRS? Give its outline. <span class="mk">5 marks</span></summary><p>“A software requirements specification (SRS) is a work product that is created when a detailed description of all aspects of the software to be built must be specified before the project is to commence.” <small class="pg">Textbook p. 135</small></p>
+<ol>
+<li>Introduction</li>
+<li>Overall description</li>
+<li>System features</li>
+<li>External interface requirements</li>
+<li>Other nonfunctional requirements</li>
+<li>Other requirements, with glossary, analysis models and issues list</li>
+</ol>
+<p>It is justified for third-party development and complex or business-critical systems.</p></details><details><summary>c. Explain requirements validation. <span class="mk">5 marks</span></summary><p>“Requirements validation examines the specification to ensure that all software requirements have been stated unambiguously; that inconsistencies, omissions, and errors have been detected and corrected; and that the work products conform to the standards established for the process, the project, and the product.” <small class="pg">Textbook p. 135</small></p>
+<p>Mechanism: technical review. Check that each requirement is consistent with objectives, necessary, unambiguous, sourced, free of conflict, achievable and testable.</p></details><details><summary>d. Explain requirements management and traceability. <span class="mk">5 marks</span></summary><p>“Requirements management is a set of activities that help the project team identify, control, and track requirements and changes to requirements at any time as the project proceeds.” <small class="pg">Textbook p. 137</small></p>
+<p>“Traceability is a software engineering term that refers to documented links between software engineering work products (e.g., requirements and test cases).” <small class="pg">Textbook p. 141</small></p>
+<p>A traceability matrix has requirements as rows and work products as columns; marked cells show links. It shows requirements not yet covered and the impact of a change.</p></details><details><summary>e. Draw and explain activity and swimlane diagrams. <span class="mk">5 marks</span></summary><p>An activity diagram shows the flow of a scenario: rounded boxes (activities), arrows, diamonds (decisions), bars (parallel work). A swimlane diagram also shows who performs each activity.</p>
+<p class="draw">✏️ Draw: activity diagram (Figure 9.5)</p><img class="ansfig" src="img/fig9_5.png" alt="activity diagram">
+<p class="draw">✏️ Draw: swimlane diagram (Figure 9.6)</p><img class="ansfig" src="img/fig9_6.png" alt="swimlane diagram"></details><details><summary>f. Explain negotiation of requirements. <span class="mk">5 marks</span></summary><p>Aim: a win-win result. <b>Boehm:</b> identify key stakeholders, determine their win conditions, negotiate them into win-win conditions. Guidelines: not a competition, plan a strategy, listen, focus on interests, avoid personal conflict, be creative, commit. Handshaking is a two-way alternative to handing over a specification.</p></details><details><summary>g. What are the problems in eliciting requirements? <span class="mk">5 marks</span></summary><ul>
+<li><b>Scope:</b> boundary ill-defined; unnecessary technical detail.</li>
+<li><b>Understanding:</b> users unsure, omit obvious facts, conflict with each other, give untestable statements.</li>
+<li><b>Volatility:</b> requirements change over time.</li>
+</ul>
+<p>Remedy: gather requirements in an organised, collaborative way.</p></details><details><summary>h. Explain the elements of the analysis model. <span class="mk">5 marks</span></summary><p class="draw">✏️ Draw: elements of the analysis model (Figure 9.3)</p><img class="ansfig" src="img/fig9_3.png" alt="elements of the analysis model">
+<p>Scenario-based (use cases), class-based (class diagrams, CRC), behavioural (state and sequence diagrams) and flow-oriented (DFDs, data models). Different views expose omissions and ambiguity.</p></details>
+
+<say>Open one answer and show its structure: definition, diagram, points, conclusion.</say>
+</slide>
+<slide t="Module 2 summary">
+<table>
+<tr><th>Topic</th><th>Keywords to remember</th></tr>
+<tr><td>Requirements engineering</td><td>Inception, elicitation, elaboration, negotiation, specification, validation, management</td></tr>
+<tr><td>Requirements</td><td>Functional, non-functional, SRS, traceability</td></tr>
+<tr><td>Elicitation</td><td>Collaborative meeting, QFD, usage scenarios, user stories</td></tr>
+<tr><td>Scenario modeling</td><td>Actors, use case, exceptions, activity and swimlane diagrams</td></tr>
+<tr><td>Data modeling</td><td>Data object, attribute, relationship, cardinality, modality, ERD</td></tr>
+<tr><td>Flow modeling</td><td>DFD levels, balancing</td></tr>
+<tr><td>Web and mobile</td><td>Content, interaction, functional, navigation, configuration models</td></tr>
+</table>
+
+<say>Ask each row of the class to explain one line of the table.</say>
+</slide>

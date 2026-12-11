@@ -1,0 +1,556 @@
+=== Software Engineering and its Layers | Describe both case studies; Explain why they need engineering; Apply the four layers
+## Meet the two case studies
+= These two problem statements are used after every module.
+R: **Recruitment procedure for the software industry.** The technical management team states its requirement. HR advertises in newspapers, journals, weeklies and websites. Job seekers apply by post or e-mail. Skills and experience are reviewed and short-listed candidates are called for a written test, technical interview and HR interview. Selected names are displayed, and HR explains salary, working hours, terms and conditions and retirement benefits.
+A: **Online auction sales.** Sellers prepare a list of items and place it on a website. A new user registers; purchasers log in, choose items and keep bidding. Every bid is updated in the database. The highest bidder before the auction closes becomes the owner. A buyer who does not want to bid can pay the fixed cut-off price. The website sends a confirmation, and the buyer returns to the main menu.
+? Who are the people in each case study? List them.
+! Recruitment: technical managers, HR, job seekers, interviewers. Auction: sellers, purchasers, the website owner.
+## What is software?
+@tree Software
+= Software is programs, the data they work on, and the documents that describe them.
+R- **Programs:** application form, resume screening, interview scheduling, offer letter generation
+R- **Data:** vacancies, candidates, test marks, interview results
+R- **Documents:** user guide for HR, screening rules, database design
+A- **Programs:** registration, item listing, bidding, closing the auction, payment
+A- **Data:** users, items, bids, purchases
+A- **Documents:** help pages for sellers and buyers, auction rules, design models
+? If the code is delivered with no document, what problem will HR face next year?
+! HR cannot learn the screening rules or maintain the system safely: nobody knows why the program behaves as it does.
+## What is software engineering?
+@tree Software engineering
+= A systematic, disciplined and quantifiable approach to developing, operating and maintaining software.
+R- **Systematic:** collect HR's needs, design, build, test, then deploy
+R- **Disciplined:** every change to the screening rules is recorded and reviewed
+R- **Quantifiable:** measure days taken to fill a vacancy and number of defects found
+A- **Systematic:** model the bidding rules before writing code
+A- **Disciplined:** no change to the payment module goes live without a review and test
+A- **Quantifiable:** measure response time for a bid and defects per release
+? Give one more thing you could measure in each system.
+! Recruitment: time from application to offer. Auction: number of failed bids per day.
+## Why do we need software engineering?
+= Many stakeholders, growing complexity, heavy reliance and long life mean software should be engineered.
+R- **Stakeholders:** technical management, HR, interviewers, job seekers want different things
+R- **Reliance:** if applications are lost, a good candidate is never called
+R- **Long life:** the system is used for every recruitment drive, with new rules each time
+A- **Complexity:** many buyers may bid on one item in the last few seconds
+A- **Reliance:** a wrong "highest bidder" means money disputes and lost trust
+A- **Long life:** new payment methods and item categories will be added later
+? Which failure is worse: a late interview mail or a wrong auction winner? Why?
+! Usually the wrong auction winner: money and trust are lost and it is hard to undo. A late mail can be sent again, though it may still cost a good candidate.
+## Software engineering is a layered technology
+@steps
+= Quality focus at the bottom, then process, methods and tools.
+R- **Quality focus:** no eligible candidate is rejected by mistake
+R- **Process:** communication, planning, modeling, construction, deployment
+R- **Methods:** use cases for "apply for job", database design, test cases
+R- **Tools:** diagram tool, code editor, version control, testing tool
+A- **Quality focus:** every bid is recorded correctly and fairly
+A- **Process:** the same five activities, repeated for each release
+A- **Methods:** state model of an auction (open, closed, sold), test cases for bid limits
+A- **Tools:** modeling tool, version control, load-testing tool
+? A team buys a costly testing tool but has no commitment to quality. What happens to the auction site?
+! The tool finds problems, but nobody insists they are fixed. Faulty bidding still goes live.
+## The four layers in detail
+= Each layer answers one question: why, what and when, how, and with what.
+R- **Why:** fair and correct selection
+R- **What and when:** screening module ready before the advertisement is published
+R- **How:** write the short-listing rule as a decision table
+R- **With what:** database and e-mail service
+A- **Why:** trust of buyers and sellers
+A- **What and when:** bidding tested before the first public auction
+A- **How:** design how two bids arriving together are handled
+A- **With what:** web framework, database, payment gateway
+? Which layer would you fix first if buyers say "my bid disappeared"?
+! Start at the quality focus (agree that no bid may be lost), then check the process and method for saving bids, then the tools.
+
+=== The Software Process and Generic Process Model | Apply the five framework activities; Apply umbrella activities; Choose a process flow and task set
+## What is the software process?
+@tree Software process
+= A framework of activities, actions and tasks needed to build high-quality software.
+R- **Activity:** modeling
+R- **Action:** requirements analysis of the selection procedure
+R- **Task:** draw the use case "shortlist candidate"
+A- **Activity:** construction
+A- **Action:** coding and testing the bidding component
+A- **Task:** write a test for a bid lower than the current highest bid
+? Give one activity, action and task for "send confirmation".
+! Activity: construction. Action: build the confirmation feature. Task: write the e-mail message template.
+## The five generic framework activities
+@steps
+= Communication, planning, modeling, construction and deployment apply to every project.
+R- **Communication:** meet HR and the technical managers
+R- **Planning:** schedule it to be ready before the recruitment drive
+R- **Modeling:** use cases, candidate and vacancy data, screen designs
+R- **Construction:** code the modules and test them
+R- **Deployment:** HR uses it for one vacancy and gives feedback
+A- **Communication:** talk to sellers, buyers and the site owner
+A- **Planning:** list risks such as heavy load in the last minute
+A- **Modeling:** auction states, database of items and bids
+A- **Construction:** code registration, listing, bidding, payment
+A- **Deployment:** release to a small group of users first
+? In which activity do we discover that candidates also apply by post?
+! Communication, when we talk to HR and learn how applications arrive.
+## Umbrella activities
+@tree Umbrella activities
+= Activities that run across the whole project to manage progress, quality, change and risk.
+R- **Risk management:** candidates' personal data may leak
+R- **Configuration management:** HR changes the eligibility rule after design
+R- **Technical review:** review the screening logic before coding
+R- **Measurement:** number of applications processed per hour
+A- **Risk management:** two buyers both told they won
+A- **Quality assurance:** check that auctions close exactly at the closing time
+A- **Project tracking:** is bidding finished by the planned date?
+A- **Reusability:** reuse the login and registration component
+? Which umbrella activity handles "the seller now wants a reserve price"?
+! Configuration (change) management.
+## The process framework
+@steps
+= Each framework activity holds actions, and each action holds a task set with work products, quality points and milestones.
+R- **Action:** design the application module
+R- **Work product:** application form design
+R- **Quality point:** HR reviews the fields
+R- **Milestone:** form approved
+A- **Action:** design the bidding module
+A- **Work product:** bid sequence design
+A- **Quality point:** review the rule for equal bids
+A- **Milestone:** design signed off
+? Name the work product of the testing action in each case.
+! Test cases and a test report.
+## Process flow
+= Activities can flow in a linear, iterative, evolutionary or parallel way.
+R- **Linear** suits it if HR's procedure is fixed and well known
+R- **Parallel:** one member builds the application form while another builds the interview scheduler
+A- **Iterative:** redesign the bidding screen until users find it easy
+A- **Evolutionary:** release simple bidding first, add fixed-price purchase and messages later
+? Which flow would you choose for the auction, and why?
+! Evolutionary: users' needs become clear only after they try each version. Another choice is fine with good reasons.
+## Identifying a task set
+= The task set is chosen to match the size and complexity of the project.
+R: A small company hiring a few people (**light task set**):
+R- Meet the HR officer
+R- List the features
+R- Prioritise them and note doubts
+A: A public auction site with many users (**detailed task set**):
+A- Interview sellers, buyers and administrators separately
+A- Hold facilitated specification meetings
+A- Write user scenarios and refine them
+A- Prioritise, plan increments and note constraints such as payment rules
+? When would the recruitment system need the detailed task set?
+! When a large company hires many people for many roles, with several departments and strict rules.
+## Process patterns
+= A process pattern records a process problem, its context and a proven solution.
+R- **Problem:** HR cannot say clearly how candidates are short-listed
+R- **Context:** communication has started
+R- **Solution:** pattern RequirementsGathering: walk through last year's applications together
+A- **Problem:** the customer cannot picture the bidding screen
+A- **Context:** requirements are unclear
+A- **Solution:** pattern Prototyping: show a rough screen and collect comments
+? Write the pattern name for each of these solutions.
+! RequirementsGathering for recruitment; Prototyping for the auction.
+## Class activity and check
+= Students apply the process to a new feature.
+R: New feature: **candidates check application status online.** Plan it using the five framework activities.
+A: New feature: **an e-mail alert when someone outbids you.** Plan it using the five framework activities.
+? Name two umbrella activities each new feature needs.
+! Quality assurance and configuration management (risk management is also correct).
+
+=== Software Engineering Practice and Software Myths | Solve both problems in four steps; Apply the seven principles; Answer software myths with examples
+## The essence of practice
+@steps
+= Understand the problem, plan a solution, carry out the plan, examine the result.
+R- **Understand:** who can apply, and what makes a candidate eligible?
+R- **Plan:** modules for advertisement, application, screening, interview, selection
+R- **Carry out:** code each module as designed
+R- **Examine:** does a candidate with exactly the minimum experience get short-listed?
+A- **Understand:** who wins when bidding closes?
+A- **Plan:** modules for users, items, bids, payment, confirmation
+A- **Carry out:** code each module
+A- **Examine:** try a bid one second after closing time
+? Which step do students usually skip?
+! Understanding the problem: many jump straight to coding.
+## Questions to ask at each step
+= Good questions expose unknowns before they become defects.
+R- Can the problem be split? Yes: collecting, screening, interviewing, offering
+R- What is unknown? Are postal applications typed into the system by HR?
+R- Is every part testable? Short-listing rules must give a clear yes or no
+A- Have we seen a similar problem? Shopping sites already do registration and payment
+A- What is unknown? What if two bids are equal?
+A- Is the code traceable to the design? Every auction rule must point to a component
+? Write one more "unknown" for each case. These are not stated in the problem.
+! Recruitment: may one candidate apply for two posts? Auction: what if the winner does not pay?
+## Hooker's seven general principles
+@tree Principles applied
+= Value, KISS, vision, others consume, open to the future, plan for reuse, think.
+R- **Value:** save HR time in screening
+R- **KISS:** one simple application form
+R- **Others consume:** a new HR employee must understand the screens
+R- **Future:** allow a new interview round to be added
+A- **Vision:** it is a fair auction site, not a general shop
+A- **Reuse:** login, payment and message components
+A- **Future:** do not fix the number of item categories in the code
+A- **Think:** decide the closing-time rule before coding it
+? Which principle is broken if the code assumes there are always exactly three interview rounds?
+! Principle 5, be open to the future.
+## How a project starts: SafeHome
+= A project starts from a business need that someone champions.
+R- **Need:** HR spends days sorting applications by hand
+R- **Champion:** the HR manager, with the technical managers
+R- **Meeting question:** how many applications come for one advertisement?
+A- **Need:** sellers want to reach buyers and get the best price
+A- **Champion:** the company that owns the auction website
+A- **Meeting question:** how will the site earn money? (not stated in the problem)
+? Write a two-line business need for each system.
+! Recruitment: HR wants to screen applications quickly and fairly. Auction: sellers want more buyers and a better price.
+## Software myths: management
+= Managers often believe things that sound reasonable but are false.
+R: **Myth:** "We have a book of standards, so the team has all it needs."
+R: **Reality here:** the standard says nothing about protecting candidates' personal data, and nobody has read it recently.
+R: **Myth:** "The drive is next week and we are late. Add more programmers."
+R: **Reality here:** the two developers must stop to teach the new people the screening rules, so the system gets even later. Better: deliver application collection and short-listing first.
+A: **Myth:** "We outsourced the auction site, so we can relax."
+A: **Reality here:** if the company does not state the closing-time rule and review progress, the vendor guesses. On launch day the wrong bidder wins and the company's name suffers, not only the vendor's.
+? If 2 developers become 8, how many communication lines are there?
+! 2 people have 1 line; 8 people have 28 lines, using n(n−1)/2.
+## Software myths: customer
+= Customers often believe that vague goals are enough and that change is always easy.
+R: **Myth:** "Just make a recruitment system. We will tell details later."
+R: **Reality here:** "short-list good candidates" is ambiguous. Good by marks, skills or experience? Each answer needs different data and code.
+A: **Myth:** "Software is flexible, so change is easy."
+A: **Reality here:** asking for fixed cut-off price purchase **at requirements time** costs a few lines in the document. Asking **after launch** changes the database, bidding logic, payment and screens, and live auctions are affected.
+? Is "add a field for LinkedIn address" as costly as "allow bids in several currencies"? Why?
+! No. A new field changes little. Several currencies change prices, bid comparison, payment and records.
+## Software myths: practitioner
+= Developers often believe the job ends when the program runs, and that documents only slow them down.
+R: **Myth:** "The program works, so our job is done."
+R: **Reality here:** next drive HR wants a new test round, a new salary structure and bug fixes. Most effort comes after first delivery.
+R: **Myth:** "Until it runs, I cannot check quality."
+R: **Reality here:** a review of the screening rule finds "experience > 2" where HR meant "2 or more", before any code runs.
+A: **Myth:** "The only deliverable is the working website."
+A: **Reality here:** without the design of bid handling, a new developer cannot safely repair a bidding fault.
+A: **Myth:** "Documents slow us down."
+A: **Reality here:** one page of auction rules prevents days of rework.
+? Think of one myth you believed before today. Which case shows it is false?
+! Any honest myth is right if the student links it to a case and states the reality.
+
+=== Waterfall, V-model and Incremental Models | Place both cases in the waterfall and V-model; Plan increments; Choose a model with reasons
+## Prescriptive process models
+= They prescribe an ordered set of activities to bring structure to the work.
+R- The recruitment procedure is already an ordered sequence, so a structured model fits well
+A- Auction users' wishes change often, so a rigid order is risky
+? Which case has the more stable requirements?
+! Recruitment: the procedure is already defined and ordered.
+## The waterfall model (classic life cycle)
+@steps
+= A sequential model: communication, planning, modeling, construction, deployment.
+R- Collect HR's procedure completely
+R- Estimate and schedule
+R- Design database and screens
+R- Code and test
+R- Install in the HR department and support it
+A- The same order would mean buyers see nothing until the whole site is finished
+? What must be true about HR's requirements for waterfall to work?
+! They are understood well at the start and will change very little.
+## Waterfall: the book's diagram
+= Each activity's output is the input of the next.
+R: Interview notes → project schedule → ER diagram and screen design → tested program → installed system.
+A: Seller and buyer needs → schedule → bidding design → tested website → hosted site.
+? Where does "work product" appear in each chain?
+! Each item in the chain is a work product, passed to the next activity.
+## Waterfall: when it fails
+= Real projects rarely flow in a straight line, requirements are not all known early, and working software appears late.
+R- HR adds an online coding round after design is finished
+R- HR first sees the screens just before the drive
+A- Buyers dislike the bidding screen only after months of work
+A- Developers of payment wait for the bidding team (a **blocking state**)
+? Which failure would hurt the auction company most?
+! Late discovery that buyers dislike bidding: the whole product depends on it.
+## The V-model
+@steps
+= Each development step on the left has a matching level of testing on the right.
+R- **Requirements ↔ acceptance test:** HR runs a full recruitment from advertisement to offer
+R- **Architecture ↔ system test:** whole system with e-mail and database
+R- **Component design ↔ integration test:** screening passes names to the interview scheduler
+R- **Code ↔ unit test:** the eligibility function
+A- **Requirements ↔ acceptance test:** highest bidder before closing owns the item
+A- **Architecture ↔ system test:** many users bidding together
+A- **Component design ↔ integration test:** bidding with payment
+A- **Code ↔ unit test:** the "is this bid higher?" function
+? Write one acceptance test for fixed-price purchase.
+! Pay the cut-off price for an open item: the buyer becomes owner, gets a confirmation, and the auction for it closes (closing it is an assumption to confirm).
+## Incremental process model
+@steps
+= The software is delivered in a series of increments; the first is the core product.
+R- **Increment 1:** vacancy posting and online application
+R- **Increment 2:** screening and short-listing
+R- **Increment 3:** test and interview scheduling, results
+R- **Increment 4:** offer details and reports
+A- **Increment 1:** registration, login, item listing
+A- **Increment 2:** bidding and closing
+A- **Increment 3:** fixed-price purchase and confirmation
+A- **Increment 4:** messages and reports
+? Which increment is the core product in each case?
+! Recruitment: vacancy posting and application. Auction: registration, login and listing (bidding follows at once).
+## Incremental example: a word processor
+= Like a word processor that gains features release by release.
+R: Release 1 lets candidates apply; later releases add screening and interviews, using HR's feedback each time.
+A: Release 1 shows items; later releases add bidding and payment, using buyers' feedback each time.
+? Why is payment not in the first release?
+! Nothing can be paid for until items can be listed and won.
+
+=== Evolutionary and Concurrent Models | Use prototyping; Walk through the spiral; Show activity states
+## Prototyping
+= Build a quick model when the objectives are clear only in general, then refine it with feedback.
+R- Prototype: the HR dashboard showing short-listed candidates
+R- HR says "also show years of experience", and the prototype is revised
+A- Prototype: the bidding page with price, time left and bid button
+A- Buyers say "show me if I am the highest bidder"
+? Which screen would you prototype first, and who should try it?
+! The bidding page, tried by real purchasers (or the HR dashboard, tried by HR).
+## Prototyping: benefits and dangers
+= Users see the system early, but a rough version may be mistaken for the product.
+R- **Benefit:** HR discovers a missing "reject with reason" step
+R- **Danger:** HR says "this works, use it for this drive", though candidate data is not protected
+A- **Benefit:** the confusing bid button is found early
+A- **Danger:** a prototype that handles one user is put online and fails with many bidders
+? What will you tell the customer before showing a prototype?
+! This is only a model to learn what you need. It is not ready for real use.
+## The spiral model (Boehm)
+@steps
+= An evolutionary, risk-driven model; each loop plans, analyses risk, builds and evaluates.
+R- **Loop 1:** concept. Risk: applications by post cannot be tracked
+R- **Loop 2:** prototype. Risk: wrong short-listing
+R- **Loop 3:** full product. Risk: data leak
+A- **Loop 1:** concept. Risk: will sellers use it?
+A- **Loop 2:** prototype. Risk: equal or last-second bids
+A- **Loop 3:** full product. Risk: heavy load and payment fraud
+? Which case benefits more from risk analysis?
+! The auction: it has money, timing and load risks.
+## Spiral: across the whole life of software
+= The spiral continues after delivery, for enhancement projects, until retirement.
+R: Later loops add video interviews and campus recruitment.
+A: Later loops add a mobile app and automatic bidding.
+? When would each system be retired?
+! When it is replaced or no longer needed, for example when the company moves to a new platform.
+## Concurrent model
+= All activities exist at the same time, each in some state; events move them between states.
+R- Modeling of screening is **under revision** because HR changed the rule
+R- Construction of the application form is **under development**
+R- Deployment is still **inactive**
+A- Requirements for bidding are **baselined**
+A- Design of payment is **awaiting changes** from the payment company
+A- Testing of registration is **done**
+? What event moves a baselined activity back to "awaiting changes"?
+! A change request from the customer.
+## A word of caution on evolutionary models
+= The number of cycles is uncertain, and speed may reduce quality.
+R- HR may keep asking for "one more report"; fix the number of releases before the drive
+A- Releasing features too fast may leave the bidding logic untested
+? How would you stop the project from looping for ever?
+! Fix the release dates, agree what each release contains, and put new wishes in the next one.
+
+=== Specialized Process Models and the Unified Process | Reuse components; Spot crosscutting concerns; Walk through the UP phases
+## Component-based development
+@tree Application
+= Build the application from ready-made components.
+R- E-mail service, resume upload, calendar for interviews, online test tool
+A- Login, payment gateway, image upload, search, notification service
+? What must you test after plugging in a payment gateway?
+! Successful and failed payments, correct amount, no double charge, and the security of the connection.
+## Formal methods and aspect-oriented development
+@tree Specialised methods
+= Formal methods specify software mathematically; aspects handle concerns that cut across many parts.
+R- **Formal rule:** shortlisted(c) means experience(c) ≥ minimum AND all required skills are in skills(c)
+R- **Aspects:** security of personal data, activity logging
+A- **Formal rule:** winner(item) = the bidder with the highest bid made before closing time
+A- **Aspects:** security, logging of every bid, handling simultaneous bids
+? Which parts of each system need the security aspect?
+! Recruitment: application, results, offer details. Auction: login, bidding, payment.
+## The Unified Process (UP)
+@tree Unified Process
+= Use-case driven, architecture-centric, iterative and incremental, using UML.
+R- **Use cases:** apply for job, shortlist, schedule interview, publish result
+R- **Architecture:** web pages, business rules, database
+A- **Use cases:** register, list item, place bid, buy at fixed price
+A- **Architecture:** designed so many bids can be handled together
+? Who is the actor of each use case?
+! Apply: job seeker. Shortlist, schedule and publish: HR. Register: any user. List: seller. Bid and buy: purchaser.
+## Phases of the Unified Process
+= Inception, elaboration, construction, transition and production.
+R: Inception: is it worth building? → Elaboration: use cases and architecture → Construction: modules → Transition: HR tries it → Production: used in every drive.
+A: Inception: business idea → Elaboration: bidding design → Construction: modules → Transition: beta users → Production: live auctions, monitored.
+? In which phase would beta bidders be invited?
+! Transition.
+## What happens in each phase
+@steps
+= Each phase ends with a definite result.
+R- **Inception:** rough use cases and plan
+R- **Elaboration:** executable architecture: one application saved and read back
+R- **Construction:** tested screening module
+R- **Transition:** HR manual and training
+R- **Production:** defect reports from HR
+A- **Inception:** list of main use cases and risks
+A- **Elaboration:** one bid travelling from screen to database
+A- **Construction:** tested bidding and payment
+A- **Transition:** beta auction
+A- **Production:** monitoring and change requests
+? Why is the elaboration result not thrown away?
+! It is the real foundation that construction builds on, not a prototype.
+
+=== Agility and Extreme Programming | Respond to change; Write user stories; Apply XP practices
+## What is agility?
+= The ability to respond appropriately to change, with the customer close to the team.
+R: HR decides mid-project to add an aptitude round. An agile team adds it to the next increment.
+A: Buyers ask for outbid alerts. The team discusses it with the site owner and plans it at once.
+? Is agility the same as having no plan?
+! No. Agile teams plan, and re-plan often.
+## Agility and the cost of change
+= Cost of change rises as a project advances; an agile process tries to flatten that curve.
+R- Small releases mean a changed eligibility rule affects little code
+A- Automated tests make it safer to change the bidding rule late
+? Which practice lowers the cost of change most in each case?
+! Recruitment: small increments. Auction: automated tests with continuous integration.
+## What is an agile process?
+= One that handles unpredictable requirements by delivering in increments with customer feedback.
+R- Unpredictable: which skills will be in demand next drive
+A- Unpredictable: how users will behave in the final minutes of an auction
+? Give one more unpredictable requirement for each.
+! Recruitment: how many will apply. Auction: which payment methods users will want.
+## The 12 agility principles
+= Early delivery, welcome change, work together, simplicity, reflect and adjust, and more.
+R- **Deliver often:** application form in the first two weeks
+R- **Work daily with business people:** an HR officer sits with the team
+R- **Face to face:** discuss the short-listing rule, do not only mail it
+A- **Working software measures progress:** a bid that really gets saved
+A- **Simplicity:** no automatic bidding until someone needs it
+A- **Reflect:** after each trial auction, improve the way of working
+? Match any other principle to each case.
+! Example: sustainable pace, so no night work before the drive. Welcome change, so accept new bidding rules.
+## Extreme Programming (XP)
+@steps
+= Planning, design, coding and testing in a loop, releasing small increments.
+R: First loop: apply for a job. Next loop: short-list. Each loop ends with a release HR can try.
+A: First loop: list an item. Next loop: place a bid. Project velocity guides the next plan.
+? What is project velocity if 6 stories are finished in a release?
+! 6 stories per release.
+## XP planning: user stories
+= The customer writes short stories and gives them priority; the team estimates the cost.
+R- As a job seeker, I want to upload my resume so that HR can review my skills.
+R- As an HR officer, I want to filter by experience so that I short-list quickly.
+R- As a candidate, I want to see the offer terms so that I can decide.
+A- As a seller, I want to list an item with a photo so that buyers can see it.
+A- As a purchaser, I want to place a bid so that I can win the item.
+A- As a purchaser, I want to pay the cut-off price so that I own it at once.
+? Rank the three stories of each case by value.
+! One good order: upload, filter, view offer. Auction: list item, place bid, buy at cut-off.
+## XP design, coding and testing
+= Simple design, tests written first, pair programming, continuous integration and customer acceptance tests.
+R- **Test first:** minimum is 2 years; test 1 (reject), 2 (accept), 3 (accept)
+R- **CRC card:** Candidate, knows skills, works with Vacancy
+R- **Acceptance test:** HR short-lists from ten sample resumes
+A- **Test first:** current bid 500; test 499 (reject), 500 (reject), 501 (accept)
+A- **Spike solution:** try how to handle two bids at the same instant
+A- **Acceptance test:** the highest bidder receives the confirmation
+? Why is the equal bid of 500 rejected here? Is that stated in the problem?
+! The rule that a bid must be higher is our assumption. The problem statement says only that the highest bidder wins.
+
+=== Scrum, Lean, DSDM, Agile Modeling and AUP | Run a sprint; Remove waste; Compare agile methods
+## Scrum
+@tree Scrum
+= Work is taken from a product backlog into short sprints, with a daily meeting and a demonstration.
+R- **Product backlog:** advertise, apply, screen, schedule, offer
+R- **Sprint 1:** advertise and apply
+A- **Product backlog:** register, list, bid, buy now, confirm, message
+A- **Sprint 1:** register and list items
+? Who decides the order of the backlog?
+! The product owner, with the customer's priorities.
+## Scrum patterns
+= Backlog, sprint, daily Scrum meeting and demo.
+R: Daily meeting: "I finished resume upload. Obstacle: HR has not sent the skill list. Next: validation."
+A: Daily meeting: "I finished bid saving. Obstacle: no payment test account. Next: closing the auction."
+? Act out this meeting with three students.
+! Each student says what was done, the obstacle, and what is next. Keep it under three minutes.
+## Lean Software Development
+= Eliminate waste and deliver value fast.
+R- **Waste removed:** typing the same candidate details again at each round
+R- **Delay removed:** waiting for mail approval of the short list
+A- **Extra feature avoided:** live video before basic bidding works
+A- **Defect waste avoided:** testing bids as they are coded
+? Find "handoff" waste in the recruitment procedure.
+! Passing the short list on paper from HR to the technical team and waiting for it to come back.
+## Dynamic Systems Development Method (DSDM)
+= Deliver the most useful part under a tight time limit using incremental prototypes.
+R: The drive starts soon: deliver apply and short-list first; reports can follow.
+A: Launch with listing, bidding and confirmation first; messages can follow.
+? What belongs to the "useful 80 percent" in each case?
+! Recruitment: apply and short-list. Auction: list, bid, declare the winner.
+## Agile Modeling (AM)
+= Model with a purpose, just well enough, and keep only models of lasting value.
+R- Keep: use case diagram and candidate data model
+R- Discard: whiteboard sketch of one screen after it is built
+A- Keep: auction state diagram and database design
+A- Discard: rough sketch of the home page
+? What is the purpose of the auction state diagram?
+! To agree how an auction moves from open to closed to sold before coding it.
+## Agile Unified Process (AUP)
+= Serial in the large phases, iterative within each phase.
+R: In construction: model screening, implement it, test it, deploy to HR, then repeat for interviews.
+A: In construction: model bidding, implement, test, deploy to beta users, then repeat for payment.
+? Which part is "serial in the large"?
+! The four phases: inception, elaboration, construction, transition.
+## Compare the agile methods
+= Each method stresses something different.
+R- **XP:** tests for eligibility rules
+R- **Scrum:** sprints aimed at the drive date
+R- **DSDM:** deadline is fixed
+A- **XP:** safe changes to bidding code
+A- **Scrum:** backlog changes with user feedback
+A- **Lean:** build only what bidders use
+? Pick one method for each case and give two reasons.
+! Example: Scrum for recruitment (fixed date, clear backlog); XP for auction (frequent change, heavy testing).
+
+=== Cleanroom Strategy and Module Revision | Apply box structures; Choose process models; Revise the module
+## The cleanroom strategy
+= Build correctness in during development instead of removing errors later.
+R: Verify the short-listing logic on paper before coding, so no eligible candidate is lost.
+A: Verify the winner-selection logic before coding, so money disputes never happen.
+? Which part of each system most needs to be correct the first time?
+! Recruitment: eligibility check. Auction: declaring the winner.
+## Cleanroom process model
+= Plan increments, specify with boxes, design, verify correctness, code, then test statistically by usage and certify.
+R- Increment: screening
+R- Usage testing: most applications arrive by e-mail or web, so test those paths most
+A- Increment: bidding
+A- Usage testing: browsing is far more frequent than buying at the fixed price, so test in that proportion
+? Why is usage-based testing different from testing every line equally?
+! Test effort follows how often users really do each thing, so the failures they are likely to meet are found first.
+## Box structure specification
+@steps
+= Black box shows behaviour, state box adds stored data, clear box shows the procedure.
+R- **Black box:** application in → "short-listed" or "rejected" out
+R- **State box:** vacancy criteria and count of short-listed candidates are remembered
+R- **Clear box:** check experience, then skills, then record the result
+A- **Black box:** bid in → "accepted" or "rejected" out
+A- **State box:** current highest bid, bidder and closing time are remembered
+A- **Clear box:** if time is before closing and bid is higher, save it; else reject
+? Draw the three boxes for "buy at cut-off price".
+! Black: payment in, ownership out. State: item status and cut-off price. Clear: if the item is open and the amount equals the price, record the sale.
+## Box structure refinement
+= Boxes are split into smaller boxes, each complete enough to be refined on its own.
+R: "Select candidate" → screen resume, written test, technical interview, HR interview.
+A: "Run auction" → open auction, accept bids, close auction, declare owner, confirm.
+? Can one team refine "written test" without knowing how "HR interview" is built?
+! Yes, if each box has a clear input, output and state: this is referential transparency.
+## Revision: compare the process models
+= Choose by how stable the requirements are, how risky the project is and how soon it is needed.
+R- **Waterfall:** possible, since the procedure is well defined
+R- **Incremental:** good, as it gives early use
+A- **Incremental or agile:** good, as users' wishes change
+A- **Spiral:** good if the money and load risks are high
+? Why is plain waterfall a weak choice for the auction?
+! Requirements will change, and users would see nothing until the end.
+## Which model would you choose?
+= There is no single right answer; the reasons carry the marks.
+R: **Suggested: incremental.** The steps are known and ordered, and application collection is useful by itself.
+A: **Suggested: Scrum with XP practices** (or spiral). Requirements will change, and bidding needs constant testing.
+? Argue for a different model for one of the two cases.
+! Any model is acceptable if the reasons match the project's stability, risk and deadline.

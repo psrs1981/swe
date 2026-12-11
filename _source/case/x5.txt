@@ -1,0 +1,175 @@
+## Reactive versus proactive
+C: A reactive team waits for a problem and then fights it. A proactive team thinks ahead, lists what might go wrong and prepares. Proactive handling nearly always costs less.
+R: Reactive: the only HR trainer falls ill a week before the drive and the team scrambles. Proactive: a second trainer is prepared in advance.
+A: Reactive: the payment gateway goes down during a big auction and the team hears about it from angry buyers. Proactive: a backup gateway and monitoring are arranged before launch.
+
+## What is a software risk? Categories
+C: A risk has two parts: uncertainty (it may or may not happen) and loss (it hurts if it does). Project risks threaten the schedule and budget, technical risks threaten quality, and business risks threaten the market value of the product.
+R: Untrained HR staff is a project risk. An unreliable e-mail service is a technical risk. Companies preferring a cheaper job portal is a business risk.
+A: A team too small for the deadline is a project risk. A site that cannot handle last-minute bids is a technical risk. Buyers preferring a competing auction site is a business risk.
+
+## Seven principles of risk management (SEI)
+C: The SEI principles are: maintain a global perspective, take a forward-looking view, encourage open communication, integrate risk management, emphasise a continuous process, develop a shared product vision and encourage teamwork.
+R: HR tells the team early about process changes (open communication), and managers and HR agree on the aim (shared vision).
+A: Testers report load problems early (open communication), and the owner, sellers and developers agree on what "fair" bidding means (shared vision).
+
+## The risk item checklist
+C: A checklist reminds us of the sources of risk: size of the project, business impact, customer, process, technology, tools and staff.
+R: A small project with managers who may change their mind and HR staff new to computers.
+A: A medium project, real-time bidding with many users, and money at stake, so failures are costly.
+
+## Is the project at serious risk? Eleven questions
+C: Eleven questions, such as whether top management is committed and whether users are involved, give a quick check. Each "no" raises the risk.
+R: Have managers and HR formally committed? Do end users want the system?
+A: Is the owner committed to the site? Are sellers and buyers involved in the requirements?
+
+## Impact assessment table
+C: Each risk is rated by its effect on performance, support, cost and schedule, as catastrophic, critical, marginal or negligible.
+R: The trainer being unavailable is marginal for cost and schedule.
+A: A payment failure at peak is critical for performance and cost, so it is more serious.
+
+## Four projection steps
+C: Projection has four steps: estimate how likely the risk is, describe the consequences, estimate the impact and note how accurate the estimate is.
+R: The trainer being unavailable is 40 percent likely and delays training.
+A: A gateway failure at peak is 30 percent likely, so buyers cannot pay and trust is lost.
+
+## The risk table
+C: A risk table lists each risk with its category, probability and impact. It is sorted by probability and impact so that the top risks are handled first.
+R: Trainer unavailable (project, 40 percent, impact 2). E-mail unreliable (technical, 30 percent, impact 3).
+A: Gateway fails (technical, 30 percent, impact 1, catastrophic). Team too small (staff, 50 percent, impact 2).
+
+## Risk and management concern
+C: A cut-off line separates the risks we manage from those we ignore. A rare risk with a catastrophic impact can still be above the line.
+R: The trainer problem is above the line; the colour of the login page is below it.
+A: The gateway failure is above the line; the slow loading of a decorative image is below it.
+
+## Risk exposure: the book's worked example
+C: Risk exposure RE = P × C, where P is the probability and C the cost if the risk occurs. It puts risks in a common unit, money, so that they can be ranked.
+R: Trainer unavailable: 0.40 × Rs 50,000 = Rs 20,000.
+A: Gateway fails at peak: 0.30 × Rs 200,000 = Rs 60,000, so the auction risk is greater.
+
+## Risk refinement (CTC format)
+C: Refine a risk into the form "given that [condition], there is concern that [transition], which will cause [consequence]". This turns a vague worry into specific causes.
+R: Given that only one trainer is available, there is concern that the trainer may fall ill, which will delay the drive.
+A: Given that only one gateway is used, there is concern that it may fail at peak, which will stop buyers from paying.
+
+## Mitigation, monitoring and management
+C: Mitigation lowers the chance of the risk. Monitoring watches for signs that it is about to happen. Management is the contingency plan if it does happen.
+R: Mitigation: train a second person. Monitoring: check availability weekly. Management: use the second person.
+A: Mitigation: arrange a backup gateway. Monitoring: watch gateway response time. Management: switch to the backup if the first fails.
+
+## Cost of RMMM and the 80-20 rule
+C: Managing risk costs effort, so we focus on the vital few. About 80 percent of the overall risk is due to about 20 percent of the risks.
+R: Focus on the trainer and the e-mail service.
+A: Focus on gateway failure and last-minute load.
+
+## The RMMM plan and risk information sheet
+C: The RMMM plan collects the work for each important risk. A risk information sheet records its probability, impact and the three RMMM steps.
+R: R1: trainer unavailable, 40 percent, marginal, mitigation: second trainer.
+A: A1: gateway failure, 30 percent, catastrophic, mitigation: backup gateway.
+
+## Garvin's eight quality dimensions
+C: Garvin sees quality from eight sides: performance, features, reliability, conformance, durability, serviceability, aesthetics and perception.
+R: A result list that appears fast (performance), rules followed exactly (conformance), and a clean form (aesthetics).
+A: Bids shown within 2 seconds (performance), no lost bids (reliability) and a site buyers trust (perception).
+
+## McCall's quality factors
+C: McCall groups factors into product operation (how it runs), product revision (how easily it changes) and product transition (how easily it moves).
+R: Operation: correctness and usability. Revision: maintainability. Transition: portability to another server.
+A: Operation: correctness and integrity. Revision: flexibility for a new payment method. Transition: interoperability with the gateway.
+
+## ISO 9126 quality factors
+C: ISO 9126 lists six factors: functionality, reliability, usability, efficiency, maintainability and portability.
+R: Functionality is short-list, schedule, announce. Usability is easy to use for HR and job seekers.
+A: Reliability means bids are never lost. Efficiency means the site is fast under load.
+
+## The cost of fixing errors late
+C: An error costs far more to fix the later it is found. As a guide: about 1 unit in requirements, about 6 in design, about 10 in coding, about 15 in testing and 60 to 100 after release.
+R: A missing rule found in requirements costs 1 unit; found after release it costs 60 to 100 units.
+A: A wrong closing rule found in design costs about 6 units; found after release it costs 60 to 100 units and some trust.
+
+## Defect amplification model
+C: In defect amplification an error from one step is passed on, and in each later step it may be multiplied by other errors. Early errors therefore become many.
+R: A wrong screening rule in design appears in several modules of code.
+A: A wrong bid rule appears in several checks across the code.
+
+## Without reviews
+C: Without reviews there is no filter, so almost all errors from every step reach testing, where they are expensive to correct.
+R: A requirement error becomes a design error, a code error and many test failures.
+A: The same chain: a requirement error becomes a design error, a code error and many test failures.
+
+## With reviews
+C: With a review after each step, most errors are caught before they pass on, so far fewer reach testing.
+R: Review requirements, design and code; few errors reach testing.
+A: The same reviews keep the number of errors reaching testing small.
+
+## Effort with and without reviews, and the review model
+C: Reviews take effort early, but they save much more later. The total effort is usually lower with reviews.
+R: Example: 10 hours of review saves 40 hours of rework, which is 4 hours saved for each hour spent.
+A: Example: 15 hours of review saves 90 hours of rework, which is 6 hours saved for each hour spent.
+
+## FTR: objectives and the review meeting
+C: A formal technical review is a structured meeting of three to five people. It aims to find errors, check against standards and make the work uniform. The result is accept, accept with changes or reject.
+R: The analyst is the producer. An HR representative and a tester review the screening rules.
+A: The designer is the producer. A developer, a tester and a seller review the bidding design.
+
+## Review guidelines
+C: Review the product and not the person, set an agenda and keep to it, limit the debate, take notes and prepare in advance.
+R: Comment on the rule and not on the analyst.
+A: Comment on the design and not on the designer.
+
+## Elements of SQA
+C: Software quality assurance includes standards, reviews, testing, change control, measurement, record keeping and risk management.
+R: Standards for how the screening rules are documented, and reviews of every change to them.
+A: A coding standard for the bid module, and change control for every change to payment.
+
+## SQA tasks
+C: The SQA group prepares a plan, joins the process, reviews work products, audits, makes sure deviations are handled and reports.
+R: Review that screening test cases exist.
+A: Audit that every change to the payment module was approved.
+
+## SQA goals, attributes and metrics
+C: SQA sets goals such as quality of requirements, design and code, and of quality control itself. Each goal has an attribute and a metric.
+R: Goal: requirements quality; metric: ambiguity of the requirements.
+A: Goal: code quality; metric: defects per KLOC.
+
+## Statistical SQA
+C: Collect the causes of defects, find the vital few that cause most of them and fix those first.
+R: If 60 percent of defects come from unclear requirements, improve the requirements work.
+A: If 50 percent of defects come from timing mistakes in bidding, add timing tests and reviews.
+
+## Measuring reliability
+C: MTTF is the mean time to failure and MTTR is the mean time to repair. MTBF = MTTF + MTTR. Availability = MTTF / (MTTF + MTTR) × 100.
+R: MTTF 200 hours and MTTR 8 hours: MTBF = 208, availability = 200 / 208 = 96.2 percent.
+A: MTTF 400 hours and MTTR 2 hours: MTBF = 402, availability = 400 / 402 = 99.5 percent.
+
+## Software safety
+C: Safety analysis looks for hazards, conditions that could lead to harm to people, property or the environment, and finds ways to avoid them.
+R: The hazard is exposure of candidates' personal data.
+A: The hazard is loss of a buyer's money.
+
+## Software maintenance and supportability
+C: Software must be maintained: corrective (fix errors), adaptive (adapt to change), perfective (add features) and preventive (improve structure).
+R: Fix a wrong short-list rule (corrective); adapt to a new e-mail provider (adaptive).
+A: Add a bid alert (perfective); restructure the bid code for easier change (preventive).
+
+## Business process reengineering model
+C: Business process reengineering redesigns how the business works. The steps are business definition, process identification, evaluation, specification and design, prototyping, and refinement and instantiation.
+R: The old process of newspaper and post becomes online applications, automatic short-listing and e-mail updates.
+A: The physical auction becomes an online auction.
+
+## Software reengineering process model
+C: Reengineering takes an old system through inventory analysis, document restructuring, reverse engineering, code restructuring, data restructuring and forward engineering.
+R: List the old HR system and its files, then recover the screening rules from its code.
+A: List the old auction code and database, then rebuild it as a layered design.
+
+## Reverse engineering
+C: Reverse engineering analyses an existing program to recover its design and specification, when the documents are lost.
+R: Recover the screening rules from a ten-year-old program.
+A: Recover the bidding rules from an old script.
+
+## Restructuring and forward engineering
+C: Restructuring cleans up code and data without changing what it does. Forward engineering uses the recovered design to build a better system.
+R: Clean up the HR code and data, then rebuild with a web front end.
+A: Simplify the bid code and rename data fields, then rebuild as a layered web system.
+

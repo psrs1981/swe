@@ -1,0 +1,230 @@
+## Firmness, commodity and delight
+C: A good design is judged on three things. It must be firm, so that it does not fail; it must be useful, so that it does the job; and it should give delight, so that using it feels good. Firmness and commodity can be tested; delight is a matter of feeling.
+R: The recruitment design is firm if no application is lost and candidates cannot see each other's marks. It is useful if HR can do short-listing, scheduling and announcements in one place. It delights if a job seeker can see the status without phoning HR.
+A: The auction design is firm if no bid is lost or counted twice. It is useful if sellers and buyers can do everything in one place. It delights if a buyer is told at once that someone has outbid them.
+
+## From requirements model to design model
+C: Design does not start from nothing. Each part of the analysis model gives the input for one part of the design: the use cases and classes become components, the ERD becomes the data design, and the flow diagram becomes the architecture.
+R: The candidate, vacancy and interview classes become components. The ERD becomes the candidate and vacancy files. The data flow from receive to announce becomes the main modules.
+A: The bid, item and user classes become components. The ERD becomes the bid, item and user tables. The data flow from register to close becomes the main modules.
+
+## What happens without design
+C: Programmers who skip design often write something that works today and breaks tomorrow. The cost appears later as rework, hidden defects and a system that nobody dares to change.
+R: If the program was built for one vacancy type only, adding a new test round means rewriting large parts and HR must wait for weeks.
+A: If the bid check is repeated in three places, a bug fixed in one place stays in the others, and buyers will see inconsistent results.
+
+## Three goals of a good design (McGlaughlin)
+C: The design must implement every requirement, be readable by those who build and test the system, and give a complete picture of data, function and behaviour.
+R: The recruitment design covers every step from advertisement to announcement, can be followed by a new developer, and shows data, function and behaviour.
+A: The auction design covers bidding, payment and closing, lets testers see where the bid is checked, and shows data, function and behaviour.
+
+## Eight quality guidelines
+C: The guidelines say that a good design uses a sound architecture, is modular, keeps data, architecture, interfaces and components distinct, and has clean interfaces that reduce complexity.
+R: Screening, scheduling and announcement are separate modules with small interfaces, so changing the advertisement method does not touch screening.
+A: User, item and bid handling are separate modules, and the closing module only needs the item id, so each can change on its own.
+
+## FURPS quality attributes (Hewlett-Packard)
+C: FURPS is a checklist of five quality attributes: Functionality, Usability, Reliability, Performance and Supportability. Use it to turn "good quality" into something you can check.
+R: Functionality is short-list, schedule and announce. Usability is a short form. Reliability means no lost applications. Performance means fast result pages. Supportability means HR can change the rules.
+A: Functionality is list, bid, pay and close. Usability is three clicks to bid. Reliability means a bid survives a restart. Performance is bids shown within 2 seconds. Supportability is adding payment methods.
+
+## Assessing design quality: the technical review
+C: A technical review is a meeting where a small team examines the design to find errors before coding. Including a user and a tester finds problems developers miss.
+R: A developer, a tester and an HR representative ask whether every use case is covered and whether the screening rule can be changed.
+A: A developer, a tester and a seller ask whether two bids at the same instant are handled and what happens if payment fails.
+
+## Generic task set for design
+C: Design follows a standard set of tasks: examine the requirements, choose an architecture, design data, interfaces and components, and review the result.
+R: Choose receive-screen-schedule-announce as the architecture. Design the candidate, vacancy and interview records, the application form and the result page.
+A: Choose a layered architecture. Design user, item and bid records, the item page, the bid box and the confirmation.
+
+## Abstraction
+C: Abstraction means looking at the problem at one level and ignoring the detail below. We go from a high-level statement to lower levels in steps. It can be procedural (a named action) or data (a named kind of data).
+R: At the top, "select candidates". One level down: check skills, check experience, rank, display.
+A: At the top, "run the auction". One level down: accept bids, update the highest, close, notify.
+
+## Architecture and patterns
+C: The architecture is the overall structure of the system, and a pattern is a tested solution to a problem that keeps coming back. Both let us reuse the experience of others.
+R: The architecture has screens, rules and a candidate file. A workflow pattern handles step-by-step approval.
+A: The architecture has screens, rules and a bid database. An observer pattern tells all watching buyers when a bid changes.
+
+## Separation of concerns and modularity
+C: Separation of concerns means each part deals with one concern. Modularity divides the software into named parts that can be built, tested and changed separately.
+R: Application, screening and scheduling are three modules, each with one concern.
+A: Account, bidding and closing are three modules, each with one concern.
+
+## Information hiding
+C: A module should show only what others must use and hide how it works. Then the inside can change without breaking the outside.
+R: Other modules call shortlist(vacancy) and never see the scoring rule behind it.
+A: Other modules call placeBid(item, amount) and never see how bids are stored or compared.
+
+## Functional independence: cohesion and coupling
+C: Cohesion is how strongly the parts of one module belong together (aim high). Coupling is how much modules depend on each other (aim low). Together they decide whether a design is easy to change.
+R: A module that only schedules interviews is highly cohesive. It receives only the short-list, so coupling is low.
+A: A module that only picks the highest bid is highly cohesive. It receives only the bids of one item, so coupling is low.
+
+## Refinement, aspects and refactoring
+C: Refinement fills in detail step by step. Aspects handle concerns, such as security or logging, that cut across many modules. Refactoring cleans up the structure without changing what the software does.
+R: Short-list is refined into check skills and compare with vacancy skills. Logging who viewed a candidate record cuts across many modules.
+A: Close auction is refined into find highest bid, mark winner and notify. The security check is used everywhere.
+
+## Design classes
+C: The classes from analysis are refined into design classes: user interface, business, process, persistent and system classes. Each type has its own role.
+R: ApplicationForm is a user interface class, Candidate and Vacancy are business classes, Scheduler is a process class and CandidateStore is a persistent class.
+A: BidScreen is a user interface class, Item and Bid are business classes, AuctionCloser is a process class and BidStore is a persistent class.
+
+## Dimensions of the design model
+C: The design model can be seen along two dimensions: the process dimension (from early, general models to later, detailed ones) and the abstraction dimension (from high to low level).
+R: Early, we draw the recruitment architecture. Later, we detail the scheduling algorithm.
+A: Early, we draw the auction architecture. Later, we detail the bid-compare procedure.
+
+## Data and architectural design elements
+C: The data design converts the data model into data structures. The architectural design shows the main components and how they connect.
+R: The ERD gives the candidate, vacancy and interview tables. The architecture is receive, screen, schedule, announce.
+A: The ERD gives the user, item, bid and purchase tables. The architecture is screens, rules, database.
+
+## Interface design elements
+C: Interface design covers three things: the user interface, interfaces to other systems and interfaces between internal modules.
+R: The application form and result page are user interfaces. The e-mail to candidates is an external interface.
+A: The item page and bid box are user interfaces. The payment provider is an external interface. Bidding to closing is an internal one.
+
+## Component-level and deployment-level elements
+C: Component-level design details each module's inside. Deployment-level design shows on which computers the parts run.
+R: The screening component has its rules and data. Deployment uses one web server, a database server and HR computers.
+A: The bidding component has validation and storage. Deployment uses several web servers because many buyers use it at once, plus a database server and a payment gateway.
+
+## Why architecture is important
+C: Architecture gives stakeholders something to discuss, records the early decisions that are hard to change later, and lets the team reuse a proven structure.
+R: HR and developers use the diagram to agree on the main modules and decide whether the system is web or desktop.
+A: The owner and developers use it to agree on the modules and plan how to handle many buyers.
+
+## What makes up a style
+C: An architectural style is described by its components, the connectors between them, the rules (constraints) and how the whole behaves.
+R: Components are the screening module and the candidate file; connectors are calls and data transfers.
+A: Components are the bid module and the bid database; connectors are queries and notifications.
+
+## Data-centered architecture
+C: In this style a central data store is shared by many independent components. They do not call each other; they read and write the store.
+R: HR, managers and interviewers all work on the same candidate file.
+A: All auction modules use the common bid database.
+
+## Data-flow architecture
+C: Data flows through a series of filters, each transforming it and passing it on. It suits batch-like work, but not much interaction.
+R: An application is checked, short-listed, scheduled and announced in sequence.
+A: A bid is validated, compared, stored and notified in sequence.
+
+## Call-and-return architecture
+C: A main program calls sub-programs, which call others. It gives a clear control structure and is easy to understand.
+R: The recruitment manager calls screening, scheduling and announcement.
+A: The auction manager calls register, list, bid and close.
+
+## Object-oriented and layered architectures
+C: In the object-oriented style, objects hold data and operations and send messages. In the layered style each layer uses only the layer below it, which isolates change.
+R: Screens sit above the business rules, which sit above the candidate data. Objects such as Candidate and Vacancy exchange messages.
+A: Screens sit above the bidding rules, which sit above the bid database. Item, Bid and User objects exchange messages.
+
+## Choosing and assessing a style
+C: No style is best for everything. Choose by asking which qualities matter most (speed, security, easy change) and test the choice against scenarios.
+R: Security and easy change matter most, so a layered style is a good fit.
+A: Speed with many users matters most, so a layered style with a central database and caching is a good fit.
+
+## The four steps
+C: Architectural design is done in four steps: show the system in context, define archetypes, refine into components and instantiate with a real situation.
+R: Context: the recruitment system with job seekers, HR, managers and e-mail. Archetypes: Candidate, Vacancy, Test, Interview.
+A: Context: the auction system with sellers, buyers, payment and notification. Archetypes: User, Item, Bid, Purchase.
+
+## Step 1: architectural context diagram (ACD)
+C: The ACD shows the system as one box and the other systems around it. They are either above (superordinate), below (subordinate), at the same level (peer) or actors.
+R: The e-mail service is subordinate, and a college placement portal is a peer.
+A: The payment gateway and e-mail are subordinate, and the seller's product database is a peer.
+
+## Step 2: defining archetypes
+C: An archetype is an abstraction of an important idea in the system. Typical archetypes are node, detector, indicator and controller.
+R: Candidate is a node, application received is a detector, Scheduler is a controller and result status is an indicator.
+A: Item is a node, bid received is a detector, Closer is a controller and the highest-bid display is an indicator.
+
+## Step 3: refining into components
+C: Each archetype is split into the components that implement it, until each component has one clear job.
+R: The Scheduler becomes choose slot, notify candidate and record attendance.
+A: The Closer becomes find highest bid, mark winner and send confirmation.
+
+## Step 4: instantiation
+C: Instantiate means applying the architecture to one real situation, to see how it behaves and where it is weak.
+R: Take the "software developer" vacancy with 40 applications and walk it through every module.
+A: Take the "mobile phone" item with 12 bidders and walk it through bidding and closing.
+
+## Context, problem, forces, solution
+C: A pattern is described by the context where the problem arises, the problem, the forces that push on the solution, and the solution itself.
+R: In a multi-step selection process, the problem is tracking each candidate's stage. The solution is a state pattern.
+A: With many buyers watching one item, the problem is telling all of them when the bid changes. The solution is the observer pattern.
+
+## Kinds of patterns
+C: Patterns work at three levels: architectural patterns (the whole system), design patterns (a group of classes) and idioms (the code in one language).
+R: Layered is architectural, state is a design pattern, and a loop over applications is an idiom.
+A: Layered is architectural, observer is a design pattern, and the bid comparison code is an idiom.
+
+## Frameworks and the pattern template
+C: A framework is a reusable skeleton of code. A pattern template is a standard format for describing patterns: name, intent, problem, forces and solution.
+R: A web framework supplies forms and database access for the application page.
+A: A web framework supplies sessions, payments and database access for the site.
+
+## Pattern-based design in context
+C: Patterns are used at several points in design: for architecture, for components and for the user interface.
+R: A layered architecture and a wizard pattern for a multi-page form.
+A: A layered architecture and a live-update bid box.
+
+## Pattern-based design tasks
+C: Examine the requirements, select suitable patterns, adapt them and check that they solve the real problem.
+R: Choose the state pattern for application status and adapt it for the stages of recruitment.
+A: Choose the observer pattern and adapt it for bid changes.
+
+## Pattern-organizing table and common mistakes
+C: A table that lists patterns by problem helps you find the right one. The usual mistake is to use a pattern where it does not fit.
+R: Adding a complicated pattern to a simple form wastes effort.
+A: Using a pattern only because it is popular adds complexity with no gain.
+
+## Metrics in process and project domains
+C: A metric is a measure. Process metrics help improve the long-term way the organisation works. Project metrics help to control one project.
+R: Average days to fill a vacancy over the year is a process metric. Applications reviewed this week is a project metric.
+A: Defects per release is a process metric. Bids processed per hour during testing is a project metric.
+
+## Private and public metrics, and metrics etiquette
+C: Some metrics are private to an individual and some are public to the team. Use metrics to improve the work, never to blame a person.
+R: One developer's error count stays private. The team's defects per module can be shared.
+A: One tester's bug count stays private. Defects per release can be shared.
+
+## Software measurement: direct and indirect
+C: Direct measures are counted, such as lines of code or defects. Indirect measures are derived, such as quality or reliability.
+R: Lines of code, defects found and days taken are direct. Quality and maintainability are indirect.
+A: Lines of code, defects and response time are direct. Reliability and usability are indirect.
+
+## Size-oriented metrics with calculations
+C: Size-oriented metrics divide the results by size in thousands of lines of code (KLOC): defects per KLOC, LOC per person-month and cost per LOC.
+R: With 12 KLOC, 60 defects, 24 person-months and Rs 960,000: 60 / 12 = 5 defects per KLOC; 12,000 / 24 = 500 LOC per person-month; 960,000 / 12,000 = Rs 80 per LOC.
+A: With 20 KLOC, 100 defects, 40 person-months and Rs 2,000,000: 100 / 20 = 5 defects per KLOC; 20,000 / 40 = 500 LOC per person-month; 2,000,000 / 20,000 = Rs 100 per LOC.
+
+## Function-oriented metrics: LOC versus FP
+C: Function points measure the functionality the user gets, by counting inputs, outputs, inquiries, files and external interfaces. They do not depend on the programming language, which is their advantage over LOC.
+R: Inputs include the application form, outputs the result list, and files the candidate file.
+A: Inputs include the bid, outputs the confirmation, inquiries "view highest bid", files the bid database, and interfaces the payment gateway.
+
+## Object-oriented, use case and WebApp metrics
+C: For object-oriented and web projects we count classes, use cases and pages as a guide to size.
+R: Six use cases and eight classes give a rough size for the recruitment system.
+A: Eight use cases, six classes and twelve pages give a rough size for the auction site.
+
+## Four measures of quality (Gilb)
+C: Gilb suggests four measures: correctness (defects per KLOC), maintainability (time to change), integrity (resistance to attack) and usability (ease of use).
+R: Defects per KLOC for correctness, time to change a screening rule for maintainability, protection of candidate data for integrity, and time to complete an application for usability.
+A: Defects per KLOC for correctness, time to add a payment method for maintainability, protection of passwords and payments for integrity, and clicks to place a bid for usability.
+
+## Defect removal efficiency (DRE)
+C: DRE measures how well the team removes defects before delivery. DRE = E / (E + D), where E is errors found before delivery and D is defects found after delivery. A value near 1 is good.
+R: 45 errors found before release and 5 after: DRE = 45 / 50 = 0.90, so 90 percent.
+A: 90 errors found before release and 10 after: DRE = 90 / 100 = 0.90, so 90 percent.
+
+## Starting a metrics programme
+C: Begin with a goal, choose the measures, collect and analyse the data and use the results to improve. Measuring without a goal wastes effort.
+R: The goal is to shorten hiring time; the measure is days from application to offer.
+A: The goal is to reduce failed bids; the measure is failed bids per day.
+

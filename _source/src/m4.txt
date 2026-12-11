@@ -1,0 +1,611 @@
+=== 1 | A strategic approach to testing; strategic issues | Separate verification and validation; Explain who tests; Describe the testing spiral
+> Ask: "You wrote a program and it ran once. Is it tested?"
+
+## Key definitions for this class
+@defs
+Testing :: Testing is a set of activities that can be planned in advance and conducted systematically.
+Verification :: Verification refers to the set of tasks that ensure that software correctly implements a specific function.
+Validation :: Validation refers to a different set of tasks that ensure that the software that has been built is traceable to customer requirements.
+> Verification and validation is asked very often.
+
+## Verification and validation
+@art row
+🔧 :: Verification :: "Are we building the product right?"
+🎯 :: Validation :: "Are we building the right product?"
+
+| | Verification | Validation |
+| Checks against | Specification and design | Customer requirements |
+| Typical activity | Reviews, unit and integration tests | Validation and acceptance tests |
+V&V also includes audits, performance monitoring, simulation, documentation and database review, and usability and installation testing.
+<div class="book">“You can’t test in quality. If it’s not there before you begin testing, it won’t be there when you’re finished testing.”</div>
+> The two quoted questions are Boehm's.
+
+## Characteristics of a testing strategy
+A strategy is a road map: the steps, when they are done, and the effort and resources needed. It includes test planning, test-case design, execution, and data collection and evaluation.
+**Generic characteristics:**
+1. Do effective technical reviews first.
+2. Begin at component level and work outward.
+3. Use different techniques at different times.
+4. Developers test, and for large projects an independent test group.
+5. Testing and debugging are different, but debugging must be accommodated.
+> The work product is the Test Specification.
+
+## Who tests the software?
+The developer has a conflict of interest: analysis, design and coding are **constructive**, while testing feels **destructive**.
+@art row
+👩‍💻 :: Developer :: tests own units, often integration too
+🕵️ :: Independent test group (ITG) :: finds errors without conflict of interest
+🤝 :: Together :: work closely through the project
+
+**Three wrong ideas:** developers should not test at all; software should be thrown "over the wall" to strangers; testers join only when testing starts.
+> Ask why it is hard to find mistakes in your own answer sheet.
+
+## The big picture: testing spiral
+{{fig:22.1|Testing strategy|Software is developed by spiralling inward, and tested by spiralling outward.}}
+| Going inward (building) | Matching test going outward |
+| System engineering | System testing |
+| Requirements | Validation testing |
+| Design | Integration testing |
+| Code | Unit testing |
+{{fig:22.2|Software testing steps|The testing direction runs opposite to the development direction.}}
+**High-order tests** are the validation and system tests done after integration.
+> Draw the spiral and point outward as you name the four tests.
+
+## When are we done testing?
+There is no definitive answer. Practical replies: you are never done, the burden shifts to the user; or you stop when time or money runs out. A better way is **statistical use testing** and metrics, as in cleanroom engineering.
+**Strategic issues (Tom Gilb):**
+1. State requirements in measurable form early.
+2. State testing objectives explicitly.
+3. Understand users and profile each category.
+4. Plan rapid cycle testing.
+5. Build robust software that tests itself (antibugging).
+6. Use technical reviews as a filter.
+7. Review the test strategy and test cases too.
+8. Improve the testing process continuously.
+> "Strategic issues" is a syllabus heading, so learn at least six.
+
+=== 2 | Test strategies for conventional software: unit and integration | Describe unit testing with drivers and stubs; Compare top-down and bottom-up integration
+> Say: "If every brick is good, is the wall good?"
+
+## Key definitions for this class
+@defs
+Unit testing :: Unit testing focuses verification effort on the smallest unit of software design— the software component or module.
+Integration testing :: Integration testing is a systematic technique for constructing the software architecture while at the same time conducting tests to uncover errors associated with interfacing.
+> Unit means the smallest piece; integration means putting pieces together.
+
+## What unit testing checks
+{{fig:22.3|Unit test|Test cases are applied to a module to check five things.}}
+| Item | Check |
+| Interface | Information flows correctly in and out (tested first) |
+| Local data structures | Temporary data keeps its integrity |
+| Independent paths | Every statement runs at least once |
+| Boundary conditions | Behaviour at limits |
+| Error-handling paths | Errors are handled properly |
+**Boundary testing:** software often fails at its boundaries: the nth element of an array, the last pass of a loop, maximum and minimum values.
+@more
+**Antibugging:** design error-handling paths, and then test them. Check that the error message is understandable, matches the error, gives enough information to locate the cause, and that processing of the exception is correct.
+> Many programmers write error handling and never test it.
+
+## Unit test environment: drivers and stubs
+{{fig:22.4|Unit-test environment|A driver calls the module under test; stubs stand in for the modules it calls.}}
+@art flow
+🚗 :: Driver :: temporary main program; feeds test data, prints results
+📦 :: Module under test :: the real component
+🧸 :: Stub :: dummy for a called module
+
+Drivers and stubs are **overhead**: they must be written but are not delivered.
+> Driver is above, stub is below.
+
+## Integration testing: big bang versus incremental
+Modules that work alone may fail together: data lost across an interface, side effects, imprecision that adds up, global data problems.
+| Big bang | Incremental |
+| All components combined at once | Built and tested in small increments |
+| Errors are hard to isolate: chaos | Errors easy to isolate and correct |
+> Ask which they used in their mini project.
+
+## Top-down integration
+{{fig:22.5|Top-down integration|M1 is the main control module; M2, M3 and M4 are below it, then M5 to M8.}}
+| Approach | Order in the figure |
+| Depth-first | M1, M2, M5, then M8 (or M6), then the other paths |
+| Breadth-first | M2, M3, M4 first, then the next level M5, M6 and so on |
+**Five steps:** main module is the driver, stubs below; replace stubs one at a time; test after each; replace the next; do regression testing.
+**Merit:** major control decisions are checked early. **Demerit:** needs stubs.
+> Walk through both orders on the figure.
+
+## Bottom-up integration
+{{fig:22.6|Bottom-up integration|Low-level modules form clusters, each tested by a driver (D1, D2, D3).}}
+| Label | Meaning |
+| Cluster | A group of low-level components doing one sub-function (also called a build) |
+| D1, D2, D3 | Drivers, shown dashed; removed after testing |
+| Ma, Mb, Mc | Higher modules the clusters are joined to |
+**Steps:** form clusters; write a driver; test the cluster; remove drivers and combine upward. **Merit:** no stubs needed. **Demerit:** the program as a whole appears only late.
+> Compare with top-down in a two-column table on the board.
+
+## Integration test work products
+The **Test Specification** contains a test plan and a test procedure, and records phases and builds, schedule, overhead software, environment and resources, test cases and expected results. Actual results go into a **Test Report**.
+SafeHome test phases: user interaction, sensor processing, communications, alarm processing.
+> These documents are vital during maintenance.
+
+=== 3 | Regression and smoke testing; strategies for object-oriented software | Explain regression and smoke testing; Test object-oriented, web and mobile software
+> Ask: "You fix one bug and two new ones appear. Which test catches that?"
+
+## Key definitions for this class
+@defs
+Regression testing :: regression testing is the reexecution of some subset of tests that have already been conducted to ensure that changes have not propagated unintended side effects.
+> Re-run old tests after a change.
+
+## Regression testing
+Every added module changes data flow and logic, so previously working functions may break.
+**The regression test suite has three classes of tests:**
+1. A representative sample that exercises all functions.
+2. Tests of functions likely to be affected by the change.
+3. Tests of the changed components themselves.
+It can be run manually or with **capture/playback tools**.
+> Keep the suite focused, or it grows too large.
+
+## Smoke testing
+@art cycle
+center :: Daily build
+🧩 :: Integrate :: coded parts into a build
+💨 :: Smoke test :: end to end, find show-stoppers
+🔧 :: Fix :: errors in new parts
+➕ :: Add builds :: and test again next day
+
+**Benefits:** less integration risk, better quality, easier diagnosis (the new part is the likely cause), progress easy to see.
+@more
+A smoke test need not be exhaustive, but if the build passes it should be stable enough for more thorough testing.
+> The name comes from "does it smoke when switched on?"; that explanation is a common classroom analogy.
+
+## Object-oriented testing strategy
+The unit is now the **class** (data plus operations). An operation cannot be tested alone: operation X inherited by several subclasses must be tested in each of them.
+| Integration approach | Meaning |
+| Thread-based | Integrate the classes needed to respond to one input or event |
+| Use-based | Test independent classes first, then dependent classes layer by layer |
+| Cluster testing | Exercise a group of collaborating classes found from CRC cards |
+| | Conventional | Object-oriented |
+| Unit | Module or function | Class |
+| Driven by | Algorithm and interface data | Operations and state behaviour |
+| Integration | Top-down, bottom-up | Thread-based, use-based |
+> Top-down has little meaning because there is no control hierarchy.
+
+## Testing web apps and mobile apps
+**WebApp steps:** review content, interface and design models; test the user interface; unit test functions; test navigation; check configurations; security; performance; controlled end users.
+**Mobile app testing**
+| Type | Checks |
+| User experience | Usability on all supported devices |
+| Device compatibility | All hardware and software combinations |
+| Performance | Download time, speed, storage, power |
+| Connectivity | Weak or interrupted networks |
+| Security | Privacy of users |
+| Testing in the wild | Real devices and networks |
+| Certification | Standards of the app store |
+> Students enjoy listing failures they have seen on their phones.
+
+=== 4 | Validation testing and system testing | Explain alpha and beta testing; Describe the system tests
+> Ask: "The program passes all your tests. Will the customer be happy?"
+
+## Key definitions for this class
+@defs
+Validation success :: validation succeeds when software functions in a manner that can be reasonably expected by the customer.
+Recovery testing :: Recovery testing is a system test that forces the software to fail in a variety of ways and verifies that recovery is properly performed.
+Security testing :: Security testing attempts to verify that protection mechanisms built into a system will, in fact, protect it from improper penetration.
+Stress testing :: Stress testing executes a system in a manner that demands resources in abnormal quantity, frequency, or volume.
+Performance testing :: Performance testing is designed to test the run-time performance of software within the context of an integrated system.
+> These one-line definitions carry easy marks.
+
+## Validation testing
+Begins after integration; focuses on user-visible actions and output.
+**Validation test criteria:** all functional requirements met, behaviour achieved, content accurate, performance attained, documentation correct, usability and other requirements met. Deviations go into a **deficiency list**.
+**Configuration review (audit):** all software elements are properly developed, catalogued and detailed enough for support.
+> The criteria come from the requirements specification.
+
+## Alpha and beta testing
+@art row
+🏢 :: Alpha test :: at the developer's site
+🏠 :: Beta test :: at end-user sites
+
+| | Alpha | Beta |
+| Place | Developer's site | Users' own sites |
+| Developer present | Yes, watching and recording | Generally not |
+| Environment | Controlled | Not controlled |
+| Reporting | Developer notes problems | Users report at intervals |
+**Acceptance testing:** for custom software, the customer runs tests before accepting it.
+> A game's open beta is a familiar example.
+
+## System testing
+Software joins hardware, people and databases. A classic problem is **finger pointing**: each team blames another. Prevent it by testing incoming data, simulating bad data, recording results and joining system test planning.
+@art stack
+♻️ :: Recovery testing :: force failure; check restart; measure MTTR
+🔐 :: Security testing :: try to break in
+🏋️ :: Stress testing :: how much until it fails?
+⏱️ :: Performance testing :: run-time speed and resources
+🖥️ :: Deployment testing :: every platform, installer and document
+
+**MTTR** means mean time to repair.
+@more
+**Stress examples:** 10 interrupts per second instead of 1 or 2; input rate ten times higher; maximum memory use.
+**Sensitivity testing:** a small range of valid data that causes instability.
+**Security:** the designer's aim is to make breaking in cost more than the information is worth.
+> Online results day is a natural stress test example.
+
+=== 5 | The art of debugging | Describe the debugging process; Compare the debugging strategies; Correct errors safely
+> Ask: "How long did your worst bug take?"
+
+## Key definitions for this class
+@defs
+Debugging :: debugging is the process that results in the removal of the error.
+> Testing finds the symptom; debugging finds and removes the cause.
+
+## The debugging process
+{{fig:22.7|The debugging process|Test results lead to debugging, which suspects causes, designs more tests, identifies the cause, corrects it and runs regression tests.}}
+| Label | Meaning |
+| Suspected causes | Ideas that need checking |
+| Additional tests | Tests designed to confirm a suspicion |
+| Identified causes | The confirmed reason |
+| Corrections | Changes made to the code |
+| Regression tests | Re-run to check nothing else broke |
+Two outcomes: the cause is found and corrected, or it is not found.
+> Debugging is not testing; it follows testing.
+
+## Why debugging is difficult
+1. Symptom and cause may be far apart, especially with high coupling.
+2. The symptom may vanish when another error is fixed.
+3. It may be caused by non-errors such as round-off.
+4. Human error that is hard to trace.
+5. Timing problems.
+6. Input conditions hard to reproduce.
+7. Intermittent symptoms, common in embedded systems.
+8. Causes spread over tasks on different processors.
+**Psychology:** debugging ability varies greatly between programmers of equal training.
+> Pressure often makes a developer fix one error and add two.
+
+## Debugging strategies
+@art row
+🔨 :: Brute force :: dumps, traces, print statements; least efficient
+↩️ :: Backtracking :: trace code backward from the symptom
+🧠 :: Cause elimination :: hypothesis, data, binary partitioning
+
+| Strategy | Best for | Weakness |
+| Brute force | When all else fails | Masses of data, wasted time |
+| Backtracking | Small programs | Too many paths in big programs |
+| Cause elimination | Systematic reasoning | Needs good data |
+Tools help, and so do people: **"When all else fails, get help!"**
+<div class="book"><b>SafeHome story:</b> Ed spent five hours on a bug. Shakira saw in 30 seconds that a variable, setAlarmCondition, was not set to false before the loop.</div>
+> The textbook suggests a time limit before asking for help.
+
+## Correcting the error
+Ask Van Vleck's three questions:
+1. Is the cause of the bug repeated elsewhere in the program?
+2. What "next bug" might my fix introduce?
+3. What could we have done to prevent this bug?
+> The third question improves the process, not only the program.
+
+=== 6 | Testing fundamentals and white-box testing | Explain testability and good tests; Compare black-box and white-box; Draw flow graphs
+> Say: "Today we start designing test cases."
+
+## Key definitions for this class
+@defs
+Testability :: Software testability is simply how easily [a computer program] can be tested.
+White-box testing :: White-box testing, sometimes called glass-box testing or structural testing, is a test-case design philosophy that uses the control structure described as part of component-level design to derive test cases.
+> Testability is James Bach's definition.
+
+## Characteristics of testability
+| Characteristic | Idea |
+| Operability | The better it works, the more efficiently it can be tested |
+| Observability | What you see is what you test |
+| Controllability | Better control allows more automation |
+| Decomposability | Independent modules isolate problems |
+| Simplicity | Less to test means faster testing |
+| Stability | Fewer changes, fewer disruptions |
+| Understandability | More information means smarter testing |
+**A good test:** has a high chance of finding an error; is not redundant; is "best of breed"; is neither too simple nor too complex.
+@more
+**Example from the book:** for a password check, testing both 1234 and 6789 as wrong passwords is redundant; testing values close to the correct 8080, such as 8081 and 8180, is more useful.
+> Goal of testing: find errors.
+
+## Black-box and white-box views
+@art row
+⬛ :: Black-box :: test functions at the interface, ignore internal logic
+⬜ :: White-box :: test internal logic, paths, conditions and loops
+
+**White-box test cases:** (1) exercise all independent paths at least once, (2) exercise all decisions true and false, (3) execute loops at and within their bounds, (4) exercise internal data structures.
+<div class="book"><b>Exhaustive testing is impossible:</b> a 100-line C program with two nested loops of up to 20 passes and four if-then-else statements has about 10<sup>14</sup> paths. At one test per millisecond it would take 3170 years.</div>
+> This number surprises students; use it.
+
+## Flow graph notation
+{{fig:23.1|Flow graph notation|One small graph for each structured construct: sequence, if, while, until and case.}}
+{{fig:23.2|Flowchart and its flow graph|(a) is the flowchart; (b) is the flow graph made from it.}}
+| Term | Meaning |
+| Node (circle) | One or more statements |
+| Edge | Flow of control (arrow) |
+| Region (R) | An area bounded by edges and nodes; the outside area also counts |
+| Predicate node | A node with a condition; two or more edges leave it |
+{{fig:23.3|Compound logic|"IF a OR b" needs a separate predicate node for a and for b.}}
+> Convert a simple if-else into a flow graph together.
+
+=== 7 | Basis path testing | Compute cyclomatic complexity three ways; Derive a basis set and test cases
+> Tell students this is the numerical question of the module.
+
+## Key definitions for this class
+@defs
+Basis path testing :: Basis path testing is a white-box testing technique first proposed by Tom McCabe
+Independent path :: An independent path is any path through the program that introduces at least one new set of processing statements or a new condition.
+Cyclomatic complexity :: Cyclomatic complexity is a software metric that provides a quantitative measure of the logical complexity of a program.
+> The value of V(G) gives the number of paths in the basis set.
+
+## Three ways to compute V(G)
+1. **V(G) = number of regions**
+2. **V(G) = E − N + 2** (E edges, N nodes)
+3. **V(G) = P + 1** (P predicate nodes)
+For the flow graph of Figure 23.2(b): 4 regions; 11 − 9 + 2 = 4; 3 + 1 = 4.
+**Basis set:**
+- Path 1: 1-11
+- Path 2: 1-2-3-4-5-10-1-11
+- Path 3: 1-2-3-6-8-9-10-1-11
+- Path 4: 1-2-3-6-7-9-10-1-11
+> Each new path must use at least one new edge.
+
+## Four steps to derive test cases
+@art flow
+✏️ :: Flow graph :: from design or code
+🔢 :: V(G) :: complexity
+🛤️ :: Basis set :: independent paths
+🧪 :: Test cases :: force each path
+
+> Learn the four steps in order.
+
+## Worked example from the book: procedure average
+{{fig:23.4|PDL with nodes identified|The numbers beside the statements become flow graph nodes.}}
+{{fig:23.5|Flow graph for the procedure average|13 nodes made from the numbered statements.}}
+| Method | Result |
+| Regions | 6 |
+| E − N + 2 | 17 − 13 + 2 = 6 |
+| P + 1 | 5 + 1 = 6 |
+Predicate nodes: 2, 3, 5, 6, 10.
+**Basis paths:** 1-2-10-11-13; 1-2-10-12-13; 1-2-3-10-11-13; 1-2-3-4-5-8-9-2-…; 1-2-3-4-5-6-8-9-2-…; 1-2-3-4-5-6-7-8-9-2-…
+@more
+**PDL** means program design language, a code-like way to write the logic. The procedure averages up to 100 numbers lying between a minimum and a maximum; −999 marks the end of input.
+Some paths cannot be tested alone and are tested as part of another path.
+> Do the E − N + 2 count with the class.
+
+## A small example to try
+```
+1  read a, b, c
+2  big = a
+3  if b > big
+4      big = b
+5  if c > big
+6      big = c
+7  print big
+```
+<small class="pg">Course example, not from the textbook.</small>
+<div class="ask"><b>Find V(G) and test cases.</b><details><summary>Show answer</summary>Two predicate nodes, so V(G) = 2 + 1 = 3. Tests: (5, 3, 2) gives 5 with both conditions false; (3, 5, 2) gives 5 with the first true; (3, 2, 5) gives 5 with the second true.</details></div>
+> Give three minutes, then reveal.
+
+## Graph matrices
+{{fig:23.6|Graph matrix|Rows and columns are nodes; a letter in a cell is the edge connecting them.}}
+A **link weight** can be 1 or 0 (connected or not), or the probability of execution, processing time, memory or resources. This allows tools to automate path analysis.
+> Show how node 3 connects to node 4 by edge b.
+
+=== 8 | Control structure testing and black-box testing | Test conditions, data flow and loops; Apply equivalence partitioning and boundary value analysis
+> Say: "Basis path is good, but not enough on its own."
+
+## Key definitions for this class
+@defs
+Black-box testing :: Black-box testing , also called behavioral testing or functional testing, focuses on the functional requirements of the software.
+Equivalence partitioning :: Equivalence partitioning is a black-box testing method that divides the input domain of a program into classes of data from which test cases can be derived.
+Boundary value analysis :: Boundary value analysis leads to a selection of test cases that exercise bounding values.
+> Black box and white box are complementary, not alternatives.
+
+## Control structure testing
+| Technique | Focus |
+| Condition testing | Logical conditions in a module |
+| Data flow testing | Paths chosen by where variables are defined and used |
+| Loop testing | Validity of loops |
+{{fig:23.7|Classes of loops|Simple, nested, concatenated and unstructured loops.}}
+**Simple loop (maximum n passes):** skip it; 1 pass; 2 passes; m passes where m < n; n−1, n, n+1 passes.
+**Nested:** start innermost with outer loops at minimum; work outward.
+**Concatenated:** test as simple loops if independent, otherwise as nested.
+**Unstructured:** redesign them.
+> For a loop of maximum 10, ask for the test values.
+
+## Black-box testing and graph-based methods
+**Error categories found:** incorrect or missing functions; interface errors; data structure or database errors; behaviour or performance errors; initialization and termination errors.
+{{fig:23.8|Graph notation and a simple example|Nodes are objects; links are relationships between them.}}
+| Term | Meaning |
+| Directed link | Relationship in one direction (arrow) |
+| Undirected link | Relationship in both directions |
+| Parallel links | Several relationships between two objects |
+| Node weight | Property of an object, such as window attributes |
+| Link weight | Property of a link, such as "generated in under 1.0 sec" |
+@more
+Graph-based methods: transaction flow modeling, finite state modeling, data flow modeling and timing modeling.
+> Example in the figure: choosing New file creates a document window.
+
+## Equivalence partitioning
+| Input condition | Classes |
+| A range | 1 valid, 2 invalid |
+| A specific value | 1 valid, 2 invalid |
+| Member of a set | 1 valid, 1 invalid |
+| Boolean | 1 valid, 1 invalid |
+**Example:** age must be 18 to 60.
+@art row
+❌ :: Invalid :: age below 18, e.g. 10
+✅ :: Valid :: 18 to 60, e.g. 35
+❌ :: Invalid :: age above 60, e.g. 70
+
+<small class="pg">The age example is a course illustration.</small>
+> One test from each class is enough for partitioning.
+
+## Boundary value analysis
+More errors occur at the edges than in the centre.
+**Guidelines:** test a, b and just below and above them; test minimum and maximum numbers of values; apply to outputs too; test internal data structure limits.
+| For age 18 to 60 | Values |
+| Lower boundary | 17, 18, 19 |
+| Upper boundary | 59, 60, 61 |
+<div class="ask"><b>Try:</b> marks field accepts 0 to 100. Boundary values?<details><summary>Show answer</summary>−1, 0, 1, 99, 100, 101</details></div>
+> This is a very likely 5-mark part.
+
+## Orthogonal array testing
+Used when the input domain is small but too large to test completely.
+{{fig:23.9|A geometric view of test cases|Left: changing one input at a time covers little. Right: the L9 array spreads tests evenly.}}
+{{fig:23.10|An L9 orthogonal array|Nine test cases for four parameters P1 to P4, each with three values.}}
+| Approach (4 parameters, 3 values) | Tests |
+| Exhaustive | 81 |
+| L9 orthogonal array | 9 |
+> The book's example is the send function of a fax application.
+
+=== 9 | Object-oriented testing methods; exam preparation | Design tests for classes and collaborations; Prepare answers
+> Recap: what is the unit in OO testing? The class.
+
+## Key definitions for this class
+@defs
+Class testing :: Class testing for OO software is the equivalent of unit testing for conventional software.
+> Everything today builds on this sentence.
+
+## OO test-case design
+**Berard's approach:** identify each test case and its class; state the purpose; list steps: states, messages and operations, exceptions, external conditions, supporting information.
+**Implications of OO concepts:** encapsulation hides the object's state; inheritance requires retesting in each new context.
+| Method | Idea |
+| Fault-based testing | Guess plausible faults, design tests to expose them |
+| Scenario-based testing | Test what the user does, from use cases; finds interaction errors |
+White-box methods apply to operations; black-box methods apply to the whole system.
+> Fault-based testing misses wrong specifications; scenario testing catches them.
+
+## Random and partition testing of a class
+Banking class **Account**: open, setup, deposit, withdraw, balance, summarize, creditLimit, close.
+**Minimum sequence:** open • setup • deposit • withdraw • close
+**Random test:** open • setup • deposit • deposit • balance • summarize • withdraw • close
+| Partitioning | Groups operations by |
+| State-based | Whether they change state (deposit, withdraw) or not (balance) |
+| Attribute-based | The attributes they use |
+| Category-based | The generic function they perform |
+> Let students write two random sequences.
+
+## Interclass testing and behaviour models
+{{fig:24.2|Class collaboration diagram for a bank|Arrows show messages between ATM interface, Bank, Cashier, Account and Validation Info.}}
+| Class | Role |
+| ATM user interface | Card insertion, password, deposit, withdraw |
+| Bank | Verifies account and PIN, handles requests |
+| Cashier | Opens and closes accounts |
+| Validation Info | Checks PIN and account |
+**Steps (Kirani and Tsai):** generate random sequences for client classes; find the collaborator and server operation for each message; find the messages it sends; add the next level of operations.
+{{fig:24.3|State diagram for the Account class|Tests must cover every state: empty, set up, working, nonworking, dead.}}
+> Trace the minimum sequence through the state diagram.
+
+## Module 4 summary
+| Topic | Keywords to remember |
+| Strategy | V&V, ITG, unit, integration, validation, system |
+| Integration | Top-down, bottom-up, regression, smoke, thread-based, use-based |
+| High-order | Alpha, beta, recovery, security, stress, performance, deployment |
+| Debugging | Brute force, backtracking, cause elimination |
+| White box | Flow graph, V(G), basis path, loops |
+| Black box | Equivalence, boundary value, orthogonal array |
+| OO | Class testing, random, partition, scenario-based |
+> Quick round: one keyword per student.
+
+@ten Explain a strategic approach to software testing.
+[[q:Testing is a set of activities that can be planned in advance and conducted systematically.]]
+**Verification and validation:** "building the product right" versus "building the right product".
+**Characteristics:** reviews first; from component outward; different techniques; developer and independent test group; debugging accommodated.
+{{img:22.1|testing strategy spiral}}
+Unit, integration, validation and system testing.
+**Strategic issues:** measurable requirements, explicit objectives, user profiles, rapid cycles, robust software, reviews, continuous improvement.
+**Completion:** no definitive answer; use statistical criteria.
+@end
+
+@ten Explain unit testing and integration testing for conventional software.
+[[q:Unit testing focuses verification effort on the smallest unit of software design— the software component or module.]]
+{{img:22.4|unit test environment}}
+Checks: interface, local data, paths, boundaries, error handling.
+[[q:Integration testing is a systematic technique for constructing the software architecture while at the same time conducting tests to uncover errors associated with interfacing.]]
+{{img:22.5|top-down integration}}
+Depth-first or breadth-first; uses stubs.
+{{img:22.6|bottom-up integration}}
+Clusters and drivers. **Regression** and **smoke testing** support integration.
+@end
+
+@ten Explain validation testing and system testing.
+[[q:validation succeeds when software functions in a manner that can be reasonably expected by the customer.]]
+**Criteria**, **configuration review**, **alpha** (developer's site, controlled) and **beta** (user site, uncontrolled) testing, acceptance testing.
+**System testing:**
+- **Recovery:** force failures, check restart and MTTR.
+- **Security:** attempt penetration.
+- **Stress:** abnormal quantity, frequency or volume.
+- **Performance:** run-time performance with instrumentation.
+- **Deployment:** all platforms, installers, documents.
+@end
+
+@ten Explain basis path testing with an example.
+[[q:Basis path testing is a white-box testing technique first proposed by Tom McCabe]]
+{{img:23.2|flowchart and flow graph}}
+Nodes, edges, regions, predicate nodes.
+**V(G)** = regions = E − N + 2 = P + 1. Here 4 regions; 11 − 9 + 2 = 4; 3 + 1 = 4.
+**Basis set:** 1-11; 1-2-3-4-5-10-1-11; 1-2-3-6-8-9-10-1-11; 1-2-3-6-7-9-10-1-11.
+**Steps:** flow graph, complexity, basis set, test cases.
+**Use:** every statement runs at least once; high V(G) modules are likely to be error prone.
+@end
+
+@ten Explain black-box testing techniques.
+[[q:Black-box testing , also called behavioral testing or functional testing, focuses on the functional requirements of the software.]]
+Finds missing functions, interface, data, performance and initialization errors.
+{{img:23.8|graph-based testing notation}}
+**Graph-based testing:** objects and relationships.
+**Equivalence partitioning:** range and value give 1 valid and 2 invalid classes; set and Boolean give 1 and 1.
+**Boundary value analysis:** for 18 to 60 test 17, 18, 19, 59, 60, 61.
+**Orthogonal array testing:** L9 covers 4 parameters of 3 values with 9 tests instead of 81.
+{{img:23.10|L9 orthogonal array}}
+@end
+
+@ten Explain object-oriented testing strategies and methods.
+Unit is the encapsulated class. Integration: **thread-based**, **use-based**, cluster testing. Validation uses use cases.
+**Methods:** fault-based, scenario-based, random testing and partition testing (state, attribute, category based).
+**Interclass testing:** follow messages between collaborating classes.
+{{img:24.2|class collaboration diagram}}
+{{img:24.3|state diagram for Account}}
+Tests from the state diagram must cover every state.
+@end
+
+@five Differentiate verification and validation.
+[[q:Verification refers to the set of tasks that ensure that software correctly implements a specific function.]] [[q:Validation refers to a different set of tasks that ensure that the software that has been built is traceable to customer requirements.]]
+Verification: are we building the product right? Validation: are we building the right product?
+@end
+
+@five Differentiate alpha and beta testing.
+| | Alpha | Beta |
+| Site | Developer | End user |
+| Developer present | Yes | Generally no |
+| Environment | Controlled | Uncontrolled |
+Both find errors that only end users seem able to find.
+@end
+
+@five Explain regression testing and smoke testing.
+Regression: re-running selected tests after changes (all functions sample, affected functions, changed components).
+Smoke: daily end-to-end test of the build to find show-stoppers; lowers integration risk, simplifies diagnosis, shows progress.
+@end
+
+@five Explain debugging strategies.
+- **Brute force:** dumps, traces, output statements; last resort.
+- **Backtracking:** trace backward from the symptom; small programs.
+- **Cause elimination:** hypothesis and binary partitioning.
+Before correcting ask: is it repeated elsewhere, what new bug may arise, how could it have been prevented?
+@end
+
+@five Explain loop testing.
+{{img:23.7|classes of loops}}
+Simple loops: 0, 1, 2, m, n−1, n, n+1 passes. Nested: innermost first. Concatenated: simple if independent. Unstructured: redesign.
+@end
+
+@five Explain equivalence partitioning and boundary value analysis with an example.
+Partitioning divides input into valid and invalid classes. BVA tests the edges.
+For 18 to 60: classes below 18, 18 to 60, above 60; boundary values 17, 18, 19, 59, 60, 61.
+@end
+
+@five What is testability? List its characteristics.
+[[q:Software testability is simply how easily [a computer program] can be tested.]]
+Operability, observability, controllability, decomposability, simplicity, stability, understandability.
+@end
+
+@twenty Explain testing strategies for conventional software, including validation and system testing. :: B+C
+@twenty Explain white-box and black-box testing techniques with examples. :: D+E
+@paper A+F | B+D | E+a+b | C+d+e | a+c+f+g

@@ -1,0 +1,151 @@
+=== Use Cases and the Analysis Model | Identify actors and write a use case for each case; Draw a use case diagram for each case; Name the elements of the analysis model
+## Actors and the questions a use case answers
+@tree Actors
+= An actor is a person or device that interacts with the system; a use case answers who, what, preconditions and exceptions.
+R- **Primary actors:** HR officer, job seeker
+R- **Secondary actors:** technical manager, interviewer
+R- **Question:** what must exist before HR can short-list? Applications must be received
+A- **Primary actors:** seller, purchaser
+A- **Secondary actors:** website owner, payment provider
+A- **Question:** what must exist before a bid? The buyer must be registered and logged in
+? Is the payment provider an actor in the auction? Why?
+! Yes: it is outside the system and interacts with it to confirm payment.
+## Worked use case: InitiateMonitoring (SafeHome)
+= A use case is written as a numbered sequence of the actor's steps and the system's responses.
+R- **Use case:** ShortlistCandidates
+R- **Primary actor:** HR officer
+R- **Steps:** 1 HR opens a vacancy. 2 The system lists applications. 3 HR marks the skills met. 4 The system shows the short-list.
+R- **Exception:** no application meets the skills; the system shows "no match"
+A- **Use case:** PlaceBid
+A- **Primary actor:** purchaser
+A- **Steps:** 1 Purchaser selects an item. 2 The system shows the highest bid. 3 Purchaser enters a higher bid. 4 The system stores the bid and updates the highest.
+A- **Exception:** the bid is not higher than the current one; the system refuses it
+? Add one more exception for PlaceBid.
+! The auction has already closed when the bid arrives, so the system rejects it.
+## Use case diagram
+@steps
+= A use case diagram shows actors outside the system and ovals for what they can do.
+RV: @uc_recruit
+R- **Actors:** job seeker, HR officer, technical manager
+R- **Use cases:** Apply for job, Short-list, Conduct test, Display result
+AV: @uc_auction
+A- **Actors:** seller, purchaser, payment provider
+A- **Use cases:** List item, Register, Place bid, Pay cut-off price
+? Which actor takes part in the most use cases in each diagram?
+! Recruitment: the HR officer. Auction: the purchaser.
+## From elicitation to use cases
+@steps
+= Scenarios gathered in elicitation become use cases.
+R- **Scenario:** HR short-lists three of ten applications
+R- **Use case:** ShortlistCandidates
+R- **Actors found:** HR officer
+A- **Scenario:** a buyer outbids another and wins
+A- **Use case:** PlaceBid
+A- **Actors found:** purchaser, payment provider
+? Which scenario in the auction gives the use case "PayCutoffPrice"?
+! A buyer who does not want to bid pays the fixed cut-off price and becomes the owner at once.
+## Elements of the analysis model
+@tree Analysis model
+= The analysis model has scenario-based, class-based, behavioral and flow-oriented elements.
+R- **Scenario-based:** use case for short-listing
+R- **Class-based:** Candidate, Vacancy, Interview
+R- **Behavioral:** an application moves from Received to Short-listed to Selected
+R- **Flow-oriented:** data flow from job seeker to HR to the selected list
+A- **Scenario-based:** use case for placing a bid
+A- **Class-based:** User, Item, Bid, Purchase
+A- **Behavioral:** an auction moves from Open to Closed to Sold
+A- **Flow-oriented:** data flow from purchaser to the bid database and back
+? Which element would you use to show the life of an auction from start to finish?
+! The behavioral element: a state diagram of Open, Closed and Sold.
+
+=== Negotiation, Validation and Management | Negotiate a win-win result in each case; Validate each case with review questions; Control changes to requirements
+## Negotiating requirements: win-win
+@steps
+= Each side gives a little so that everyone can win.
+R- **Conflict:** managers want five interview rounds; HR can run three
+R- **Win-win:** two rounds per candidate plus a final HR round
+A- **Conflict:** sellers want a low fee; the owner needs income
+A- **Win-win:** a small fee on sold items only
+? What would a lose-win result look like in the auction?
+! The owner sets a high fee, sellers leave, and soon the website has too few items to attract buyers.
+## Requirements validation: review questions
+= Review the document with questions: is each requirement clear, consistent, testable and complete?
+R- **Clear:** is "short-listed" defined the same way for HR and managers?
+R- **Testable:** can we test "fair selection"? Rewrite as a measurable rule
+A- **Consistent:** two rules should not say different things about closing time
+A- **Testable:** "bidding should be fast" fails; "within 2 seconds" can be tested
+? Which review question does "the auction should be fast" fail?
+! Testable: there is no measurable limit.
+## Requirements management and monitoring
+@steps
+= Give every requirement a unique id and track each change.
+R- **Id:** R12 "Display selected names"
+R- **Change:** a new rule adds a second written test; update R5 and its test
+A- **Id:** B07 "Accept highest bid"
+A- **Change:** add wallet payment; update the payment requirements and tests
+? Why does each requirement need a unique id?
+! So that changes, designs and tests can be traced to it without confusion.
+## Common mistakes to avoid
+= Avoid copying wording, being vague, skipping the customer, and ignoring change.
+R- **Vague:** "HR process should be easy"
+R- **Skipping stakeholders:** forgetting the job seeker's view
+A- **Vague:** "the site should be reliable"
+A- **Skipping stakeholders:** forgetting the payment provider
+? Rewrite one vague requirement above so it is testable.
+! "A job seeker shall complete the application form in under 5 minutes."
+
+=== Requirements Analysis and Scenario-Based Modeling | State the objectives of the analysis model for each case; Apply the rules of thumb; Write and refine a use case for each case
+## Objectives of the requirements model
+@tree Requirements model
+= The model describes what the customer requires, gives a base for design, and defines requirements that can be validated.
+R- **Describe:** what HR and managers need from the system
+R- **Base for design:** the Candidate, Vacancy and Interview models
+R- **Validate:** models that managers can check
+A- **Describe:** what sellers and buyers need
+A- **Base for design:** the Item, Bid and User models
+A- **Validate:** models that a sample buyer can check
+? Which objective does a use case diagram mainly serve?
+! It describes what the customer requires, in a form the customer can check.
+## Analysis rules of thumb (Arlow and Neustadt)
+= Keep analysis models at a high level, add value, and avoid detail that belongs to design.
+R- **High level:** show candidate and vacancy, not database tables
+R- **Add value:** each model should help someone understand the system
+A- **High level:** show bid and item, not code classes
+A- **Add value:** do not draw extra diagrams that nobody will use
+? Is "the Bid table has an index on item id" an analysis or a design statement?
+! Design: it is about how the data is stored, not what the customer needs.
+## Domain analysis
+= Look at similar systems to find objects and rules that you can reuse.
+R- **Similar systems:** job portals and applicant tracking systems
+R- **Reusable:** application form, status tracking
+A- **Similar systems:** online shopping and auction websites
+A- **Reusable:** user registration, payment, confirmation message
+? Name one reusable part shared by both cases.
+! User registration and login, or sending a confirmation message.
+## Scenario-based modeling: from narrative to steps
+@steps
+= Write a plain narrative, underline nouns and verbs, then number the steps.
+R- **Narrative:** HR opens the vacancy and reviews the applications
+R- **Steps:** 1 Open vacancy. 2 Review applications. 3 Short-list. 4 Display result
+A- **Narrative:** a buyer selects an item and places a bid
+A- **Steps:** 1 Select item. 2 Enter bid. 3 Store bid. 4 Update highest
+? Underline the nouns in the auction narrative. What do they become?
+! Buyer, item and bid: they become candidate classes (User, Item, Bid).
+## Refining the use case: secondary scenarios and exceptions
+= After the main flow, add alternatives and what can go wrong.
+R- **Secondary:** HR short-lists by skill, or by experience
+R- **Exception:** the candidate has withdrawn
+A- **Secondary:** a buyer pays the cut-off price instead of bidding
+A- **Exception:** the bid is lower than the highest bid
+? Is "payment fails" a secondary scenario or an exception?
+! An exception: something went wrong in the normal flow.
+## Use case diagram for SafeHome
+@steps
+= Draw actors and ovals again, now with the refined use cases.
+RV: @uc_recruit
+R- **Added:** Reject candidate, Send offer
+AV: @uc_auction
+A- **Added:** Close auction, Send confirmation
+? Which use case in each diagram is started by the system itself?
+! Close auction (the system closes at the time limit). In recruitment, none is automatic in this simple model.
+

@@ -1,0 +1,294 @@
+## Meet the two case studies
+C: A case study is one realistic problem that we keep returning to. Using the same two problems throughout lets students see that the concepts are not separate facts: each one answers a different question about the same system.
+R: This is mostly a step-by-step office procedure. Work passes from the technical team to HR, to the candidate and back. Its main difficulties are handling many applications, judging candidates fairly and keeping their personal details safe.
+A: This is a live website used by many people at once. Its main difficulties are time (the auction closes at a fixed moment), money (a buyer pays) and trust (everyone must believe the highest bid really won).
+
+## What is software?
+C: Students often think software means code. The code is only one part. The program does the work, the data is what it works on, and the documents tell people how to use it and how to change it later. If any of the three is missing, the product is incomplete.
+R: The screening program is useless without candidate data to screen. Both are hard to maintain without a written record of the screening rules, because a new developer would have to guess why a candidate was rejected.
+A: The bidding program needs item and bid data to decide a winner. The written auction rules matter as much as the code, because they are what the company shows when a buyer disputes a result.
+
+## What is software engineering?
+C: Software engineering means building software the way engineers build bridges: in a planned order, following agreed rules and measuring the result. It covers not only development but also running the software and maintaining it afterwards.
+R: Without this approach a programmer might start with the screens and discover later that applications also arrive by post. A systematic approach collects such facts first. Measuring then shows whether the new system really shortens recruitment.
+A: Without this approach bidding may work in a quick demonstration and fail when many people bid together. A disciplined team designs for that case, reviews it and measures it before real money is involved.
+
+## Why do we need software engineering?
+C: Four realities push us towards engineering: many people want different things, systems keep growing more complex, people depend on them, and useful software lives and changes for many years.
+R: The technical manager wants skilled people, HR wants a quick process and the job seeker wants a fair chance and quick news. These wishes must be understood before building. The system will also be reused every year, so it must be easy to change.
+A: Complexity here comes from timing: bids arrive together and the closing time is strict. People depend on the result with their money, so a small defect becomes a serious quality problem.
+
+## Software engineering is a layered technology
+C: Picture four layers resting on one another. Commitment to quality is the base. The process organises the work, methods say how each piece of work is done, and tools support the methods. An upper layer cannot make up for a weak lower one.
+R: Buying a good database tool does not help if nobody has decided that eligible candidates must never be lost (quality), when screening is built and checked (process) or how its rule is written and tested (method).
+A: A powerful load-testing tool helps only after the team agrees that no accepted bid may be lost, plans when load testing happens and knows which situations to test.
+
+## The four layers in detail
+C: Each layer answers one question. Quality focus answers why we care. Process answers what is done and when. Methods answer how. Tools answer with what.
+R: Read the boxes from top to bottom and notice that each depends on the one before: because selection must be fair, screening is scheduled and checked early, its rule is written as a table and a database stores the result.
+A: Because trust is the reason, bidding is tested before any public auction, simultaneous bids are designed for deliberately, and the tools are chosen last to support that design.
+
+## What is the software process?
+C: A process is the organised set of work that turns a need into software. It has three sizes: an activity is a broad goal, an action produces an important work product, and a task is one small job.
+R: "Modeling" is too big to give to one person for one morning. Break it down: analyse the selection procedure, and within that draw one use case. Now a student knows exactly what to do.
+A: "Construction" is the broad goal, building the bidding component is the action, and one test for a low bid is a task that can be finished and checked the same day.
+
+## The five generic framework activities
+C: Almost every software project does these five things. They may be repeated many times, and their size changes with the project, but none can safely be ignored.
+R: Follow the numbered chain as one story: HR explains the procedure, the team plans around the drive date, draws models, builds and tests, and then HR uses it and reports what is wrong or missing. That feedback starts the next round.
+A: The same story holds for the auction. Deployment to a small group first is important, because real bidders behave in ways that developers do not expect.
+
+## Umbrella activities
+C: Framework activities happen at particular times. Umbrella activities cover the whole project like an umbrella: they watch progress, quality, change and risk from beginning to end.
+R: Candidate data is a risk from the first meeting to the last day of use, not only during coding. In the same way, every changed eligibility rule must be tracked, whether it arrives during design or after release.
+A: Checking the closing-time rule is not a single event: it is reviewed in the design, tested in code and checked again after each change.
+
+## The process framework
+C: The framework is the skeleton of the process. For every action the team decides four things: the tasks, the work product to be produced, the quality check and the milestone that shows it is finished.
+R: Without a milestone, "designing the application module" can go on for weeks. "Form approved by HR" is a clear point at which everyone agrees it is done.
+A: The review of equal bids is a quality assurance point. Finding the unanswered question there costs minutes; finding it during a live auction costs the company its reputation.
+
+## Process flow
+C: Process flow is the order of the activities in time. Linear goes straight through, iterative repeats some activities, evolutionary circles through all of them to give better versions, and parallel runs some at the same time.
+R: The recruitment steps are known in advance, so a mainly linear order is sensible. Independent parts, such as the form and the scheduler, can still be built in parallel to save time.
+A: Nobody knows in advance which bidding screen people will find clear, so repeating and evolving is wiser than trying to get everything right the first time.
+
+## Identifying a task set
+C: The same action needs different tasks in different projects. A task set is the list chosen for this project, according to its size, risk and people.
+R: For a small company, one meeting and a short priority list are enough. Doing twelve formal tasks here would cost more than the system is worth.
+A: The auction has several kinds of users and money at stake, so skipping separate interviews and written scenarios would leave expensive gaps.
+
+## Process patterns
+C: When a team meets a process problem that others have met before, it need not invent an answer. A pattern names the problem, says in which situation it occurs and gives a solution that has worked.
+R: "HR cannot state the rule" is a very common situation. Looking at real past applications makes HR say why each was accepted or rejected, and the hidden rule appears.
+A: "The customer cannot picture it" is solved by showing something. People find it much easier to correct a rough screen than to describe a screen from nothing.
+
+## Class activity and check
+C: Let students apply the whole process to something small. The aim is to show that even a small feature passes through all five activities.
+R: Expected outline: ask HR what status values are needed, estimate the work, design the status screen, code and test it, release it and ask candidates whether it is clear.
+A: Expected outline: ask when an alert should be sent, plan it, design the trigger when a higher bid is saved, code and test it, release it and watch how users respond.
+
+## The essence of practice
+C: Practice is common-sense problem solving in four steps. The most common mistake is to start with step three, coding, before steps one and two.
+R: The question in step four is chosen deliberately. Mistakes hide at the edge of a rule, where "more than two years" and "at least two years" give different results.
+A: Step four again tests the edge. A bid placed just after closing time shows whether the team really understood the rule in step one.
+
+## Questions to ask at each step
+C: Each step has questions that force hidden assumptions into the open. A question asked now is far cheaper than a defect found later.
+R: The postal application is a good example of an unknown. The problem statement mentions post, but not how a paper application enters the system. That answer changes the design.
+A: Reusing what exists saves effort, but the auction has its own unknowns, such as equal bids, that a shopping site never had to answer. These need a decision from the customer.
+
+## Hooker's seven general principles
+C: These are broad principles that guide every decision. The first, providing value, is the test for all the others: a feature nobody benefits from should not be built.
+R: A complicated multi-page application form would break KISS and reduce value, because good candidates may give up. Keeping interview rounds flexible follows the principle of being open to the future.
+A: Keeping the vision stops the site from slowly turning into an ordinary shop with auction features attached. Thinking first about the closing rule avoids rewriting the heart of the system.
+
+## How a project starts: SafeHome
+C: In the textbook, the SafeHome product begins with a business opportunity and a discussion among the people who can support it. Every project needs such a reason and someone who will champion it.
+R: Here the need is internal: HR's manual work is slow. The champion is the person who feels that pain and has the authority to give time and money to solve it.
+A: Here the need is a business opportunity. Because the problem statement does not say how the site earns money, the team must ask: the answer affects payment design.
+
+## Software myths: management
+C: A myth is a belief that sounds sensible but misleads. Managers hold such beliefs mostly under pressure, hoping for a quick fix. Teach each one as a claim first and let students judge it before you give the reality.
+R: The standards book gives a false feeling of safety: having it is not the same as using it, and it may not cover this system's needs. Adding people late fails because new people produce nothing until someone stops to train them, and every new person adds more communication.
+A: Outsourcing moves the coding elsewhere but not the responsibility. Only the company knows its auction rules, so it must state them, answer questions and review the work.
+
+## Software myths: customer
+C: Customers cannot see inside software, so they assume that a rough idea is enough to start and that it can be changed at any time without much cost.
+R: The developer who hears "good candidates" will choose a meaning of their own. HR discovers the difference only when the wrong list appears, and by then the data and code are built around the wrong idea.
+A: Software can be changed, but each late change must be traced through everything already built on the old decision. The same request is cheap on paper and expensive in a running system.
+
+## Software myths: practitioner
+C: Developers have myths too, often because programming feels like the real work and everything else feels like overhead.
+R: Delivery is the start of the system's working life, not the end. The example of "more than 2" against "2 or more" shows that reading the rule carefully finds a fault long before testing could.
+A: The person who wrote the bidding code may leave. The written design and auction rules are what let someone else repair it without breaking it. This is why they are deliverables, not decoration.
+
+## Prescriptive process models
+C: A prescriptive model gives a defined set of activities and an order for them. It brings stability and control, which helps when the work is well understood and hurts when it keeps changing.
+R: Recruitment already follows a fixed order in the office, so the team can plan with confidence and control progress against the plan.
+A: The auction business may change as users respond, so a fixed order with no way back would soon produce a plan that no longer matches reality.
+
+## The waterfall model (classic life cycle)
+C: In the waterfall model one activity finishes before the next begins, like water falling from step to step. It is easy to manage because progress is visible, but going back is hard.
+R: It can work here if HR writes down the whole procedure and agrees that it will not change during development. Each numbered stage then has a clear start and finish.
+A: The auction could be built this way, but nobody would try bidding until the end. Any misunderstanding made in the first stage would travel through all the others before being noticed.
+
+## Waterfall: the book's diagram
+C: Read the diagram as a relay race. What one activity produces is handed to the next, which depends completely on it.
+R: If the interview notes miss the HR interview round, the schedule, the design and the program will all miss it too.
+A: If the notes miss the cut-off price purchase, nothing later will contain it, until a user complains after the site is live.
+
+## Waterfall: when it fails
+C: The model fails when reality refuses to move in one direction: requirements change, the customer must wait long to see anything, and team members wait for one another.
+R: A new coding round after design means reopening finished stages. Seeing screens only before the drive leaves no time to correct them.
+A: The blocking state wastes paid time: the payment developers cannot finish until the bidding developers deliver what they depend on.
+
+## The V-model
+C: The V-model is the waterfall bent into a V. While going down we describe what is wanted; while going up we test it. Each test level checks the description opposite to it.
+R: Read the chain from the widest check to the smallest. The acceptance test is planned as soon as requirements are written, which forces HR to say what "working" means.
+A: The unit test checks one comparison, while the acceptance test checks the promise made to users. Both are needed: correct parts can still be joined wrongly.
+
+## Incremental process model
+C: Instead of one big delivery, the product is delivered in pieces. Each piece is built through all the activities and is usable. The first piece is the core product.
+R: After increment one, HR can already collect applications electronically even though screening is still done by hand. The team learns from that use before building the next piece.
+A: Each increment adds to a working site. If time runs short, messages and reports can wait without stopping auctions from running.
+
+## Incremental example: a word processor
+C: A word processor may first offer only basic editing and later add spelling checks and page layout. Users get value early and their comments shape the later releases.
+R: The first release is modest on purpose. HR's experience of real applications often changes what they want screening to do.
+A: The order follows dependence: items must exist before they can be bid for, and a winner must exist before money is collected.
+
+## Prototyping
+C: A prototype is a quick, rough model made to learn what is wanted. The customer reacts to something visible, and the team improves it until the need is understood.
+R: HR may not think of asking for years of experience until they see a list without it. Seeing the screen brings the missing requirement out.
+A: Buyers' first question, "Am I winning?", is obvious once they use the page and easy to miss in a meeting.
+
+## Prototyping: benefits and dangers
+C: The same quality that makes a prototype useful, that it looks real, also makes it dangerous. Behind the screen there may be no security, no error handling and no thought for load.
+R: Under deadline pressure it is tempting to use the prototype for the real drive. Real candidates' details would then sit in a system never designed to protect them.
+A: A prototype tested by one developer says nothing about hundreds of bidders. Agree before building it that it will be discarded or properly rebuilt.
+
+## The spiral model (Boehm)
+C: The spiral repeats planning, risk analysis, building and evaluation. Each turn gives a more complete result, and the biggest risks are faced early instead of at the end.
+R: Each loop names the risk it must reduce before moving on. For example, the postal application risk is settled while it is still only a design question.
+A: The risky matter of last-second bids is explored with a prototype in the second loop, before the full product depends on a wrong answer.
+
+## Spiral: across the whole life of software
+C: The spiral does not stop at first delivery. When a new enhancement is needed, another turn begins, so one model covers the software's whole life.
+R: Adding video interviews is a new small project with its own planning and risks, built on the existing system.
+A: Automatic bidding looks like a small feature but brings new risks, so it deserves its own turn of the spiral with risk analysis.
+
+## Concurrent model
+C: In real projects activities overlap. The concurrent model shows each activity as being in a state, such as under development or awaiting changes, and says which events move it.
+R: HR's new rule is an event. It pushes the screening model back to revision while work on the application form carries on.
+A: A change by the payment company affects only the payment design. Showing states makes it clear what is waiting and what can continue.
+
+## A word of caution on evolutionary models
+C: Flexibility has a price. It is hard to say how many cycles will be needed, and a team that rushes may weaken quality, while one that goes too slowly loses time.
+R: Recruitment has a hard date. Without a fixed list for each release, endless small requests would leave nothing finished when applications start arriving.
+A: Competition may push for quick new features, but a fault in bidding costs more than a late feature.
+
+## Component-based development
+C: Instead of writing everything, the team selects ready-made components, checks how they fit, designs the architecture around them, joins them and tests the whole.
+R: Writing an e-mail service from nothing would waste effort. The team's real work is the recruitment rules that no ready-made part provides.
+A: A trusted payment gateway is usually safer than a home-made one. It still has to be tested together with the rest of the site.
+
+## Formal methods and aspect-oriented development
+C: Formal methods state requirements in mathematics so that they can be checked for gaps and contradictions. Aspects are concerns, such as security, that appear in many parts and are designed once and applied everywhere.
+R: The formula leaves no room for argument about who is short-listed. Security is needed wherever personal data is shown or stored.
+A: The formula for the winner immediately raises a useful question: what if two bidders share the highest bid? Precise writing exposes the gap.
+
+## The Unified Process (UP)
+C: The Unified Process is driven by use cases (what users want to do), centred on architecture (the overall structure) and builds in iterations, each adding an increment.
+R: Each use case becomes a unit of work that can be analysed, built and tested, so progress is measured in things HR and candidates can do.
+A: Architecture comes early because handling many bids is a structural matter. It cannot easily be added after the pieces are built.
+
+## Phases of the Unified Process
+C: The five phases follow the life of the product: decide, design the foundation, build, hand over and keep running. Work of several kinds goes on within each phase.
+R: Notice that the first two phases answer "should we?" and "will the structure work?" before most of the code is written.
+A: Transition uses beta bidders because they find problems of real use that developers cannot find by themselves.
+
+## What happens in each phase
+C: A phase is finished when its result exists, not when its time is over. The results let the team and customer judge whether to continue.
+R: The elaboration result, saving and reading back one application, proves that screen, rules and database really connect.
+A: Sending one bid all the way to the database early tests the riskiest path while there is still time to change the architecture.
+
+## What is agility?
+C: Agility is the ability to react to change quickly and sensibly. It depends on short cycles, open communication and the customer working closely with the team.
+R: The new aptitude round is welcomed, but it is still discussed, estimated and planned into an increment. It is not typed straight into the live system.
+A: Quick response is a business advantage here: users who are surprised by losing may leave, and alerts keep them taking part.
+
+## Agility and the cost of change
+C: Normally a change grows more expensive the later it arrives. Agile practices, such as small increments, continuous testing and close collaboration, aim to keep that rise gentle.
+R: When each increment is small and recent, the developers still remember it and few other parts depend on it.
+A: Automated tests act as a safety net: after changing a bidding rule, the team learns within minutes whether anything else broke.
+
+## What is an agile process?
+C: An agile process assumes that many requirements and priorities cannot be predicted. It therefore delivers in increments and lets feedback guide the next one.
+R: The skills demanded change with technology, so screening criteria should be easy to change instead of being fixed in code.
+A: Crowd behaviour at closing time is best learnt from trial auctions, then built into the next increment.
+
+## The 12 agility principles
+C: The principles turn the idea of agility into daily habits. They concern delivering to the customer, working with people, keeping technical quality and improving the team.
+R: Having an HR officer with the team turns a week of mails about a rule into a five-minute talk.
+A: Counting only working software prevents the team from reporting "90 percent done" when no bid can yet be saved.
+
+## Extreme Programming (XP)
+C: XP is an agile method with four repeating activities: planning with user stories, simple design, disciplined coding and frequent testing. Each loop ends in a release.
+R: A first release that only accepts applications is small but real, and HR's comments on it guide the next stories.
+A: Velocity, the stories finished in a release, gives an honest basis for promising what the next release can contain.
+
+## XP planning: user stories
+C: A user story is a short note of something a user wants and why. The customer decides its value, the developers estimate its cost, and large stories are split.
+R: Each story names a different user. This helps students see that HR and job seekers want different things from the same system.
+A: Each story can be tested: either the purchaser can place a bid or they cannot. A story that cannot be tested is too vague.
+
+## XP design, coding and testing
+C: XP keeps design simple, writes tests before code, lets two people work at one computer and joins everyone's code often. The customer's acceptance tests decide whether a story is done.
+R: Testing 1, 2 and 3 years surrounds the limit of 2, which is exactly where a wrong comparison sign would show.
+A: The spike solution is a small experiment to learn how to handle two bids at once. It answers a technical doubt before the real design depends on it.
+
+## Scrum
+C: Scrum keeps a prioritised list of all wanted work, the product backlog. In each short sprint the team takes some items, finishes them and shows the result.
+R: Advertising and applying come first because every later step needs applications to exist.
+A: Registration and listing come first, since without users and items there can be no bidding.
+
+## Scrum patterns
+C: The patterns give the sprint its rhythm: a backlog, a time-boxed sprint with no changes inside it, a short daily meeting and a demonstration.
+R: Notice that the obstacle is spoken aloud on the first day it appears, so the Scrum master can get the skill list from HR.
+A: The missing test account would silently delay payment work if nobody asked about obstacles every day.
+
+## Lean Software Development
+C: Lean asks of every step: does this add value for the user? Whatever does not, such as waiting, rework or unused features, is waste.
+R: Typing details again adds no value and brings new typing errors. Entering them once and reusing them removes both.
+A: A feature that nobody uses still has to be tested and maintained, so not building it saves effort twice.
+
+## Dynamic Systems Development Method (DSDM)
+C: DSDM suits projects with tight time limits. Time is kept fixed, and the most useful functions are delivered first through incremental prototypes.
+R: Missing the drive date would make the system useless for a year, so reports give way to application and short-listing.
+A: An auction can run without private messages but not without bidding and a declared winner, which decides what is delivered first.
+
+## Agile Modeling (AM)
+C: Agile modelling still uses models, but only as many and as detailed as help someone. A model is a tool for thinking and communicating, not a product to admire.
+R: The data model is kept because future changes depend on understanding it. A screen sketch has done its job once the screen exists.
+A: The state diagram is worth keeping: anyone changing the auction later needs to know which moves are allowed.
+
+## Agile Unified Process (AUP)
+C: AUP takes the large phases of the Unified Process in order, and within each repeats short cycles of modelling, implementing, testing and deploying.
+R: Managers see a clear overall order, while HR sees small working parts often.
+A: Bidding goes through a full cycle and is used by beta users before payment work builds on it.
+
+## Compare the agile methods
+C: The methods share agile values but emphasise different things. Teams often combine them, for example Scrum for managing the work and XP for engineering practices.
+R: The deadline is the strongest force here, which favours time-boxed methods.
+A: Frequent change and the cost of faults are the strongest forces here, which favours strong testing together with a flexible backlog.
+
+## The cleanroom strategy
+C: The name comes from the clean rooms where electronic chips are made: dirt is kept out instead of being cleaned off later. In software, the team verifies correctness before testing.
+R: A wrongly rejected candidate may never know and never complain, so testing after the fact may miss it. Verifying the rule beforehand is the safer path.
+A: A wrong winner cannot simply be corrected after money has changed hands, so correctness must be built in.
+
+## Cleanroom process model
+C: Each increment is specified, designed and verified before coding. Testing then imitates real usage statistically, and the result is used to certify reliability.
+R: Testing most heavily the paths that candidates use most gives the best estimate of how reliable the system will feel.
+A: Rare actions still need testing, but the share of test cases reflects how often users really perform each action.
+
+## Box structure specification
+C: The three boxes describe one thing at increasing depth. First only what goes in and comes out, then what must be remembered, and finally the steps inside.
+R: Follow the three numbered boxes: the same screening function becomes clearer at each level without changing its behaviour.
+A: The state box matters here, since the answer to a bid depends on what came before: the current highest bid and the closing time.
+
+## Box structure refinement
+C: A large box is divided into smaller ones, level by level. Each has enough information to be designed without knowing the inside of the others.
+R: Four teams could work on the four selection stages, provided they agree what passes from one stage to the next.
+A: The stages of an auction happen in order, and each hands a clear result to the next, such as the winner passed to confirmation.
+
+## Revision: compare the process models
+C: No model is best everywhere. Compare how well the requirements are known, how much risk there is, how soon something is needed and how involved the customer can be.
+R: Stable requirements allow waterfall, but incremental is usually better because HR gets something useful sooner.
+A: Changing requirements and high risk point towards models that repeat and evaluate.
+
+## Which model would you choose?
+C: In an exam, name the model, then give reasons taken from the case, and mention one drawback. The reasoning earns the marks.
+R: A model answer: "Incremental, because the steps are known and application collection is useful alone. A drawback is that the overall structure must be planned early so later increments fit."
+A: A model answer: "Scrum with XP practices, because users' wishes will change and bidding needs constant testing. A drawback is that the final scope and cost are harder to fix in advance."

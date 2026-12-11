@@ -1,0 +1,303 @@
+=== Risk Strategies and Software Risks | Compare reactive and proactive handling for both cases; Classify the risks of each case; Apply the SEI risk principles
+## Reactive versus proactive
+@tree Strategies
+= A reactive team deals with risks after they happen; a proactive team plans for them in advance.
+R- **Reactive:** the HR trainer falls ill the week before the drive, and the team scrambles
+R- **Proactive:** a second trainer is prepared in advance
+A- **Reactive:** the payment gateway goes down during a big auction and the team finds out from angry buyers
+A- **Proactive:** a backup gateway and monitoring are arranged before launch
+? Which strategy costs less in the long run?
+! Proactive: preparing in advance costs far less than a crisis.
+## What is a software risk? Categories
+= A risk is something that may happen (uncertainty) and would cause a loss; project, technical and business risks are the main kinds.
+R- **Project risk:** HR staff are not trained in time
+R- **Technical risk:** the e-mail service is unreliable for result announcements
+R- **Business risk:** companies prefer a cheaper job portal
+A- **Project risk:** the team is too small for the deadline
+A- **Technical risk:** the system cannot handle many bids at the last minute
+A- **Business risk:** buyers prefer a competing auction site
+? Which category is "bids cannot be handled in the last minute"?
+! Technical risk.
+## Seven principles of risk management (SEI)
+@steps
+= Maintain a global perspective, take a forward-looking view, encourage open communication, integrate, emphasise a continuous process, develop a shared vision and encourage teamwork.
+R- **Open communication:** HR tells the team early that the process may change
+R- **Shared vision:** managers and HR agree on the aim
+A- **Open communication:** the testers report load problems early
+A- **Shared vision:** owner, sellers and developers agree on what "fair" means
+? Which principle says "think about what might happen later"?
+! A forward-looking view.
+
+=== Risk Identification | Use a risk checklist for each case; Judge if each project is at serious risk; Assess the impact of each risk
+## The risk item checklist
+@tree Checklist
+= A checklist asks about size, business impact, customer, process, technology, tools, staff and so on.
+R- **Size:** small project; few risks
+R- **Customer:** managers and HR may change their mind
+R- **Staff:** HR staff new to computers
+A- **Size:** medium project
+A- **Technology:** real-time bidding with many users
+A- **Business impact:** money is involved, so failures are costly
+? Which checklist item is "real-time bidding with many users"?
+! Technology.
+## Is the project at serious risk? Eleven questions
+= A set of eleven yes-or-no questions; many "no" answers mean serious risk.
+R- **Question:** have top managers and HR formally committed to support?
+R- **Question:** do end users want the system?
+A- **Question:** is the owner committed to the auction site?
+A- **Question:** are sellers and buyers involved in the requirements?
+? What does a "no" on "have the end users been involved" suggest?
+! The system may not meet real needs: a serious risk.
+## Impact assessment table
+= Rate each risk by its effect on performance, support, cost and schedule.
+R- **Risk:** HR trainer unavailable → schedule: marginal; cost: marginal
+A- **Risk:** payment gateway fails during peak → performance: critical; cost: critical
+? Which of the two risks is more serious?
+! The auction payment failure: it is critical for both performance and cost.
+
+=== Risk Projection: Risk Table and Risk Exposure | Build a risk table for each case; Rank risks by exposure; Compute risk exposure
+## Four projection steps
+@steps
+= Estimate the likelihood, describe the consequences, estimate the impact and note the accuracy.
+R- **Likelihood:** HR trainer unavailable, 40 percent
+R- **Consequence:** a delay in training
+A- **Likelihood:** gateway fails at peak, 30 percent
+A- **Consequence:** buyers cannot pay and trust is lost
+? What does the last step record?
+! How accurate the estimate is.
+## The risk table
+@tree Risk table
+= A risk table lists each risk, its category, probability and impact, sorted by probability and impact.
+R- **Trainer unavailable:** PS (project size), 40 percent, impact 2
+R- **E-mail unreliable:** TE (technical), 30 percent, impact 3
+A- **Gateway fails:** TE (technical), 30 percent, impact 1 (catastrophic)
+A- **Team too small:** ST (staff), 50 percent, impact 2
+? Which auction risk should be at the top of a table sorted by impact?
+! The gateway failure: it is catastrophic.
+## Risk and management concern
+= Risks with high impact and low probability still deserve attention; the "cut-off line" separates risks to manage from those to ignore.
+R- **Above the line:** trainer unavailable
+R- **Below the line:** colour of the login page
+A- **Above the line:** gateway failure
+A- **Below the line:** slow loading of one decorative image
+? Why watch a rare but catastrophic risk?
+! The loss is so large that even a small probability is worth planning for.
+## Risk exposure: the book's worked example
+@steps
+= Risk exposure RE = P × C, where P is probability and C is the cost if it happens.
+R- **Risk:** HR trainer unavailable. P = 40 percent, C = Rs 50,000 → RE = 0.40 × 50,000 = Rs 20,000
+A- **Risk:** gateway fails at peak. P = 30 percent, C = Rs 200,000 → RE = 0.30 × 200,000 = Rs 60,000
+? A risk has probability 20 percent and cost Rs 100,000. What is the exposure?
+! 0.20 × 100,000 = Rs 20,000.
+
+=== Risk Refinement, RMMM and the RMMM Plan | Refine a risk in condition-transition-consequence form; Plan mitigation, monitoring and management; Write a risk information sheet
+## Risk refinement (CTC format)
+@steps
+= Say it as: Given that [condition], there is concern that [transition], which will cause [consequence].
+R- **Condition:** only one HR trainer is available
+R- **Transition:** the trainer may fall ill
+R- **Consequence:** the drive is delayed
+A- **Condition:** only one payment gateway is used
+A- **Transition:** it may fail at peak
+A- **Consequence:** buyers cannot pay
+? Why refine a risk into condition, transition and consequence?
+! It turns a vague worry into specific causes that can be managed one by one.
+## Mitigation, monitoring and management
+@tree RMMM
+= Mitigation reduces the chance; monitoring watches for signs; management is the plan if it happens.
+R- **Mitigation:** train a second person
+R- **Monitoring:** check the trainer's availability weekly
+R- **Management:** use the second person
+A- **Mitigation:** arrange a backup gateway
+A- **Monitoring:** watch gateway response time
+A- **Management:** switch to the backup if the first fails
+? Which of the three is "switch to the backup gateway"?
+! Management (contingency).
+## Cost of RMMM and the 80-20 rule
+= RMMM takes effort; about 80 percent of the overall risk comes from about 20 percent of the risks, so focus on those.
+R- **Focus:** trainer unavailable and e-mail unreliable
+A- **Focus:** gateway failure and last-minute load
+? Why not plan for every risk?
+! The cost of managing all of them is too high; the top few risks give most of the benefit.
+## The RMMM plan and risk information sheet
+= Each important risk is recorded on a risk information sheet with its mitigation, monitoring and management steps.
+R- **Sheet:** Risk R1, trainer unavailable, P 40 percent, impact marginal, mitigation: second trainer
+A- **Sheet:** Risk A1, gateway failure, P 30 percent, impact catastrophic, mitigation: backup gateway
+? Which section tells the team what to do if the risk happens?
+! The management (contingency) section of the sheet.
+
+=== Software Quality and Quality Factors | Apply Garvin's dimensions to both cases; Use McCall's and ISO 9126 factors; See the cost of late errors
+## Garvin's eight quality dimensions
+@tree Garvin
+= Performance, feature, reliability, conformance, durability, serviceability, aesthetics and perception.
+R- **Performance:** a result list appears fast
+R- **Conformance:** follows the HR rules exactly
+R- **Aesthetics:** a clean application form
+A- **Performance:** bids appear within 2 seconds
+A- **Reliability:** no lost bids
+A- **Perception:** buyers trust the site
+? Which dimension is "the site looks trustworthy to buyers"?
+! Perception.
+## McCall's quality factors
+= Factors are grouped by product operation, product revision and product transition.
+R- **Operation:** correctness, reliability, usability
+R- **Revision:** maintainability (change rules), testability
+R- **Transition:** portability (move to another server)
+A- **Operation:** correctness, efficiency, integrity
+A- **Revision:** flexibility (new payment method)
+A- **Transition:** interoperability (work with the payment gateway)
+? Which McCall group does "easy to change the screening rule" fall into?
+! Product revision (maintainability).
+## ISO 9126 quality factors
+@tree ISO 9126
+= Functionality, reliability, usability, efficiency, maintainability and portability.
+R- **Functionality:** short-list, schedule, announce
+R- **Usability:** easy for HR and job seekers
+A- **Reliability:** bids never lost
+A- **Efficiency:** fast under load
+? Which factor measures speed and resource use?
+! Efficiency.
+## The cost of fixing errors late
+@steps
+= The later an error is found, the more it costs to correct.
+R- **Requirements:** a missing rule found now costs 1 unit
+R- **After release:** the same rule costs 60 to 100 units
+A- **Design:** a wrong closing rule found now costs about 6 units
+A- **After release:** it costs 60 to 100 units and trust
+? Why is the cost so much greater after release?
+! Many users are affected, the code and tests must be redone, and the damage must be repaired.
+
+=== Reviews: Defect Amplification and Formal Technical Reviews | Show defect amplification in both cases; Compare effort with and without reviews; Run a formal technical review
+## Defect amplification model
+= An error made early gets passed on and multiplied in later steps.
+R- **Example:** a wrong screening rule in design becomes wrong code in several modules
+A- **Example:** a wrong bid rule becomes wrong checks in several places
+? Why does an error in design cost more than one in coding?
+! It is copied into everything built from the design.
+## Without reviews
+@steps
+= Errors pass from step to step with no filter, and reach testing in large numbers.
+R- **Flow:** requirement error → design error → code error → many failures in testing
+A- **Flow:** requirement error → design error → code error → many failures in testing
+? Where are the errors found first without reviews?
+! In testing, which is expensive.
+## With reviews
+@steps
+= Each review filters out most errors before they pass on.
+R- **Flow:** review requirements → review design → review code → few errors reach testing
+A- **Flow:** review requirements → review design → review code → few errors reach testing
+? What does a review do to the number of errors passed on?
+! It reduces it.
+## Effort with and without reviews, and the review model
+= Reviews cost effort early but save much more later.
+R- **Example:** 10 hours of review saves 40 hours of rework
+A- **Example:** 15 hours of review saves 90 hours of rework
+? In the auction example, how many hours are saved for every review hour?
+! 90 / 15 = 6 hours.
+## FTR: objectives and the review meeting
+@tree FTR
+= A formal technical review (FTR) has 3 to 5 reviewers, prepares in advance and meets for under two hours.
+R- **Review:** the screening rules
+R- **Producer:** the analyst; reviewers: HR representative, tester
+R- **Outcome:** accept, accept with changes or reject
+A- **Review:** the bidding design
+A- **Producer:** the designer; reviewers: developer, tester, seller
+A- **Outcome:** accept, accept with changes or reject
+? What are the three possible results of an FTR?
+! Accept, accept with modifications, or reject.
+## Review guidelines
+= Review the product not the person, set an agenda, limit debate, record problems, prepare in advance.
+R- **Rule:** comment on the rule, not on the analyst
+A- **Rule:** comment on the design, not on the designer
+? Why review the product and not the person?
+! People become defensive otherwise, and the review stops finding errors.
+
+=== Software Quality Assurance: Tasks, Goals, Metrics | Plan SQA for both cases; List the SQA tasks; Use statistical SQA
+## Elements of SQA
+@tree SQA
+= SQA covers standards, reviews, testing, change control, measurement, record keeping and risk management.
+R- **Standards:** how screening rules are documented
+R- **Reviews:** every change to the rules
+A- **Standards:** coding standard for the bid module
+A- **Change control:** every change to payment is approved
+? Which SQA element controls "who may change the closing rule"?
+! Change control.
+## SQA tasks
+@steps
+= Prepare a plan, take part in the process, review work products, audit, ensure deviations are handled, record and report.
+R- **Review:** check that screening test cases exist
+A- **Audit:** check that every change to payment was approved
+? What is an SQA audit?
+! An independent check that the agreed process and standards were followed.
+## SQA goals, attributes and metrics
+= Goals such as requirements quality, design quality, code quality and quality control effectiveness, each with metrics.
+R- **Goal:** requirements quality; **metric:** ambiguity of requirements
+A- **Goal:** code quality; **metric:** defects per KLOC
+? Which metric belongs to "quality control effectiveness"?
+! Defect removal efficiency.
+## Statistical SQA
+= Collect defect causes, find the vital few causes (80-20) and fix them.
+R- **Defects:** 60 percent come from unclear requirements
+A- **Defects:** 50 percent come from timing mistakes in bidding
+? What do you do with such a result?
+! Fix the vital few causes first: improve requirements for recruitment and timing tests for the auction.
+
+=== Software Reliability and Safety; Introduction to Reengineering | Measure reliability and availability for both cases; Consider safety; Understand maintenance
+## Measuring reliability
+@steps
+= MTBF = MTTF + MTTR, and availability = MTTF / (MTTF + MTTR) × 100.
+R- **Example:** MTTF = 200 hours, MTTR = 8 hours → MTBF = 208 hours, availability = 200 / 208 = 96.2 percent
+A- **Example:** MTTF = 400 hours, MTTR = 2 hours → MTBF = 402 hours, availability = 400 / 402 = 99.5 percent
+? Which case has higher availability and why?
+! The auction: it fails less often and is repaired much faster.
+## Software safety
+= Safety looks at hazards that could cause harm to people or property.
+R- **Hazard:** exposure of candidates' personal data
+A- **Hazard:** loss of a buyer's money
+? Is a wrong highest bid a safety hazard or a reliability failure?
+! A reliability failure, with financial harm.
+## Software maintenance and supportability
+@tree Maintenance
+= Corrective, adaptive, perfective and preventive maintenance keep the software useful.
+R- **Corrective:** fix a wrong short-list rule
+R- **Adaptive:** adapt to a new e-mail provider
+A- **Perfective:** add a bid alert
+A- **Preventive:** restructure the bid code for easier change
+? Which type is "add wallet payment"?
+! Perfective (or adaptive, if it is forced by an outside change).
+
+=== Reengineering: BPR, Software Reengineering, Reverse, Restructure, Forward | Apply business process reengineering to the recruitment case; Apply software reengineering to both; Explain reverse and forward engineering
+## Business process reengineering model
+@steps
+= Business definition, process identification, process evaluation, process specification and design, prototyping, refinement and instantiation.
+R- **Process:** manual recruitment through newspaper and post
+R- **Reengineered:** online applications, automatic short-listing, e-mail updates
+A- **Process:** physical auction
+A- **Reengineered:** online auction
+? Which BPR step decides which processes need change?
+! Process evaluation.
+## Software reengineering process model
+@steps
+= Inventory analysis, document restructuring, reverse engineering, code restructuring, data restructuring and forward engineering.
+R- **Inventory:** the old HR system and its files
+R- **Reverse:** recover the screening rules from the old code
+A- **Inventory:** the old auction code and database
+A- **Forward:** rebuild with a modern layered design
+? What comes first in the model?
+! Inventory analysis.
+## Reverse engineering
+= Analyse a program to recover its design and specification.
+R- **Recover:** the screening rules from a ten-year-old program
+A- **Recover:** the bidding rules from an old script
+? Why reverse engineer?
+! The documents are lost, but the rules must be kept in the new system.
+## Restructuring and forward engineering
+@tree Restructure
+= Restructuring cleans code and data without changing behaviour; forward engineering builds the new system with the recovered design.
+R- **Restructure:** clean up code and data of the HR system
+R- **Forward:** rebuild with a web front end
+A- **Restructure:** simplify the bid code and rename data fields
+A- **Forward:** rebuild as a layered web system
+? How does restructuring differ from forward engineering?
+! Restructuring keeps the same behaviour; forward engineering produces a new system with a new design.
+

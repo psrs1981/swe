@@ -1,0 +1,190 @@
+## Verification and validation
+C: Verification checks that we build the product right, by comparing each piece of work with its specification. Validation checks that we build the right product, by asking whether the finished system does what the customer needs. Both are needed.
+R: Verification asks whether the screening module follows the screening rules in the design. Validation asks whether the whole system really helps HR hire quickly and fairly.
+A: Verification asks whether the bid check follows the rule "higher than the highest bid". Validation asks whether a real seller and buyer can complete an auction.
+
+## Characteristics of a testing strategy
+C: A good strategy reviews early, tests from the small to the large, follows a plan and keeps testing as the system grows. It is a road map, not a last-minute activity.
+R: The screening rules are reviewed before coding. Screening is tested alone, then together with scheduling and announcement.
+A: The bidding rules are reviewed before coding. The bid check is tested alone, then bidding and closing together.
+
+## Who tests the software?
+C: Developers test their own units. An independent test group tests the integrated system, because a fresh view finds different errors. The two work together.
+R: The developer tests the short-list function; an independent group runs an end-to-end test with real HR data.
+A: The developer tests the bid check; an independent group runs a load test with many buyers.
+
+## The big picture: testing spiral
+C: Testing moves outward like a spiral: unit testing at the centre, then integration, validation and system testing. Each turn tests a larger piece of the software.
+R: Unit: the screening function. Integration: screening with scheduling. Validation: against the requirements. System: with e-mail and the candidate database.
+A: Unit: the bid check. Integration: bidding with closing. Validation: against the requirements. System: with the payment gateway and the database.
+
+## When are we done testing?
+C: We are never done; we stop when the remaining risk is acceptable. Statistical models of failures help to estimate how many errors remain.
+R: Stop when the failure rate of the recruitment system falls below the level the customer accepted.
+A: Stop when the number of new defects found per week falls below the agreed limit.
+
+## What unit testing checks
+C: Unit testing exercises one module in isolation. It checks the interface, the local data, the boundary conditions, the independent paths and the error-handling paths.
+R: Does shortlist() take a vacancy and return a list? What happens with exactly the minimum experience? What happens with an empty application?
+A: Does placeBid() take an item and an amount? What happens with a bid equal to the highest? What happens with a bid on a closed item?
+
+## Unit test environment: drivers and stubs
+C: A module cannot run alone, so we build test scaffolding. A driver is a small main program that calls the module. A stub replaces a module that the unit calls.
+R: A driver calls shortlist() with sample candidates. A stub for the e-mail module only prints "mail sent".
+A: A driver calls placeBid() with sample bids. A stub for the payment gateway always answers "paid".
+
+## Integration testing: big bang versus incremental
+C: Big bang joins all modules and tests at once, so a failure is hard to trace. Incremental integration adds one module at a time, so an error is easier to locate.
+R: With big bang, a failure could be in screening, scheduling or announcement. With incremental, add scheduling to screening, test, then add announcement.
+A: With big bang, a failure could be in accounts, bidding or closing. With incremental, add bidding to accounts, test, then add closing.
+
+## Top-down integration
+C: Start with the main control module and move down, adding the modules it calls. Stubs stand in for modules not yet integrated.
+R: Recruitment manager first, then screening, scheduling and announcement, with a stub for scheduling while screening is tested.
+A: Auction manager first, then account, bidding and closing, with a stub for closing while bidding is tested.
+
+## Bottom-up integration
+C: Start with the lowest-level modules, combine them in clusters and test each cluster with a driver. Move upward as clusters pass.
+R: The candidate file and screening form a cluster, tested by a driver.
+A: The bid database and bidding form a cluster, tested by a driver.
+
+## Integration test work products
+C: Integration testing produces a test plan, the test procedures and a record of the results. A written plan makes testing repeatable.
+R: The plan lists which modules are joined in which order. The results show pass or fail for each test.
+A: The plan lists the order accounts, bidding and closing are joined. The results list defects found and fixed.
+
+## Regression testing
+C: Every change can break something that worked. Regression testing repeats earlier tests after each change to make sure old functions still work.
+R: After a new experience rule, all earlier short-list tests are run again.
+A: After a change to fee calculation, all bid and payment tests are run again.
+
+## Smoke testing
+C: In smoke testing the team builds the system every day and runs a quick check of the main functions. If the smoke test fails, the build is not stable enough for further testing.
+R: Each day check that a candidate can apply and that HR can see the application.
+A: Each day check that a buyer can log in and place a bid.
+
+## Object-oriented testing strategy
+C: In object-oriented software the smallest unit is the class. We test each class, then groups of classes that work together (cluster testing).
+R: Candidate and Vacancy are tested alone, then the cluster of Candidate, Application and Vacancy.
+A: Item and Bid are tested alone, then the cluster of User, Bid and Item.
+
+## Testing web apps and mobile apps
+C: Web and mobile apps are tested for content, interface, navigation, function, performance, compatibility and security. Many users and many devices make performance and compatibility important.
+R: Check that vacancy details are correct, links lead to the right pages and the form works on a phone.
+A: Check that pages load quickly with many buyers, a buyer cannot see another's payment details, and bidding works on different phones and browsers.
+
+## Validation testing
+C: Validation testing checks the software against the requirements that the customer agreed. The requirements document is the source of the test cases.
+R: Each requirement in the recruitment SRS has at least one test.
+A: Each requirement in the auction SRS has at least one test.
+
+## Alpha and beta testing
+C: In alpha testing real users try the software at the developer's site, with the developer watching. In beta testing real users try it at their own site, without the developer present.
+R: HR staff try the system in the developer's office (alpha). A few colleges use it for real campus drives (beta).
+A: Staff and selected sellers try it at the developer's site (alpha). A small group of real buyers and sellers use it live (beta).
+
+## System testing
+C: System testing checks the whole system working with its hardware, network and other systems. It includes recovery, security, stress and performance testing.
+R: Recovery: restart after a crash with no lost applications. Security: only HR sees candidate marks.
+A: Stress: a very large number of bids in the last minute. Performance: how fast the highest bid is shown.
+
+## The debugging process
+C: Testing finds a failure; debugging finds its cause and corrects it. After the fix we test again.
+R: A qualified candidate is rejected. The cause is "greater than" used instead of "greater than or equal". Correct it and re-run the tests.
+A: A lower bid is accepted. The cause is a reversed comparison. Correct it and re-run the tests.
+
+## Why debugging is difficult
+C: The symptom may appear far from the cause, may disappear when you look for it, or may depend on timing. Pressure to finish makes it harder.
+R: The wrong list appears on the HR screen, but the fault is in the file reading code.
+A: Two bids at the same instant give a wrong highest bid only sometimes, which is hard to reproduce.
+
+## Debugging strategies
+C: Brute force examines everything. Backtracking follows the code back from the symptom. Cause elimination lists possible causes and tests them one by one.
+R: Backtrack from the wrong short-list through the screening code.
+A: List possible causes of the wrong highest bid (data, timing, rule) and test each.
+
+## Correcting the error
+C: Before fixing, ask whether the same fault exists elsewhere and whether the fix may create a new error. Then test again.
+R: Check other modules that use the same experience rule.
+A: Check every other place where bids are compared.
+
+## Characteristics of testability
+C: Software is easy to test if it is operable, observable, controllable, decomposable, simple, stable and understandable. Design for testability from the start.
+R: HR can see the status of every application, so the tester can observe the system.
+A: The bid log shows every bid and its time, so the tester can see what the system did.
+
+## Black-box and white-box views
+C: Black-box testing checks what the software does without looking at the code. White-box testing checks the internal paths and needs the code.
+R: Black-box: enter an application and check the short-list. White-box: make sure every branch of the rule runs.
+A: Black-box: place bids and check the highest. White-box: make sure every branch of the bid check runs.
+
+## Flow graph notation
+C: A flow graph draws each statement or block as a node and each jump of control as an edge. A node with two outgoing edges is a decision.
+R: The graph has six nodes: read, skills ok?, experience ok?, add to list, reject, end.
+A: The graph has seven nodes: read bid, open?, higher?, store, refuse closed, refuse low, end.
+
+## Three ways to compute V(G)
+C: Cyclomatic complexity V(G) tells how many independent paths there are. Three ways give the same answer: the number of regions, edges minus nodes plus two, and the number of decisions plus one.
+R: E = 7, N = 6 gives 7 − 6 + 2 = 3. There are 2 decisions, so 2 + 1 = 3. Both agree.
+A: E = 8, N = 7 gives 8 − 7 + 2 = 3. There are 2 decisions, so 2 + 1 = 3. Both agree.
+
+## Four steps to derive test cases
+C: Draw the flow graph, compute V(G), list the independent paths, and write a test case for each path.
+R: Three paths: 1-2-3-4-6, 1-2-3-5-6 and 1-2-5-6, so three test cases.
+A: Three paths: 1-2-3-4-7, 1-2-3-6-7 and 1-2-5-7, so three test cases.
+
+## Worked example from the book: procedure average
+C: The textbook shows the four steps on the procedure "average". We apply the same four steps to our own two modules.
+R: Test 1: skills ok, 3 years, short-listed. Test 2: skills ok, 1 year, rejected. Test 3: skills missing, rejected.
+A: Test 1: open, bid 600 over 500, stored. Test 2: open, bid 400, refused. Test 3: closed, refused.
+
+## A small example to try
+C: Practise by adding one more decision and seeing what it does to V(G) and to the number of tests.
+R: Adding the age check 21 to 35 makes 3 decisions, so V(G) = 4.
+A: Adding "the bidder is not the seller" makes 3 decisions, so V(G) = 4.
+
+## Graph matrices
+C: A graph matrix is a table with a row and column for every node. A 1 in a cell means an edge. It lets a tool analyse paths automatically.
+R: Row 2 has a 1 in column 3 and column 5, showing the two outgoing edges of the skills decision.
+A: Row 2 has a 1 in column 3 and column 5, showing the two outgoing edges of the open decision.
+
+## Control structure testing
+C: Besides paths, test each condition as true and as false, test data flow, and test loops with zero, one, a few and many passes.
+R: Test experience ≥ 2 as true and false. Run the loop over applications with 0, 1 and many applications.
+A: Test amount > highest as true and false. Run the loop over bids with 0, 1 and many bids.
+
+## Black-box testing and graph-based methods
+C: Black-box tests use the specification, not the code. Graph-based methods model objects and their relationships, then test them.
+R: Delete a vacancy and see what happens to its applications.
+A: Remove an item and see what happens to its bids.
+
+## Equivalence partitioning
+C: Divide the inputs into classes that the program should treat alike. One test from each class represents the whole class.
+R: Experience: valid is 2 or more years, invalid is less than 2, and invalid also is not a number.
+A: Bid: valid is above 500, invalid is 500 or less, and invalid also is not a number. Tests: 600, 400, "abc".
+
+## Boundary value analysis
+C: Errors cluster at the edges of the classes, so test just below, on and just above each boundary.
+R: Experience boundary 2: test 1, 2, 3. Age 21 to 35: test 20, 21, 35, 36.
+A: Bid boundary 500: test 499, 500, 501. Closing time: bids one second before and after.
+
+## Orthogonal array testing
+C: When there are many input factors with few values each, an orthogonal array chooses a small set of tests that cover every pair of values.
+R: Skills (3), experience (3) and qualification (3) make 27 combinations; an L9 array needs only 9.
+A: Browser (3), device (2) and payment method (3) make 18 combinations; a small array covers every pair with far fewer tests.
+
+## OO test-case design
+C: An object-oriented test case names the class, lists the messages and operations, the expected states, the exceptions and any external conditions.
+R: Class Application: messages create, submit, shortlist, reject; states received, short-listed, rejected.
+A: Class Auction: messages open, placeBid, close; states open, closed, sold.
+
+## Random and partition testing of a class
+C: Random testing tries random sequences of operations. Partition testing groups operations by type and tests each group.
+R: Try create, submit, shortlist, reject, shortlist again; the last one should be refused.
+A: Try open, placeBid, close, placeBid; the last one should be refused.
+
+## Interclass testing and behaviour models
+C: Interclass testing checks how classes collaborate, using sequence diagrams for the messages and state diagrams for behaviour.
+R: Follow the messages Application → Vacancy → Candidate.
+A: Follow the messages Bid → Item → User.
+

@@ -1,0 +1,174 @@
+=== Requirements Engineering and its Seven Tasks | Say what the requirements of each case are; Apply the seven tasks to both cases; Spot why gathering requirements is hard
+## Why requirements engineering matters
+@tree Requirements engineering
+= It is the bridge between what stakeholders need and what developers design and build.
+R- **Stakeholder need:** "Hire the right engineers quickly and fairly"
+R- **Requirement:** "The system shall record every application and show its status to HR"
+R- **Risk without it:** the team builds a nice form that HR cannot use for short-listing
+A- **Stakeholder need:** "Sell items and be sure the highest bidder wins"
+A- **Requirement:** "The system shall accept only a bid higher than the current highest bid"
+A- **Risk without it:** the site works in a demo but cannot settle two bids that arrive together
+? Brooks said the hardest part is deciding what to build. Which case would you find harder to decide, and why?
+! Answers vary. Recruitment has many rules that live in people's heads; auction has strict timing and money rules.
+## The seven tasks at a glance
+@steps
+= Inception, elicitation, elaboration, negotiation, specification, validation and management are the seven requirements engineering tasks.
+R- **Inception:** technical management says "we need more developers this year"
+R- **Elicitation:** ask HR and managers what skills and process they want
+R- **Elaboration:** refine into models: candidate, vacancy, interview
+R- **Negotiation:** managers want 5 interview rounds, HR can run only 3; agree
+R- **Specification:** write the requirements down
+R- **Validation:** managers and HR review the document
+R- **Management:** control changes when the rules change next year
+A- **Inception:** the company wants an online auction website
+A- **Elicitation:** ask sellers, buyers and the owner what they need
+A- **Elaboration:** build models of user, item, bid, purchase
+A- **Negotiation:** sellers want low fees, owner wants income; agree on a fee
+A- **Specification:** write the rules of bidding and payment
+A- **Validation:** check the document with a sample seller and buyer
+A- **Management:** track a later change such as "add wallet payment"
+? Which task would you repeat if the owner suddenly adds a new payment method?
+! Management: record the change, assess its effect, then update elaboration and specification.
+## Tasks 1 to 3: inception, elicitation, elaboration
+@steps
+= Inception sets the scope, elicitation collects the needs, elaboration turns them into a model.
+R- **Inception:** who wants the system and what is the first aim? Technical managers; hire faster
+R- **Elicitation:** meet HR, interviewers and managers; list what each wants
+R- **Elaboration:** draw job seeker, vacancy, application, test, interview
+A- **Inception:** the owner wants an auction site; the first aim is to sell online
+A- **Elicitation:** meet sellers and buyers; list listing, bidding, payment, confirmation
+A- **Elaboration:** draw user, item, bid, purchase and their links
+? What question would you ask in inception for each case?
+! Recruitment: who will use the system and what hiring problem does it solve? Auction: who sells, who buys, and what should the website earn?
+## Problems of elicitation
+= Scope, understanding and volatility problems make gathering requirements hard.
+R- **Problem of scope:** unclear whether the system also handles salary negotiation
+R- **Problem of understanding:** HR and managers use different words for "short-listed"
+R- **Problem of volatility:** hiring rules change every year
+A- **Problem of scope:** unclear whether the site also handles delivery of items
+A- **Problem of understanding:** sellers say "reserve price", buyers say "minimum"
+A- **Problem of volatility:** new payment methods keep arriving
+? Name the problem: "the customer keeps changing the closing rule of the auction".
+! Volatility: the requirements change over time.
+## Tasks 4 to 7: negotiation, specification, validation, management
+= After elicitation we agree, write, check and control the requirements.
+R- **Negotiation:** limit interview rounds to what HR can run
+R- **Specification:** write each requirement in a numbered list
+R- **Validation:** read it with HR; is anything missing or contradictory?
+R- **Management:** keep a record of every change to the screening rules
+A- **Negotiation:** agree a seller fee that both owner and sellers accept
+A- **Specification:** write "bid must exceed the highest bid" as a numbered rule
+A- **Validation:** walk a test buyer through bidding on paper
+A- **Management:** record "add wallet payment" as a change request
+? Why is validation done before design starts?
+! A wrong requirement found now costs far less than a wrong design found after the code is written.
+
+=== Functional and Non-Functional Requirements; the Requirements Document | Separate functional from non-functional requirements in both cases; Identify the stakeholders and their viewpoints; Outline the SRS for each case
+## Functional and non-functional requirements
+@tree Requirements
+= A functional requirement says what the system does; a non-functional requirement says how well it must do it.
+R- **Functional:** the system shall accept an application with a resume
+R- **Functional:** the system shall schedule the written test for short-listed candidates
+R- **Non-functional:** candidate personal data shall be visible only to HR
+A- **Functional:** the system shall let a registered buyer place a bid
+A- **Functional:** the system shall declare the highest bidder the owner at closing
+A- **Non-functional:** a bid shall be accepted and shown within 2 seconds
+? Is "the site shall be available 24 hours" functional or non-functional?
+! Non-functional: it describes how well (availability) rather than what the system does.
+## How to identify and state non-functional requirements
+= State each non-functional requirement so that it can be measured and tested.
+R- **Security:** only HR staff can view candidate marks
+R- **Usability:** a job seeker can apply in under 5 minutes
+R- **Reliability:** no application is lost if the server restarts
+A- **Performance:** show the highest bid within 2 seconds of a new bid
+A- **Security:** passwords stored in encrypted form
+A- **Availability:** the site is available 99.5 percent of the time during auctions
+? Rewrite "the auction site should be fast" so that it can be tested.
+! "The site shall show a new bid to all viewers within 2 seconds."
+## Stakeholders and multiple viewpoints
+@tree Stakeholders
+= A stakeholder is anyone with a stake in the outcome; each has a different viewpoint.
+R- **Technical management:** wants skilled people hired at low cost
+R- **HR:** wants a simple, fair and quick process
+R- **Interviewers:** want the right information about each candidate
+R- **Job seekers:** want a fair chance and quick news
+A- **Sellers:** want a good price and easy listing
+A- **Purchasers:** want fair bidding and safe payment
+A- **Website owner:** wants fee income and trust
+A- **Payment provider:** wants correct, secure transfers
+? Whose viewpoint is most likely to conflict with the seller's in the auction?
+! The purchaser's: sellers want high prices while purchasers want low ones. The owner must balance both.
+## The first questions to ask (context-free questions)
+= Start with questions that do not assume any solution: who, what benefit, what problem, what environment.
+R- **Who is behind the request?** technical management
+R- **What will the system help them achieve?** fill vacancies faster
+R- **What is the problem it solves?** slow, paper-based screening
+A- **Who is behind the request?** the website owner
+A- **What will the system help them achieve?** sell items to the highest bidder online
+A- **What is the problem it solves?** a physical auction reaches only nearby buyers
+? Add one more context-free question for each case.
+! Recruitment: how many applications arrive in a busy month? Auction: how many users bid at the same time?
+## The software requirements document (SRS)
+@tree Software requirements specification
+= The SRS is the written agreement of what the system must do.
+R- **Introduction:** purpose and scope of the recruitment system
+R- **Overall description:** users are HR, managers, interviewers and job seekers
+R- **Specific requirements:** numbered functional and non-functional lists
+R- **Appendices:** vacancy form and test-mark sheet samples
+A- **Introduction:** purpose and scope of the auction website
+A- **Overall description:** users are sellers, purchasers and the owner
+A- **Specific requirements:** numbered bidding, payment and confirmation rules
+A- **Appendices:** the auction rules and a sample confirmation message
+? Who reads the SRS in each case, and why?
+! Developers (to build), testers (to test), and the customer (to confirm it is right).
+## Traceability matrix
+= A table that links each requirement to the design, code and test that implement it.
+R- **R1 Record application:** design: Application form; test: submit with and without resume
+R- **R2 Short-list:** design: Screening rule; test: candidate with missing skill is rejected
+A- **R1 Place bid:** design: Bid screen; test: bid lower than highest is refused
+A- **R2 Close auction:** design: Closing job; test: highest bidder becomes owner
+? If requirement R2 changes in the auction, what does the matrix show you?
+! Exactly which design parts and tests must be changed and re-run.
+
+=== Requirements Elicitation and Analysis | Plan a requirements meeting for each case; Apply QFD to each case; List the work products of elicitation
+## Collaborative requirements gathering: basic guidelines
+= Stakeholders and developers meet together, follow rules, and leave with an agreed list.
+R- **Who attends:** technical manager, HR, an interviewer, the developers
+R- **Agenda:** keep it short but cover every need
+R- **Facilitator:** one person leads and keeps the discussion on track
+A- **Who attends:** owner, a sample seller, a sample purchaser, the developers
+A- **Agenda:** cover listing, bidding, payment, confirmation
+A- **Facilitator:** one person leads and stops one voice dominating
+? Why is a facilitator needed in the auction meeting?
+! Owner, sellers and buyers have opposing wishes; a facilitator keeps the discussion fair and focused.
+## How the meeting runs
+@steps
+= Everyone prepares a list, the lists are combined, then trimmed and agreed.
+R- **Before:** each person lists objects (resume, vacancy), services and constraints
+R- **At the meeting:** combine the lists, remove duplicates
+R- **After:** agree a mini-specification for each item
+A- **Before:** each person lists objects (item, bid), services and constraints
+A- **At the meeting:** combine the lists, remove duplicates
+A- **After:** agree a mini-specification for each item
+? What is produced at the end of the meeting?
+! An agreed list of objects, services, constraints and performance criteria, with mini-specifications.
+## Quality function deployment (QFD)
+@tree QFD
+= QFD turns customer wishes into requirements, in three kinds: normal, expected and exciting.
+R- **Normal:** HR can list all applicants for a vacancy
+R- **Expected:** candidate details are kept private
+R- **Exciting:** the system suggests the best matching candidates automatically
+A- **Normal:** a buyer can see the current highest bid
+A- **Expected:** the site never loses a bid
+A- **Exciting:** the site alerts a buyer when someone outbids them
+? Which kind is "the system never loses a bid", and what happens if it is missing?
+! Expected. Customers do not mention it, but they will be very unhappy if it is missing.
+## Usage scenarios, work products, agile and service-oriented elicitation
+= Scenarios show the system in use; work products record the result of elicitation.
+R- **Scenario:** HR logs in, opens a vacancy, sees ten applications and short-lists three
+R- **Work products:** need statement, feasibility, scope, list of stakeholders, scenarios
+A- **Scenario:** a buyer logs in, picks a laptop, bids 500, is outbid, bids 550 and wins
+A- **Work products:** need statement, feasibility, scope, list of stakeholders, scenarios
+? Write a one-line usage scenario for the other case.
+! Recruitment: a job seeker applies by e-mail and later sees "short-listed". Auction: a seller lists a phone and watches the bids rise.
+

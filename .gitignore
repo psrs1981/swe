@@ -1,0 +1,8 @@
+# source documents kept only on the local machine
+*.pdf
+*.doc
+*.docx
+PPT/
+# python caches
+__pycache__/
+*.pyc

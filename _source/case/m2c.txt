@@ -1,0 +1,150 @@
+=== UML Models that Supplement the Use Case | Draw an activity diagram for each case; Draw a swimlane diagram for each case; Find the classes and the states of each case
+## Activity diagram
+@steps
+= An activity diagram shows the flow of work: start, actions, decisions and end.
+R- **Start:** application received
+R- **Action:** HR checks skills and experience
+R- **Decision:** requirements met? If yes, call for written test; if no, send regret mail
+R- **End:** result displayed
+A- **Start:** bidding opens
+A- **Action:** a purchaser enters a bid
+A- **Decision:** higher than the highest bid? If yes, store it; if no, refuse it
+A- **End:** auction closes and the highest bidder wins
+? Where would the cut-off price option appear in the auction activity diagram?
+! As a second decision after "select item": bid, or pay the cut-off price.
+## Swimlane diagram
+@tree Swimlanes
+= A swimlane diagram is an activity diagram split into lanes that show who does each action.
+R- **Job seeker lane:** applies, appears for test and interviews
+R- **HR lane:** advertises, short-lists, schedules, announces
+R- **Technical team lane:** states the requirement, conducts the technical interview
+A- **Seller lane:** prepares the item list, puts it on the website
+A- **Purchaser lane:** registers, logs in, bids or pays the cut-off price
+A- **Website lane:** updates bids, closes the auction, sends confirmation
+? Which lane would hold "send confirmation" in the auction?
+! The website lane: the system does it.
+## Class-based elements: finding classes
+@tree Candidate classes
+= Underline the nouns in the use cases: they are candidate classes, with attributes and operations.
+R- **Candidate:** attributes name, qualification, skills; operation apply()
+R- **Vacancy:** attributes post, skills needed, number of seats
+R- **Interview:** attributes date, panel, marks
+A- **User:** attributes name, e-mail, password; operation register()
+A- **Item:** attributes name, description, cut-off price; operation list()
+A- **Bid:** attributes amount, time; operation place()
+? "Closing time" appears in the auction text. Is it a class or an attribute?
+! An attribute of Item (or Auction); it is a single value, not something with its own behaviour.
+## Behavioral elements: state and sequence diagrams
+@steps
+= A state diagram shows the states of one object; a sequence diagram shows messages between objects over time.
+R- **State of an application:** Received → Short-listed → Tested → Interviewed → Selected
+R- **Sequence:** Job seeker sends application, HR checks it, system stores status
+A- **State of an auction:** Open → Closed → Sold (or Closed → Unsold)
+A- **Sequence:** Purchaser sends bid, website checks it, database stores it, website replies
+? What event moves an auction from Open to Closed?
+! The closing time is reached (or the item is bought at the cut-off price).
+
+=== Data Modeling and Flow-Oriented Modeling | Draw an entity relationship diagram for each case; Give the cardinality and modality of its relationships; Draw level 0 and level 1 data flow diagrams for each case
+## Data objects, attributes and relationships
+@tree Data objects
+= A data object is something the system stores; attributes describe it; relationships link objects.
+R- **Candidate:** name, qualification, skills, contact
+R- **Vacancy:** post, skills needed, seats
+R- **Relationship:** a candidate applies for a vacancy
+A- **User:** name, e-mail, password
+A- **Item:** name, description, cut-off price, closing time
+A- **Relationship:** a user bids on an item
+? What is a possible attribute of the relationship "applies for"?
+! Date of application, or application status.
+## Cardinality and modality
+@tree Relationship rules
+= Cardinality says how many; modality says whether the relationship is compulsory (1) or optional (0).
+R- **One vacancy ← many applications:** cardinality one-to-many
+R- **A candidate may apply for no vacancy yet:** modality 0 (optional)
+R- **Every application must belong to a vacancy:** modality 1 (compulsory)
+A- **One item ← many bids:** cardinality one-to-many
+A- **An item may have no bids:** modality 0 (optional)
+A- **Every bid must belong to an item and a user:** modality 1 (compulsory)
+? In the auction, is the relationship Item-to-Purchase one-to-one or one-to-many?
+! One-to-one: an item is sold to only one buyer. (Modality is 0 for Item: it may stay unsold.)
+## Entity relationship diagram (ERD)
+@steps
+= An ERD draws data objects as boxes and relationships as lines with cardinality.
+RV: @erd_recruit
+R- **Entities:** Candidate, Application, Vacancy, Interview
+R- **Links:** Candidate 1..N Application N..1 Vacancy; Application 1..N Interview
+AV: @erd_auction
+A- **Entities:** User, Item, Bid, Purchase
+A- **Links:** User 1..N Bid N..1 Item; Item 1..1 Purchase
+? What goes in the ERD that does not go in a flow diagram?
+! The stored data and how it is related; a flow diagram shows movement of data, not storage structure.
+## Flow-oriented modeling: DFD symbols
+= A DFD has four symbols: an external entity, a process, a data flow and a data store.
+R- **External entity:** job seeker, technical manager
+R- **Process:** Receive application, Short-list, Schedule interview
+R- **Data flow:** application form, short-list
+R- **Data store:** Candidate file
+A- **External entity:** seller, purchaser
+A- **Process:** Register user, Take bid, Close auction
+A- **Data flow:** bid amount, confirmation
+A- **Data store:** Bid database
+? Is "Bid database" an entity, a process or a store?
+! A data store: it holds data at rest.
+## DFD levels and balancing
+@steps
+= Level 0 shows the whole system as one process; lower levels explode it; the inputs and outputs must balance.
+RV: @dfd_recruit
+R- **Level 0:** one process "Recruitment system" with job seeker, HR and manager around it
+R- **Level 1:** Receive application, Short-list, Schedule tests and interviews, Announce result
+R- **Balancing:** the application and result flows at level 1 equal those at level 0
+AV: @dfd_auction
+A- **Level 0:** one process "Auction system" with seller, purchaser and payment around it
+A- **Level 1:** Register, List item, Take bid, Close auction
+A- **Balancing:** the bid and confirmation flows at level 1 equal those at level 0
+? A level 1 diagram has a new flow "bonus" going out that is not in level 0. What is wrong?
+! It is not balanced: every flow at level 1 must appear at level 0.
+## SafeHome DFD: level 0, 1 and 2
+@steps
+= Explode one process into smaller ones, level by level.
+R- **Level 1 process:** Short-list
+R- **Level 2:** Check skills, Check experience, Rank candidates
+A- **Level 1 process:** Take bid
+A- **Level 2:** Validate bid, Compare with highest, Store bid
+? Which level 2 process of "Take bid" would use the Bid database?
+! Compare with highest (reads it) and Store bid (writes to it).
+
+=== Web and Mobile Apps Case Study; Exam Preparation | Decide how much analysis each case needs; Model both cases for a web and mobile app; Prepare to answer on both
+## How much analysis is enough for Web and mobile apps?
+@tree Analysis
+= Web and mobile apps change quickly, so analyse only as much as the risk and size require.
+R- **Small:** a vacancy notice page needs a short use case only
+R- **Large:** the full short-listing and interview flow needs use cases, class and flow models
+A- **Small:** a static "how it works" page
+A- **Large:** bidding, payment and closing need detailed models because money is involved
+? Which part of the auction website needs the most analysis?
+! Bidding and payment: they are time-critical and involve money.
+## Case study: the SafeHome web app
+@tree Web app models
+= A Web app is analysed with content, interaction, function, navigation and configuration models.
+R- **Content:** vacancy, application form, result list
+R- **Interaction:** apply, upload resume, view status
+R- **Function:** short-listing, scheduling
+R- **Navigation:** home → vacancies → apply → status
+R- **Configuration:** works on a phone, a laptop and a college computer
+A- **Content:** items, photos, current bid
+A- **Interaction:** register, log in, bid
+A- **Function:** compare bids, close auction
+A- **Navigation:** menu → item → bid → confirmation → menu
+A- **Configuration:** browser and mobile
+? Which model shows how a buyer moves from the menu back to the menu?
+! The navigation model.
+## Worked case: online auction sales
+@steps
+= Apply the whole module to the online auction case from beginning to end.
+R- **Recruitment, same flow:** need → requirements → use case → ERD → DFD → review
+R- **Result:** an analysis model that HR and managers have validated
+A- **Auction flow:** need → seven tasks → use cases → classes → ERD → DFD → review
+A- **Result:** an analysis model that the owner, a seller and a buyer have validated
+? List the models you would draw first for the auction.
+! Use case diagram, then ERD, then level 0 and level 1 DFD.
+
